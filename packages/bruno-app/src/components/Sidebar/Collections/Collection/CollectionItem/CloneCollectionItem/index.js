@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useState, useRef, useEffect, forwardRef } from 'react';
 import toast from 'react-hot-toast';
 import { useFormik } from 'formik';
@@ -17,6 +18,7 @@ import StyledWrapper from './StyledWrapper';
 import Button from 'ui/Button';
 
 const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const collection = useSelector((state) => state.collections.collections?.find((c) => c.uid === collectionUid));
   const isFolder = isItemAFolder(item);
@@ -76,7 +78,7 @@ const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
           className="btn-advanced"
           type="button"
         >
-          Options
+          {uiText('Options')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -95,7 +97,7 @@ const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
           <form className="bruno-form" onSubmit={formik.handleSubmit}>
             <div>
               <label htmlFor="name" className="block font-medium">
-                {itemTypeLabel} Name
+                {itemTypeLabel} {uiText('Name')}
               </label>
               <input
                 id="collection-item-name"
@@ -121,7 +123,7 @@ const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
               <div className="mt-4">
                 <div className="flex items-center justify-between">
                   <label htmlFor="filename" className="flex items-center font-medium">
-                    {isFolder ? 'Folder' : 'File'} Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                    {isFolder ? 'Folder' : uiText('File')} {uiText('Name')} <small className="font-normal text-muted ml-1">{uiText('(on filesystem)')}</small>
                     { isFolder ? (
                       <Help width="300">
                         <p>
@@ -161,7 +163,7 @@ const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
                       id="file-name"
                       type="text"
                       name="filename"
-                      placeholder={isFolder ? 'Folder Name' : 'File Name'}
+                      placeholder={isFolder ? uiText('Folder Name') : uiText('File Name')}
                       className="!pr-10 block textbox mt-2 w-full"
                       autoComplete="off"
                       autoCorrect="off"
@@ -202,10 +204,10 @@ const CloneCollectionItem = ({ collectionUid, item, onClose }) => {
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  {uiText('Cancel')}
                 </Button>
                 <Button type="submit" data-testid="clone-item-button">
-                  Clone
+                  {uiText('Clone')}
                 </Button>
               </div>
             </div>

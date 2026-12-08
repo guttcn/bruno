@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { IconCertificate, IconTrash, IconFile, IconX, IconUpload, IconPlus, IconEye, IconEyeOff } from '@tabler/icons';
 import { useFormik } from 'formik';
@@ -72,6 +73,7 @@ const CertFileInput = ({ label, name, value, inputRef, onSelect, onClear, error,
 );
 
 const ClientCertSettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const [showAddCertModal, setShowAddCertModal] = useState(false);
   const [visiblePassphrases, setVisiblePassphrases] = useState([]);
@@ -243,7 +245,7 @@ const ClientCertSettings = ({ collection }) => {
 
   return (
     <StyledWrapper className="w-full h-full">
-      <SettingsHeader title="Client Certificates" description="Add client certificates to be used for specific domains." />
+      <SettingsHeader title={uiText('Client Certificates')} description={uiText('Add client certificates to be used for specific domains.')} />
 
       <ListGroup
         className="mt-5"
@@ -262,7 +264,7 @@ const ClientCertSettings = ({ collection }) => {
         }}
         footerActions={(
           <Button type="button" size="base" data-testid="client-cert-save-btn" onClick={handleSave}>
-            Save
+            {uiText('Save')}
           </Button>
         )}
         renderItem={(clientCert, index) => (
@@ -278,7 +280,7 @@ const ClientCertSettings = ({ collection }) => {
                   title={clientCert.disabled ? 'Enable certificate' : 'Disable certificate'}
                 />
                 <ActionIcon
-                  label="Remove certificate"
+                  label={uiText('Remove certificate')}
                   colorOnHover={theme.colors.text.danger}
                   onClick={() => handleRemove(index)}
                 >
@@ -287,18 +289,18 @@ const ClientCertSettings = ({ collection }) => {
               </>
             )}
           >
-            <CertField label="Host" value={clientCert.domain} title={clientCert.domain} />
+            <CertField label={uiText('Host')} value={clientCert.domain} title={clientCert.domain} />
             {clientCert.type === 'pfx' ? (
-              <CertField label="PFX File" value={path.basename(clientCert.pfxFilePath || '')} title={clientCert.pfxFilePath} />
+              <CertField label={uiText('PFX File')} value={path.basename(clientCert.pfxFilePath || '')} title={clientCert.pfxFilePath} />
             ) : (
               <>
-                <CertField label="Cert File" value={path.basename(clientCert.certFilePath || '')} title={clientCert.certFilePath} />
-                <CertField label="Key File" value={path.basename(clientCert.keyFilePath || '')} title={clientCert.keyFilePath} />
+                <CertField label={uiText('Cert File')} value={path.basename(clientCert.certFilePath || '')} title={clientCert.certFilePath} />
+                <CertField label={uiText('Key File')} value={path.basename(clientCert.keyFilePath || '')} title={clientCert.keyFilePath} />
               </>
             )}
             {clientCert.passphrase ? (
               <CertField
-                label="Passphrase"
+                label={uiText('Passphrase')}
                 value={visiblePassphrases.includes(index) ? clientCert.passphrase : '••••••••'}
                 action={(
                   <ActionIcon
@@ -323,8 +325,8 @@ const ClientCertSettings = ({ collection }) => {
       {showAddCertModal && (
         <Modal
           size="md"
-          title="Add Client Certificate"
-          confirmText="Add"
+          title={uiText('Add Client Certificate')}
+          confirmText={uiText('Add')}
           dataTestId="add-client-cert-modal"
           handleConfirm={formik.handleSubmit}
           handleCancel={() => setShowAddCertModal(false)}
@@ -336,7 +338,7 @@ const ClientCertSettings = ({ collection }) => {
           <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
             <div className="mb-3 flex items-start">
               <label className="settings-label mt-1" htmlFor="domain">
-                Domain
+                {uiText('Domain')}
               </label>
               <div className="flex flex-col gap-1">
                 <div className="relative flex items-center">
@@ -364,7 +366,7 @@ const ClientCertSettings = ({ collection }) => {
             </div>
             <div className="mb-3 flex items-center">
               <label id="type-label" className="settings-label">
-                Type
+                {uiText('Type')}
               </label>
               <div className="type-picker" role="radiogroup" aria-labelledby="type-label">
                 <button
@@ -374,7 +376,7 @@ const ClientCertSettings = ({ collection }) => {
                   className={`type-option ${formik.values.type === 'cert' ? 'active' : ''}`}
                   onClick={() => handleTypeChange('cert')}
                 >
-                  Cert &amp; Key
+                  {uiText('Cert & Key')}
                 </button>
                 <button
                   type="button"
@@ -390,7 +392,7 @@ const ClientCertSettings = ({ collection }) => {
             {formik.values.type === 'cert' ? (
               <>
                 <CertFileInput
-                  label="Cert file"
+                  label={uiText('Cert file')}
                   name="certFilePath"
                   value={formik.values.certFilePath}
                   inputRef={certFilePathInputRef}
@@ -401,7 +403,7 @@ const ClientCertSettings = ({ collection }) => {
                   dangerColor={theme.colors.text.danger}
                 />
                 <CertFileInput
-                  label="Key file"
+                  label={uiText('Key file')}
                   name="keyFilePath"
                   value={formik.values.keyFilePath}
                   inputRef={keyFilePathInputRef}
@@ -414,7 +416,7 @@ const ClientCertSettings = ({ collection }) => {
               </>
             ) : (
               <CertFileInput
-                label="PFX file"
+                label={uiText('PFX file')}
                 name="pfxFilePath"
                 value={formik.values.pfxFilePath}
                 inputRef={pfxFilePathInputRef}
@@ -427,7 +429,7 @@ const ClientCertSettings = ({ collection }) => {
             )}
             <div className="mb-3 flex items-start">
               <label className="settings-label mt-1" htmlFor="passphrase">
-                Passphrase
+                {uiText('Passphrase')}
               </label>
               <div className="flex flex-col gap-1">
                 <div className="textbox flex flex-row items-center w-[300px] h-[1.70rem] relative">

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import SensitiveFieldWarning from 'components/SensitiveFieldWarning';
 import get from 'lodash/get';
@@ -9,6 +10,7 @@ import { sendRequest, saveRequest } from 'providers/ReduxStore/slices/collection
 import StyledWrapper from './StyledWrapper';
 
 const NTLMAuth = ({ item, collection, request, save, updateAuth, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
 
@@ -67,7 +69,7 @@ const NTLMAuth = ({ item, collection, request, save, updateAuth, readOnly }) => 
 
   return (
     <StyledWrapper className="mt-2 w-full">
-      <label className="block mb-1">Username</label>
+      <label className="block mb-1">{uiText('Username')}</label>
       <div className="single-line-editor-wrapper mb-3">
         <SingleLineEditor
           value={ntlmAuth.username || ''}
@@ -82,7 +84,7 @@ const NTLMAuth = ({ item, collection, request, save, updateAuth, readOnly }) => 
         />
       </div>
 
-      <label className="block mb-1">Password</label>
+      <label className="block mb-1">{uiText('Password')}</label>
       <div className="single-line-editor-wrapper mb-3 flex items-center">
         <SingleLineEditor
           value={ntlmAuth.password || ''}
@@ -99,7 +101,7 @@ const NTLMAuth = ({ item, collection, request, save, updateAuth, readOnly }) => 
         <SensitiveFieldWarning fieldName="ntlm-password" secretName="password" value={ntlmAuth?.password} collection={collection} item={item} fieldKey="password" onReplaceValue={handlePasswordChange} />
       </div>
 
-      <label className="block mb-1">Domain</label>
+      <label className="block mb-1">{uiText('Domain')}</label>
       <div className="single-line-editor-wrapper">
         <SingleLineEditor
           value={ntlmAuth.domain || ''}

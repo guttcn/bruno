@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import get from 'lodash/get';
 import { useTheme } from 'providers/Theme';
@@ -16,6 +17,7 @@ import { savePreferences } from 'providers/ReduxStore/slices/app';
 import toast from 'react-hot-toast';
 
 const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, collection, folder, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const useSystemBrowser = get(preferences, 'request.oauth2.useSystemBrowser', false);
@@ -110,11 +112,11 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
           <IconSettings size={14} className="oauth2-icon" />
         </div>
         <span className="oauth2-section-label">
-          Configuration
+          {uiText('Configuration')}
         </span>
       </div>
       <div className="flex items-center gap-4 w-full" key="input-callbackUrl">
-        <label className="block min-w-[140px]">Callback URL</label>
+        <label className="block min-w-[140px]">{uiText('Callback URL')}</label>
         <div className="flex flex-col gap-1 w-full">
           <div className="oauth2-input-wrapper flex-1 flex items-center">
             <SingleLineEditor
@@ -149,7 +151,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
               handleUseSystemBrowserToggle({ target: { checked: !useSystemBrowser } });
             }}
           >
-            Use system browser for OAuth
+            {uiText('Use system browser for OAuth')}
           </label>
         </div>
       </div>
@@ -186,7 +188,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
       </div>
 
       <div className="flex items-center gap-4 w-full" key="input-token-type">
-        <label className="block min-w-[140px]">Token Source</label>
+        <label className="block min-w-[140px]">{uiText('Token Source')}</label>
         <div className={`inline-flex items-center ${readOnly ? 'cursor-not-allowed' : 'cursor-pointer'} token-placement-selector`}>
           <MenuDropdown
             disabled={readOnly}
@@ -198,7 +200,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {tokenSource === 'id_token' ? 'ID Token' : 'Access Token'}
+              {tokenSource === 'id_token' ? uiText('ID Token') : uiText('Access Token')}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
@@ -206,7 +208,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
       </div>
 
       <div className="flex items-center gap-4 w-full" key="input-token-name">
-        <label className="block min-w-[140px]">Token ID</label>
+        <label className="block min-w-[140px]">{uiText('Token ID')}</label>
         <div className="oauth2-input-wrapper flex-1">
           <SingleLineEditor
             value={oAuth['credentialsId'] || 'credentials'}
@@ -235,7 +237,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {tokenPlacement == 'url' ? 'URL' : 'Headers'}
+              {tokenPlacement == 'url' ? 'URL' : uiText('Headers')}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
@@ -244,7 +246,7 @@ const OAuth2Implicit = ({ save, item = {}, request, handleRun, updateAuth, colle
 
       {tokenPlacement == 'header' ? (
         <div className="flex items-center gap-4 w-full" key="input-token-header-prefix" data-testid="token-header-prefix">
-          <label className="block min-w-[140px]">Header Prefix</label>
+          <label className="block min-w-[140px]">{uiText('Header Prefix')}</label>
           <div className="oauth2-input-wrapper flex-1">
             <SingleLineEditor
               value={oAuth.tokenHeaderPrefix || 'Bearer'}

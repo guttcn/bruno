@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import StyledWrapper from './StyledWrapper';
@@ -15,6 +16,7 @@ import { saveCollectionSettings } from 'providers/ReduxStore/slices/collections/
 import Button from 'ui/Button';
 
 const ProtobufSettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const {
     protoFiles,
@@ -141,13 +143,13 @@ const ProtobufSettings = ({ collection }) => {
             <thead>
               <tr>
                 <th>
-                  File
+                  {uiText('File')}
                 </th>
                 <th>
-                  Path
+                  {uiText('Path')}
                 </th>
                 <th className="text-right">
-                  Actions
+                  {uiText('Actions')}
                 </th>
               </tr>
             </thead>
@@ -197,7 +199,7 @@ const ProtobufSettings = ({ collection }) => {
                             type="button"
                             onClick={() => handleRemoveProtoFile(index)}
                             className="action-button remove-button"
-                            title="Remove file"
+                            title={uiText('Remove file')}
                             data-testid="protobuf-remove-file-button"
                           >
                             <IconTrash size={14} />
@@ -253,10 +255,10 @@ const ProtobufSettings = ({ collection }) => {
                   Directory
                 </th>
                 <th>
-                  Path
+                  {uiText('Path')}
                 </th>
                 <th className="text-right">
-                  Actions
+                  {uiText('Actions')}
                 </th>
               </tr>
             </thead>
@@ -337,7 +339,7 @@ const ProtobufSettings = ({ collection }) => {
 
       <div className="mt-6">
         <Button type="button" size="sm" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </div>
 

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import ApiKeyAuth from 'components/RequestPane/Auth/ApiKeyAuth';
 import AwsV4Auth from 'components/RequestPane/Auth/AwsV4Auth';
 import BasicAuth from 'components/RequestPane/Auth/BasicAuth';
@@ -49,6 +50,7 @@ const GrantTypeComponentMap = ({ collection, folder, updateFolderAuth }) => {
 };
 
 const Auth = ({ collection, folder }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const folderRoot = folder?.draft || folder?.root;
   let request = get(folderRoot, 'request', {});
@@ -201,7 +203,7 @@ const Auth = ({ collection, folder }) => {
     <StyledWrapper className="w-full">
       <div className="text-xs mb-4 text-muted">
         Configures authentication for the entire folder. This applies to all requests using the{' '}
-        <span className="font-medium">Inherit</span> option in the <span className="font-medium">Auth</span> tab.
+        <span className="font-medium">{uiText('Inherit')}</span> option in the <span className="font-medium">{uiText('Auth')}</span> tab.
       </div>
       <div className="flex flex-col items-start gap-2 mb-4 min-w-0">
         <AuthMode collection={collection} folder={folder} />
@@ -212,7 +214,7 @@ const Auth = ({ collection, folder }) => {
       {getAuthView()}
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </div>
     </StyledWrapper>

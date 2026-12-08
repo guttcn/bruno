@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React from 'react';
 import classnames from 'classnames';
 import get from 'lodash/get';
@@ -21,6 +22,7 @@ import { DEFAULT_PRESET_REQUEST_TYPE } from 'utils/common/constants';
 const AI_TABS = ['overview', 'script', 'tests'];
 
 const CollectionSettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { isEditing } = useDocsEditingState();
   const tab = collection.settingsSelectedTab;
@@ -119,26 +121,26 @@ const CollectionSettings = ({ collection }) => {
       <div className={classnames('settings-tab-bar flex items-start justify-between gap-4', { 'with-divider': isSettingsTab })} data-testid="settings-tab-bar">
         <div className="flex flex-wrap items-center tabs" role="tablist">
           <div className={getTabClassname('overview')} role="tab" data-testid="collection-settings-tab-overview" onClick={() => setTab('overview')}>
-            Overview
+            {uiText('Overview')}
           </div>
           <div className={getTabClassname('headers')} role="tab" data-testid="collection-settings-tab-headers" onClick={() => setTab('headers')}>
-            Headers
+            {uiText('Headers')}
             {activeHeadersCount > 0 && <sup className="ml-1 font-medium">{activeHeadersCount}</sup>}
           </div>
           <div className={getTabClassname('vars')} role="tab" data-testid="collection-settings-tab-vars" onClick={() => setTab('vars')}>
-            Vars
+            {uiText('Vars')}
             {activeVarsCount > 0 && <sup className="ml-1 font-medium">{activeVarsCount}</sup>}
           </div>
           <div className={getTabClassname('auth')} role="tab" data-testid="collection-settings-tab-auth" onClick={() => setTab('auth')}>
-            Auth
+            {uiText('Auth')}
             {authMode !== 'none' && <StatusDot />}
           </div>
           <div className={getTabClassname('script')} role="tab" data-testid="collection-settings-tab-script" onClick={() => setTab('script')}>
-            Script
+            {uiText('Script')}
             {hasScripts && <StatusDot />}
           </div>
           <div className={getTabClassname('tests')} role="tab" data-testid="collection-settings-tab-tests" onClick={() => setTab('tests')}>
-            Tests
+            {uiText('Tests')}
             {hasTests && <StatusDot />}
           </div>
           <div className={getTabClassname('protobuf')} role="tab" data-testid="collection-settings-tab-protobuf" onClick={() => setTab('protobuf')}>
@@ -151,7 +153,7 @@ const CollectionSettings = ({ collection }) => {
             data-testid="collection-settings-tab-settings"
             onClick={() => setTab('settings')}
           >
-            Settings
+            {uiText('Settings')}
             {(hasPresets || hasProxy || hasClientCerts || hasHttpVersion) && <StatusDot />}
           </div>
         </div>

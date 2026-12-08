@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import get from 'lodash/get';
@@ -24,6 +25,7 @@ const DEFAULT_SETTINGS = {
 };
 
 const Settings = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inheritedTimeout = Number(useSelector((state) => state.app.preferences?.request?.timeout)) || 0;
 
@@ -116,7 +118,7 @@ const Settings = ({ item, collection }) => {
       <div className="bruno-form">
         <FieldList gap="md" className="request-settings-list">
           <FormField
-            label="Tags"
+            label={uiText('Tags')}
             labelId="request-settings-tags-label"
             className="tags-field"
           >

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useEffect, useRef, useState } from 'react';
 import {
   IconAlertCircle,
@@ -46,6 +47,7 @@ const ProviderCard = ({
   credentials,
   setupHint = 'Add an API key to enable'
 }) => {
+  const uiText = useUiTranslation();
   const Logo = PROVIDER_LOGOS[provider.id];
 
   const [expanded, setExpanded] = useState(false);
@@ -207,8 +209,8 @@ const ProviderCard = ({
                         className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                         onClick={handleTest}
                         disabled={testing || !providerEnabled}
-                        title="Test connection"
-                        aria-label="Test connection"
+                        title={uiText('Test connection')}
+                        aria-label={uiText('Test connection')}
                       >
                         {testing ? <IconLoader2 size={15} className="spin" /> : <IconBolt size={15} />}
                       </button>
@@ -216,8 +218,8 @@ const ProviderCard = ({
                         type="button"
                         className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                         onClick={handleStartEdit}
-                        title="Replace key"
-                        aria-label="Replace key"
+                        title={uiText('Replace key')}
+                        aria-label={uiText('Replace key')}
                       >
                         <IconPencil size={15} />
                       </button>
@@ -225,8 +227,8 @@ const ProviderCard = ({
                         type="button"
                         className="btn-icon danger w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                         onClick={handleClear}
-                        title="Remove key"
-                        aria-label="Remove key"
+                        title={uiText('Remove key')}
+                        aria-label={uiText('Remove key')}
                       >
                         <IconTrash size={15} />
                       </button>
@@ -269,14 +271,14 @@ const ProviderCard = ({
                       data-testid={`ai-provider-${provider.id}-save`}
                     >
                       {saving ? <IconLoader2 size={13} className="spin" /> : <IconCheck size={13} />}
-                      Save
+                      {uiText('Save')}
                     </button>
                     {provider.configured && (
                       <button
                         type="button"
                         className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                         onClick={handleCancelEdit}
-                        title="Cancel"
+                        title={uiText('Cancel')}
                       >
                         <IconX size={15} />
                       </button>
@@ -300,7 +302,7 @@ const ProviderCard = ({
             {models.length > 0 && (
               <div className="flex flex-col gap-1.5">
                 <div className="models-label-row flex items-center justify-between text-[11px]">
-                  <span>Models</span>
+                  <span>{uiText('Models')}</span>
                   {!provider.configured && (
                     <span className="keyless-hint flex items-center gap-1.5 text-[11px] py-1">
                       <IconAlertCircle size={12} />

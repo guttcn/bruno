@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useEffect, useMemo, useRef } from 'react';
 import { IconPlus, IconDownload, IconSettings } from '@tabler/icons';
 import ToolHint from 'components/ToolHint';
@@ -15,6 +16,7 @@ const EnvironmentListContent = ({
   searchText,
   setSearchText
 }) => {
+  const uiText = useUiTranslation();
   const searchInputRef = useRef(null);
 
   const handleKeyDown = (e) => {
@@ -69,7 +71,7 @@ const EnvironmentListContent = ({
             <div className="env-list-search">
               <SearchInput
                 ref={searchInputRef}
-                placeholder="Search environments..."
+                placeholder={uiText('Search environments...')}
                 searchText={searchText}
                 setSearchText={setSearchText}
                 onKeyDown={handleKeyDown}
@@ -87,7 +89,7 @@ const EnvironmentListContent = ({
               data-testid="env-no-environment-item"
             >
               <span className="w-2 shrink-0" />
-              <span>No Environment</span>
+              <span>{uiText('No Environment')}</span>
             </div>
             <ToolHint
               tooltipId="environment-name-tooltip"
@@ -137,11 +139,11 @@ const EnvironmentListContent = ({
           <div className="space-y-2">
             <button onClick={onCreateClick} id="create-env" data-testid="create-env">
               <IconPlus size={16} strokeWidth={1.5} />
-              Create
+              {uiText('Create')}
             </button>
             <button onClick={onImportClick} id="import-env" data-testid="empty-state-import-env-btn">
               <IconDownload size={16} strokeWidth={1.5} />
-              Import
+              {uiText('Import')}
             </button>
           </div>
         </div>

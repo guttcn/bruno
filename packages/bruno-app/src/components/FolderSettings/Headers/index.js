@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useCallback, useRef } from 'react';
 import get from 'lodash/get';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +22,7 @@ import { useFocusTableRow } from 'hooks/useFocusTableRow';
 const headerAutoCompleteList = StandardHTTPHeaders.map((e) => e.header);
 
 const Headers = ({ collection, folder }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const tabs = useSelector((state) => state.tabs.tabs);
@@ -101,7 +103,7 @@ const Headers = ({ collection, folder }) => {
           autocomplete={headerAutoCompleteList}
           collection={collection}
           item={folder}
-          placeholder={!value ? 'Name' : ''}
+          placeholder={!value ? uiText('Name') : ''}
         />
       )
     },
@@ -118,7 +120,7 @@ const Headers = ({ collection, folder }) => {
           collection={collection}
           item={folder}
           autocomplete={MimeTypes}
-          placeholder={!value ? 'Value' : ''}
+          placeholder={!value ? uiText('Value') : ''}
         />
       )
     },
@@ -168,12 +170,12 @@ const Headers = ({ collection, folder }) => {
       />
       <div className="flex justify-end mt-2">
         <button className="text-link select-none" data-testid="bulk-edit-toggle" onClick={toggleBulkEditMode}>
-          Bulk Edit
+          {uiText('Bulk Edit')}
         </button>
       </div>
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </div>
     </StyledWrapper>

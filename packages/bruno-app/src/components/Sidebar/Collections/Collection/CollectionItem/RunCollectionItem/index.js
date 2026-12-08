@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useMemo, useState } from 'react';
 import get from 'lodash/get';
 import { uuid } from 'utils/common';
@@ -17,6 +18,7 @@ import Button from 'ui/Button';
 const NO_RUNNER_TAGS = { include: [], exclude: [] };
 
 const RunCollectionItem = ({ collectionUid, item, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const [delay, setDelay] = useState('');
 
@@ -76,12 +78,12 @@ const RunCollectionItem = ({ collectionUid, item, onClose }) => {
       <Modal size="md" title="Collection Runner" hideFooter={true} handleCancel={onClose}>
         <div>
           <div className="mb-1" data-testid="folder-run-count">
-            <span className="font-medium">Run</span>
+            <span className="font-medium">{uiText('Run')}</span>
             <span className="ml-1 text-xs">({requestCounts.folderRun} requests)</span>
           </div>
           <div className="mb-3 description">This will only run the requests in this folder.</div>
           <div className="mb-1" data-testid="folder-recursive-run-count">
-            <span className="font-medium">Recursive Run</span>
+            <span className="font-medium">{uiText('Recursive Run')}</span>
             <span className="ml-1 text-xs">({requestCounts.recursiveRun} requests)</span>
           </div>
           <div className={`description ${isFolderLoading ? 'mb-2' : 'mb-6'}`}>This will run all the requests in this folder and all its subfolders.</div>
@@ -113,7 +115,7 @@ const RunCollectionItem = ({ collectionUid, item, onClose }) => {
 
           <div className="flex justify-end bruno-modal-footer">
             <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-3">
-              Cancel
+              {uiText('Cancel')}
             </Button>
             {
               isCollectionRunInProgress
@@ -125,10 +127,10 @@ const RunCollectionItem = ({ collectionUid, item, onClose }) => {
                 : (
                     <>
                       <Button type="submit" disabled={shouldDisableRecursiveFolderRun} onClick={() => onSubmit(true)} className="mr-3">
-                        Recursive Run
+                        {uiText('Recursive Run')}
                       </Button>
                       <Button type="submit" disabled={shouldDisableFolderRun} onClick={() => onSubmit(false)}>
-                        Run
+                        {uiText('Run')}
                       </Button>
                     </>
                   )

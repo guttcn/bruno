@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from 'components/Modal';
@@ -10,6 +11,7 @@ import ConfirmMoveDrafts from './ConfirmMoveDrafts';
 import StyledWrapper from './StyledWrapper';
 
 const MoveToWorkspace = ({ onClose, collectionUid }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const collection = useSelector((state) => findCollectionByUid(state.collections.collections, collectionUid));
   const activeWorkspace = useSelector((state) =>
@@ -46,7 +48,7 @@ const MoveToWorkspace = ({ onClose, collectionUid }) => {
   };
 
   if (!collection) {
-    return <div>Collection not found</div>;
+    return <div>{uiText('Collection not found')}</div>;
   }
 
   if (!activeWorkspace?.pathname) {
@@ -64,7 +66,7 @@ const MoveToWorkspace = ({ onClose, collectionUid }) => {
     <StyledWrapper>
       <Modal
         size="sm"
-        title="Move into Workspace"
+        title={uiText('Move into Workspace')}
         confirmText={isMoving ? 'Moving...' : 'Move'}
         confirmDisabled={isMoving}
         handleConfirm={onConfirm}

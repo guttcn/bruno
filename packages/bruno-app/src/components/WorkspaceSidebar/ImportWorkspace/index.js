@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -13,6 +14,7 @@ import { multiLineMsg } from 'utils/common/index';
 import Help from 'components/Help';
 
 const ImportWorkspace = ({ onClose, initialFile = null }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const [dragActive, setDragActive] = useState(false);
@@ -138,7 +140,7 @@ const ImportWorkspace = ({ onClose, initialFile = null }) => {
     <Modal
       size="md"
       title="Import Workspace"
-      confirmText={isSubmitting ? 'Importing...' : 'Import'}
+      confirmText={isSubmitting ? 'Importing...' : uiText('Import')}
       handleConfirm={formik.handleSubmit}
       handleCancel={onClose}
       confirmDisabled={!canSubmit}
@@ -157,7 +159,7 @@ const ImportWorkspace = ({ onClose, initialFile = null }) => {
                 className="text-gray-500 hover:text-red-500 text-sm"
                 onClick={handleClearFile}
               >
-                Remove
+                {uiText('Remove')}
               </button>
             </div>
           ) : (
@@ -236,7 +238,7 @@ const ImportWorkspace = ({ onClose, initialFile = null }) => {
               className="text-link cursor-pointer hover:underline"
               onClick={browse}
             >
-              Browse
+              {uiText('Browse')}
             </span>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useEffect, useCallback, useMemo, useRef } from 'react';
 import find from 'lodash/find';
 import get from 'lodash/get';
@@ -48,6 +49,7 @@ const TAB_CONFIG = [
 ];
 
 const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handleGqlClickReference }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const tabs = useSelector((state) => state.tabs.tabs);
   const activeTabUid = useSelector((state) => state.tabs.activeTabUid);
@@ -194,10 +196,10 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
   const allTabs = useMemo(
     () => TAB_CONFIG.map(({ key, label }) => ({
       key,
-      label,
+      label: uiText(label),
       indicator: key === 'auth' && hasAuth ? <StatusDot dataTestId="auth" /> : null
     })),
-    [hasAuth]
+    [hasAuth, uiText]
   );
 
   const handlePrettify = useCallback(() => {
@@ -269,7 +271,7 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
                     <IconChevronRight size={14} strokeWidth={2} />
                   )}
                 </span>
-                <span>Variables</span>
+                <span>{uiText('Variables')}</span>
               </button>
               {variablesOpen && (
                 <div className="flex-1 min-h-0 relative" data-testid="graphql-variables-editor">
@@ -296,14 +298,14 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
       case 'settings':
         return <Settings item={item} collection={collection} />;
       default:
-        return <div className="mt-4">404 | Not found</div>;
+        return <div className="mt-4">{uiText('404 | Not found')}</div>;
     }
-  }, [requestPaneTab, item, collection, displayedTheme, schema, onSave, query, onRun, onQueryChange, handleGqlClickReference, handlePrettify, preferences, variables, variablesOpen, variablesHeight, dispatch]);
+  }, [requestPaneTab, item, collection, displayedTheme, schema, onSave, query, onRun, onQueryChange, handleGqlClickReference, handlePrettify, preferences, variables, variablesOpen, variablesHeight, dispatch, uiText]);
 
   const queryMenuItems = useMemo(() => [
     {
       id: 'docs',
-      label: 'Docs',
+      label: uiText('Docs'),
       leftSection: IconBook,
       onClick: toggleDocs
     },
@@ -316,15 +318,15 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
     },
     {
       id: 'schema-file',
-      label: 'Load from File',
+      label: uiText('Load from File'),
       leftSection: IconFile,
       onClick: () => loadSchema('file'),
       disabled: isSchemaLoading
     }
-  ], [toggleDocs, schema, schemaSource, loadSchema, isSchemaLoading]);
+  ], [toggleDocs, schema, schemaSource, loadSchema, isSchemaLoading, uiText]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">{uiText('An error occurred!')}</div>;
   }
 
   let rightContent = null;
@@ -332,7 +334,7 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
     case 'query':
       rightContent = (
         <div ref={schemaActionsRef} className="flex items-center gap-2">
-          <ActionIcon label="Prettify" onClick={handlePrettify}>
+          <ActionIcon label={uiText('Prettify')} onClick={handlePrettify}>
             <IconWand size={14} strokeWidth={1.5} />
           </ActionIcon>
           <ActionIcon
@@ -343,7 +345,7 @@ const GraphQLRequestPane = ({ item, collection, onSchemaLoad, toggleDocs, handle
             <IconSidebarToggle collapsed={!showQueryBuilder} size={16} strokeWidth={1.5} />
           </ActionIcon>
           <MenuDropdown items={queryMenuItems} placement="bottom-end">
-            <ActionIcon label="More actions" data-testid="graphql-query-actions">
+            <ActionIcon label={uiText('More actions')} data-testid="graphql-query-actions">
               <IconDots size={16} strokeWidth={1.5} />
             </ActionIcon>
           </MenuDropdown>

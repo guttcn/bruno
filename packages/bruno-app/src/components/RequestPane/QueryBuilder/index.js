@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { IconCloudDownload, IconFileUpload, IconAlertTriangle, IconChevronRight, IconChevronDown } from '@tabler/icons';
 import { getRootFields } from 'utils/graphql/queryBuilder';
@@ -8,6 +9,7 @@ import Button from 'ui/Button';
 import StyledWrapper from './StyledWrapper';
 
 const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, variablesValue, loadSchema, isSchemaLoading, schemaError }) => {
+  const uiText = useUiTranslation();
   const {
     selections,
     expandedPaths,
@@ -99,7 +101,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('introspection')}
                 >
-                  Try Again
+                  {uiText('Try Again')}
                 </Button>
                 <Button
                   variant="outline"
@@ -109,7 +111,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('file')}
                 >
-                  Upload Schema File
+                  {uiText('Upload Schema File')}
                 </Button>
               </div>
             </>
@@ -140,7 +142,7 @@ const QueryBuilder = ({ schema, onQueryChange, editorValue, onVariablesChange, v
                   disabled={isSchemaLoading}
                   onClick={() => loadSchema('file')}
                 >
-                  Upload Schema File
+                  {uiText('Upload Schema File')}
                 </Button>
               </div>
             </>

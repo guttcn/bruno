@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import classnames from 'classnames';
 import {
@@ -19,6 +20,7 @@ import ErrorDetails from './ErrorDetails';
 import StyledWrapper from './StyledWrapper';
 
 const ResponseErrorsCard = ({ errors, item, collection, isCardFullPane, onToggleCardFullPane, onClose }) => {
+  const uiText = useUiTranslation();
   const { isRowExpanded, areAllRowsExpanded, toggleRow, toggleAllRows } = useExpandedRows(errors.map((error) => error.id));
   const tooltipId = useTooltipId('response-errors-card');
 
@@ -60,7 +62,7 @@ const ResponseErrorsCard = ({ errors, item, collection, isCardFullPane, onToggle
           <ActionIcon aria-label={cardFullPaneLabel} data-tooltip-id={tooltipId} data-tooltip-content={cardFullPaneLabel} data-testid="response-errors-full-pane-toggle" onClick={onToggleCardFullPane} aria-pressed={isCardFullPane}>
             {isCardFullPane ? <IconArrowsDiagonalMinimize2 size={16} strokeWidth={1.5} /> : <IconArrowsDiagonal size={16} strokeWidth={1.5} />}
           </ActionIcon>
-          <ActionIcon aria-label="Close" data-tooltip-id={tooltipId} data-tooltip-content="Close" data-testid="response-errors-close" onClick={onClose}>
+          <ActionIcon aria-label={uiText('Close')} data-tooltip-id={tooltipId} data-tooltip-content="Close" data-testid="response-errors-close" onClick={onClose}>
             <IconX size={16} strokeWidth={1.5} />
           </ActionIcon>
         </div>

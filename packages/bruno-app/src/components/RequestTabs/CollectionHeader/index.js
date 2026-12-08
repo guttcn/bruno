@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -70,6 +71,7 @@ const readDismissedCollections = () => {
 };
 
 const CollectionHeader = ({ collection, isScratchCollection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const activeWorkspaceUid = useSelector((state) => state.workspaces.activeWorkspaceUid);
   const activeTabUid = useSelector(selectActiveTabUid);
@@ -565,7 +567,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                     className="cog-btn"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleOpenAdvancedCreate}
-                    title="Advanced options"
+                    title={uiText('Advanced options')}
                   >
                     <IconSettings size={13} strokeWidth={1.5} />
                   </button>
@@ -576,7 +578,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   className="inline-action-btn save"
                   onClick={handleSaveWorkspaceRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title={currentWorkspace?.isCreating ? 'Create' : 'Save'}
+                  title={currentWorkspace?.isCreating ? uiText('Create') : uiText('Save')}
                 >
                   <IconCheck size={14} strokeWidth={2} />
                 </button>
@@ -584,7 +586,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   className="inline-action-btn cancel"
                   onClick={handleCancelWorkspaceRename}
                   onMouseDown={(e) => e.preventDefault()}
-                  title="Cancel"
+                  title={uiText('Cancel')}
                 >
                   <IconX size={14} strokeWidth={2} />
                 </button>
@@ -633,7 +635,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   {collectionsWithOpenTabs.length > 0 && (
                     <>
                       <div className="dropdown-separator" />
-                      <div className="label-item">Collections</div>
+                      <div className="label-item">{uiText('Collections')}</div>
                       {collectionsWithOpenTabs.map((col) => {
                         const colTabCount = getTabCount(col.uid);
                         return (
@@ -667,7 +669,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
             <>
               {appAvailable && (
                 <div className="mode-toggle" data-testid="view-mode-toggle">
-                  <ToolHint text="Request" toolhintId="ViewModeRequestToolhintId" place="bottom">
+                  <ToolHint text={uiText('Request')} toolhintId="ViewModeRequestToolhintId" place="bottom">
                     <button
                       type="button"
                       data-testid="view-mode-request"
@@ -681,7 +683,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                       <IconCode size={16} strokeWidth={1.5} />
                     </button>
                   </ToolHint>
-                  <ToolHint text="App" toolhintId="ViewModeAppToolhintId" place="bottom">
+                  <ToolHint text={uiText('App')} toolhintId="ViewModeAppToolhintId" place="bottom">
                     <button
                       type="button"
                       data-testid="view-mode-app"
@@ -695,7 +697,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                       <IconAppWindow size={16} strokeWidth={1.5} />
                     </button>
                   </ToolHint>
-                  <ToolHint text="File" toolhintId="ViewModeFileToolhintId" place="bottom">
+                  <ToolHint text={uiText('File')} toolhintId="ViewModeFileToolhintId" place="bottom">
                     <button
                       type="button"
                       data-testid="view-mode-file"
@@ -711,10 +713,10 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                   </ToolHint>
                 </div>
               )}
-              <ToolHint text="Variables" toolhintId="VariablesSidebarToolhintId" place="bottom">
+              <ToolHint text={uiText('Variables')} toolhintId="VariablesSidebarToolhintId" place="bottom">
                 <ActionIcon
                   onClick={() => dispatch(toggleVariablesSidebar())}
-                  aria-label="Variables"
+                  aria-label={uiText('Variables')}
                   size="sm"
                   data-testid="variables-sidebar-toggle"
                   className={isVariablesSidebarOpen ? 'active' : ''}
@@ -723,10 +725,10 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                 </ActionIcon>
               </ToolHint>
               {isAiEnabled && (
-                <ToolHint text="AI Assistant" toolhintId="AiAssistantToolhintId" place="bottom">
+                <ToolHint text={uiText('AI Assistant')} toolhintId="AiAssistantToolhintId" place="bottom">
                   <ActionIcon
                     onClick={() => dispatch(isAiSidebarOpen ? toggleAiSidebar() : showAiSidebar())}
-                    aria-label="AI Assistant"
+                    aria-label={uiText('AI Assistant')}
                     size="sm"
                     data-testid="ai-assistant"
                     className={isAiSidebarOpen ? 'active' : ''}
@@ -753,7 +755,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                     type="button"
                     className="pill-dismiss"
                     onClick={dismissMigratePill}
-                    aria-label="Dismiss"
+                    aria-label={uiText('Dismiss')}
                     data-testid="migrate-yml-pill-dismiss"
                   >
                     <IconX size={12} strokeWidth={2} />
@@ -776,8 +778,8 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
                 </ToolHint>
               )}
               {/* Runner - always visible */}
-              <ToolHint text="Runner" toolhintId="RunnerToolhintId" place="bottom">
-                <ActionIcon onClick={handleRun} aria-label="Runner" size="sm" data-testid="runner">
+              <ToolHint text={uiText('Runner')} toolhintId="RunnerToolhintId" place="bottom">
+                <ActionIcon onClick={handleRun} aria-label={uiText('Runner')} size="sm" data-testid="runner">
                   <IconRun size={16} strokeWidth={1.5} />
                 </ActionIcon>
               </ToolHint>
@@ -785,7 +787,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
               <JsSandboxMode collection={collection} />
               {/* Overflow menu */}
               <MenuDropdown items={overflowMenuItems} placement="bottom-end" data-testid="more-actions">
-                <ActionIcon label="More actions" size="sm" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
+                <ActionIcon label={uiText('More actions')} size="sm" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
                   <IconDots size={16} strokeWidth={1.5} />
                 </ActionIcon>
               </MenuDropdown>
@@ -799,7 +801,7 @@ const CollectionHeader = ({ collection, isScratchCollection }) => {
             <>
               {showWorkspaceActions && (
                 <MenuDropdown items={workspaceMenuItems} placement="bottom-end" data-testid="workspace-actions">
-                  <ActionIcon label="More actions" size="sm" data-testid="workspace-actions-trigger" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
+                  <ActionIcon label={uiText('More actions')} size="sm" data-testid="workspace-actions-trigger" style={{ border: `1px solid ${theme.border.border1}`, borderRadius: theme.border.radius.base, width: 24, marginRight: 4, marginLeft: 4 }}>
                     <IconDots size={16} strokeWidth={1.5} />
                   </ActionIcon>
                 </MenuDropdown>

@@ -1,9 +1,11 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useCallback, useState } from 'react';
 import { IconLoader2 } from '@tabler/icons';
 import { returnFocusTo } from '../../utils/focus';
 import StyledWrapper from './StyledWrapper';
 
 const BusyOverlay = ({ children, onCancel }) => {
+  const uiText = useUiTranslation();
   const [previouslyFocused] = useState(() => document.activeElement);
 
   const returnFocusOnClose = useCallback(() => () => returnFocusTo(previouslyFocused), [previouslyFocused]);
@@ -14,7 +16,7 @@ const BusyOverlay = ({ children, onCancel }) => {
       <span className="busy-label">{children}</span>
       {onCancel && (
         <button type="button" className="text-link hover:underline" onClick={onCancel} autoFocus data-testid="open-collection-busy-cancel">
-          Cancel
+          {uiText('Cancel')}
         </button>
       )}
     </StyledWrapper>

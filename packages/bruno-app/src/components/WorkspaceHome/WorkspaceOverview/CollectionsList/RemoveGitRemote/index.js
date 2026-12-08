@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
@@ -5,6 +6,7 @@ import Modal from 'components/Modal';
 import { disconnectCollectionFromGit } from 'providers/ReduxStore/slices/workspaces/actions';
 
 const RemoveGitRemote = ({ collectionPath, collectionName, remoteUrl, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const activeWorkspaceUid = useSelector((state) => state.workspaces.activeWorkspaceUid);
 
@@ -27,8 +29,8 @@ const RemoveGitRemote = ({ collectionPath, collectionName, remoteUrl, onClose })
   return (
     <Modal
       size="md"
-      title="Remove Git Remote"
-      confirmText="Remove"
+      title={uiText('Remove Git Remote')}
+      confirmText={uiText('Remove')}
       confirmButtonColor="primary"
       handleConfirm={handleConfirm}
       handleCancel={onClose}

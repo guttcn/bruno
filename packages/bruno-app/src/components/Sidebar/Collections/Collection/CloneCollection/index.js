@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -17,6 +18,7 @@ import { nextCopyName } from '@usebruno/common/utils';
 import get from 'lodash/get';
 
 const CloneCollection = ({ onClose, collectionUid }) => {
+  const uiText = useUiTranslation();
   const inputRef = useRef();
   const dispatch = useDispatch();
   const [isEditing, toggleEditing] = useState(false);
@@ -99,11 +101,11 @@ const CloneCollection = ({ onClose, collectionUid }) => {
   const onSubmit = () => formik.handleSubmit();
 
   return (
-    <Modal size="md" title="Clone Collection" confirmText="Create" handleConfirm={onSubmit} handleCancel={onClose}>
+    <Modal size="md" title="Clone Collection" confirmText={uiText('Create')} handleConfirm={onSubmit} handleCancel={onClose}>
       <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
         <div>
           <label htmlFor="collection-name" className="flex items-center font-medium">
-            Name
+            {uiText('Name')}
           </label>
           <input
             id="collection-name"
@@ -126,7 +128,7 @@ const CloneCollection = ({ onClose, collectionUid }) => {
           ) : null}
 
           <label htmlFor="collection-location" className="block font-medium mt-3">
-            Location
+            {uiText('Location')}
           </label>
           <input
             id="collection-location"
@@ -149,17 +151,17 @@ const CloneCollection = ({ onClose, collectionUid }) => {
               className="text-link cursor-pointer hover:underline"
               onClick={browse}
             >
-              Browse
+              {uiText('Browse')}
             </span>
           </div>
 
           <div className="mt-4">
             <div className="flex items-center justify-between">
               <label htmlFor="filename" className="flex items-center font-medium">
-                Folder Name
+                {uiText('Folder Name')}
                 <Help width="300">
                   <p>
-                    The name of the folder used to store the collection.
+                    {uiText('The name of the folder used to store the collection.')}
                   </p>
                   <p className="mt-2">
                     You can choose a folder name different from your collection's name or one compatible with filesystem rules.

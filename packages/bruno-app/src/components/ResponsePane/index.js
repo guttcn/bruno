@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useEffect, useMemo, useRef, useCallback } from 'react';
 import find from 'lodash/find';
 import classnames from 'classnames';
@@ -33,6 +34,7 @@ import useStoredEntries from 'hooks/useStoredEntries';
 const RIGHT_CONTENT_EXPANDED_WIDTH = 135;
 
 const ResponsePane = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const tabs = useSelector((state) => state.tabs.tabs);
   const activeTabUid = useSelector((state) => state.tabs.activeTabUid);
@@ -126,17 +128,17 @@ const ResponsePane = ({ item, collection }) => {
     return [
       {
         key: 'response',
-        label: 'Response',
+        label: uiText('Response'),
         indicator: null
       },
       {
         key: 'headers',
-        label: 'Headers',
+        label: uiText('Headers'),
         indicator: responseHeadersCount > 0 ? <sup className="ml-1 font-medium">{responseHeadersCount}</sup> : null
       },
       {
         key: 'timeline',
-        label: 'Timeline',
+        label: uiText('Timeline'),
         indicator: null
       },
       {
@@ -152,7 +154,7 @@ const ResponsePane = ({ item, collection }) => {
         indicator: null
       }
     ];
-  }, [responseHeadersCount, item.testResults, item.assertionResults, item.preRequestTestResults, item.postResponseTestResults]);
+  }, [responseHeadersCount, item.testResults, item.assertionResults, item.preRequestTestResults, item.postResponseTestResults, uiText]);
 
   const getTabPanel = (tab) => {
     switch (tab) {
@@ -198,7 +200,7 @@ const ResponsePane = ({ item, collection }) => {
       }
 
       default: {
-        return <div>404 | Not found</div>;
+        return <div>{uiText('404 | Not found')}</div>;
       }
     }
   };
@@ -228,11 +230,11 @@ const ResponsePane = ({ item, collection }) => {
   }
 
   if (!activeTabUid) {
-    return <div>Something went wrong</div>;
+    return <div>{uiText('Something went wrong')}</div>;
   }
 
   if (!focusedTab || !focusedTab.uid || !focusedTab.responsePaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">{uiText('An error occurred!')}</div>;
   }
 
   const alertsSection = !isLoading && isResponseTabActive ? (

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import StyledWrapper from './StyledWrapper';
@@ -15,6 +16,7 @@ import { DEFAULT_PRESET_REQUEST_TYPE } from 'utils/common/constants';
 import { requestTypeItems } from './constants';
 
 const PresetsSettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const initialPresets = { requestType: DEFAULT_PRESET_REQUEST_TYPE, requestUrl: '' };
 
@@ -72,7 +74,7 @@ const PresetsSettings = ({ collection }) => {
     <StyledWrapper className="h-full w-full">
       <FieldList className="presets-settings bruno-form">
         <SettingsHeader
-          title="Presets"
+          title={uiText('Presets')}
           description="Set defaults for new requests and the environment this collection opens with."
         />
         <FieldList gap="lg" className="presets-fields">
@@ -101,7 +103,7 @@ const PresetsSettings = ({ collection }) => {
               data-testid="presets-request-url"
               type="text"
               name="requestUrl"
-              placeholder="Request URL"
+              placeholder={uiText('Request URL')}
               aria-describedby="request-url-description"
               className="block textbox mousetrap"
               autoComplete="off"
@@ -142,7 +144,7 @@ const PresetsSettings = ({ collection }) => {
         </FieldList>
 
         <Button type="button" size="base" className="self-start mt-2" data-testid="presets-save-btn" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </FieldList>
     </StyledWrapper>

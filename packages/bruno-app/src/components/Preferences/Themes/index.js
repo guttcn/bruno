@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { rgba } from 'polished';
 import { useTheme } from 'providers/Theme';
@@ -36,6 +37,7 @@ const ThemeVariantCard = ({ theme, isSelected, onClick }) => {
 };
 
 const Themes = () => {
+  const uiText = useUiTranslation();
   const {
     storedTheme,
     setStoredTheme,
@@ -78,7 +80,7 @@ const Themes = () => {
     <StyledWrapper>
       <div className="flex flex-col gap-4 w-full appearance-container">
         <div>
-          <div className="section-header">Appearance</div>
+          <div className="section-header">{uiText('Appearance')}</div>
         </div>
 
         <div className="flex gap-3 theme-mode-selector justify-start">

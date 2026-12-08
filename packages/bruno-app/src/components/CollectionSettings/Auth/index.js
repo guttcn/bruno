@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import get from 'lodash/get';
 import { useDispatch } from 'react-redux';
@@ -17,6 +18,7 @@ import OAuth1 from './Oauth1';
 import Button from 'ui/Button';
 
 const Auth = ({ collection }) => {
+  const uiText = useUiTranslation();
   const authMode = collection.draft?.root ? get(collection, 'draft.root.request.auth.mode') : get(collection, 'root.request.auth.mode');
   const dispatch = useDispatch();
 
@@ -61,7 +63,7 @@ const Auth = ({ collection }) => {
     <StyledWrapper className="w-full h-full">
       <div className="text-xs mb-4 text-muted">
         Configures authentication for the entire collection. This applies to all requests using the{' '}
-        <span className="font-medium">Inherit</span> option in the <span className="font-medium">Auth</span> tab.
+        <span className="font-medium">{uiText('Inherit')}</span> option in the <span className="font-medium">{uiText('Auth')}</span> tab.
       </div>
       <div className="flex flex-grow justify-start items-center">
         <AuthMode collection={collection} />
@@ -69,7 +71,7 @@ const Auth = ({ collection }) => {
       {getAuthView()}
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </div>
     </StyledWrapper>

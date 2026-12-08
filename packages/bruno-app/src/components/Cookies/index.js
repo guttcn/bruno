@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Modal from 'components/Modal';
@@ -62,6 +63,7 @@ const DeleteCookieModal = ({ onClose, cookieName, onDelete }) => (
 );
 
 const CollectionProperties = ({ onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const cookies = useSelector((state) => state.app.cookies) || [];
   const [isModifyCookieModalOpen, setIsModifyCookieModalOpen] = useState(false);
@@ -126,12 +128,12 @@ const CollectionProperties = ({ onClose }) => {
     <>
       <Modal
         size="xl"
-        title="Cookies"
+        title={uiText('Cookies')}
         hideFooter={true}
         handleCancel={onClose}
         customHeader={shouldShowHeader ? (
           <StyledWrapper className="header flex items-center justify-between w-full">
-            <h2 className="text-xs font-medium">Cookies</h2>
+            <h2 className="text-xs font-medium">{uiText('Cookies')}</h2>
             <input
               type="search"
               placeholder="Search by domain"
@@ -150,7 +152,7 @@ const CollectionProperties = ({ onClose }) => {
                 handleAddCookie();
               }}
             >
-              <span>Add Cookie</span>
+              <span>{uiText('Add Cookie')}</span>
             </Button>
           </StyledWrapper>
         ) : null}
@@ -172,7 +174,7 @@ const CollectionProperties = ({ onClose }) => {
                   handleAddCookie();
                 }}
               >
-                Add Cookie
+                {uiText('Add Cookie')}
               </Button>
             </div>
           ) : cookies.length && !filteredCookies.length ? (
@@ -223,13 +225,13 @@ const CollectionProperties = ({ onClose }) => {
                         <table className="w-full">
                           <thead>
                             <tr className="text-left">
-                              <th className="py-2 px-4 font-medium w-32">Name</th>
-                              <th className="py-2 px-4 font-medium w-52">Value</th>
-                              <th className="py-2 px-4 font-medium">Path</th>
+                              <th className="py-2 px-4 font-medium w-32">{uiText('Name')}</th>
+                              <th className="py-2 px-4 font-medium w-52">{uiText('Value')}</th>
+                              <th className="py-2 px-4 font-medium">{uiText('Path')}</th>
                               <th className="py-2 px-4 font-medium">Expires</th>
-                              <th className="py-2 px-4 font-medium text-center">Secure</th>
+                              <th className="py-2 px-4 font-medium text-center">{uiText('Secure')}</th>
                               <th className="py-2 px-4 font-medium text-center">HTTP Only</th>
-                              <th className="py-2 px-4 font-medium text-right w-24">Actions</th>
+                              <th className="py-2 px-4 font-medium text-right w-24">{uiText('Actions')}</th>
                             </tr>
                           </thead>
                           <tbody>

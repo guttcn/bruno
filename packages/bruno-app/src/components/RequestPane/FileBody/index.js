@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { get, cloneDeep } from 'lodash';
 import { IconTrash } from '@tabler/icons';
@@ -12,6 +13,7 @@ import MultiLineEditor from 'components/MultiLineEditor';
 import { AUTOCOMPLETE_TRIGGER } from 'utils/common/constants';
 
 const FileBody = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const params = item.draft ? get(item, 'draft.request.body.file') : get(item, 'request.body.file');
@@ -74,18 +76,18 @@ const FileBody = ({ item, collection }) => {
         <thead>
           <tr>
             <td>
-              <div title="File" className="flex items-center justify-start">File</div>
+              <div title={uiText('File')} className="flex items-center justify-start">{uiText('File')}</div>
             </td>
             <td>
               <div title="Content-Type" className="flex items-center justify-start">Content-Type</div>
             </td>
             <td>
-              <div title="Selected" className="flex items-center justify-start min-w-0">
-                <span className="truncate">Selected</span>
+              <div title={uiText('Selected')} className="flex items-center justify-start min-w-0">
+                <span className="truncate">{uiText('Selected')}</span>
               </div>
             </td>
             <td>
-              <div title="Description" className="flex items-center justify-start">Description</div>
+              <div title={uiText('Description')} className="flex items-center justify-start">{uiText('Description')}</div>
             </td>
             <td></td>
           </tr>
@@ -118,7 +120,7 @@ const FileBody = ({ item, collection }) => {
                         className="flex items-center justify-center"
                         onSave={onSave}
                         theme={storedTheme}
-                        placeholder="Auto"
+                        placeholder={uiText('Auto')}
                         value={param.contentType}
                         onChange={(newValue) =>
                           handleParamChange(
@@ -166,7 +168,7 @@ const FileBody = ({ item, collection }) => {
                         onRun={handleRun}
                         collection={collection}
                         item={item}
-                        placeholder={!param.filePath && !param.description ? 'Description' : ''}
+                        placeholder={!param.filePath && !param.description ? uiText('Description') : ''}
                         variableAutocomplete={AUTOCOMPLETE_TRIGGER.DOUBLE_BRACE}
                       />
                     </td>

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import { IconAlertCircle, IconChevronDown, IconKey } from '@tabler/icons';
 import Select from 'ui/Select';
@@ -12,6 +13,7 @@ const SshFallbackPanel = ({
   repositoryUrl,
   onRepositoryUrlChange
 }) => {
+  const uiText = useUiTranslation();
   const [showDetails, setShowDetails] = useState(false);
 
   return (
@@ -62,7 +64,7 @@ const SshFallbackPanel = ({
         </div>
         <div className="flex-1 min-w-0">
           <label htmlFor="ssh-repository-url" className="block font-semibold">
-            Repository URL
+            {uiText('Repository URL')}
           </label>
           <input
             id="ssh-repository-url"

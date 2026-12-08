@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
@@ -6,6 +7,7 @@ import { removeCollectionFromWorkspaceAction } from 'providers/ReduxStore/slices
 import { findCollectionByUid } from 'utils/collections/index';
 
 const DeleteCollection = ({ onClose, collectionUid, workspaceUid }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const collection = useSelector((state) => findCollectionByUid(state.collections.collections, collectionUid));
   const workspace = useSelector((state) => state.workspaces.workspaces.find((w) => w.uid === workspaceUid));
@@ -33,7 +35,7 @@ const DeleteCollection = ({ onClose, collectionUid, workspaceUid }) => {
 
   return (
     <TypeToConfirmDeleteModal
-      title="Delete Collection"
+      title={uiText('Delete Collection')}
       name={collection.name}
       pathname={collection.pathname}
       warning="This action cannot be undone. The collection files will be permanently deleted from disk."

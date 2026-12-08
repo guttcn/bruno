@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import AwsV4Auth from '../AwsV4Auth';
 import BearerAuth from '../BearerAuth';
@@ -11,11 +12,12 @@ import EdgeGridAuth from '../EdgeGridAuth';
 import OAuth2 from '../OAuth2/index';
 
 const AuthFields = ({ authMode, collection, item, request, save, updateAuth, readOnly }) => {
+  const uiText = useUiTranslation();
   const authProps = { collection, item, request, save, updateAuth, readOnly };
 
   switch (authMode) {
     case 'none': {
-      return <div className="mt-2">No Auth</div>;
+      return <div className="mt-2">{uiText('No Auth')}</div>;
     }
     case 'awsv4': {
       return <AwsV4Auth {...authProps} />;

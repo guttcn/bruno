@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React from 'react';
 import Modal from 'components/Modal';
 import { useSelector, useDispatch } from 'react-redux';
@@ -6,6 +7,7 @@ import { recursivelyGetAllItemUids } from 'utils/collections';
 import toast from 'react-hot-toast';
 
 const IgnoreCollectionItem = ({ onClose, item, collectionUid }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const collection = useSelector((state) => state.collections.collections?.find((c) => c.uid === collectionUid));
   const isYamlCollection = collection?.format === 'yml' || Boolean(collection?.brunoConfig?.opencollection);
@@ -29,7 +31,7 @@ const IgnoreCollectionItem = ({ onClose, item, collectionUid }) => {
     <Modal
       size="md"
       title="Ignore Folder"
-      confirmText="Ignore"
+      confirmText={uiText('Ignore')}
       dataTestId="ignore-folder-modal"
       handleConfirm={onConfirm}
       handleCancel={onClose}

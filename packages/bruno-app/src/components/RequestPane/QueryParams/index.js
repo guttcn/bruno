@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useCallback, useRef } from 'react';
 import get from 'lodash/get';
 import InfoTip from 'components/InfoTip';
@@ -19,6 +20,7 @@ import { usePersistedState } from 'hooks/usePersistedState';
 import { useTrackScroll } from 'hooks/useTrackScroll';
 
 const QueryParams = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const tabs = useSelector((state) => state.tabs.tabs);
@@ -120,7 +122,7 @@ const QueryParams = ({ item, collection }) => {
           collection={collection}
           item={item}
           variablesAutocomplete={true}
-          placeholder={!value ? 'Value' : ''}
+          placeholder={!value ? uiText('Value') : ''}
         />
       )
     },
@@ -179,7 +181,7 @@ const QueryParams = ({ item, collection }) => {
     <StyledWrapper className="w-full flex flex-col" ref={wrapperRef}>
       <div className="flex-1">
         <div className="mb-3 title text-xs">
-          <span>Query</span>
+          <span>{uiText('Query')}</span>
         </div>
         <EditableTable
           tableId="query-params"
@@ -200,12 +202,12 @@ const QueryParams = ({ item, collection }) => {
             data-testid="bulk-edit-toggle"
             onClick={toggleBulkEditMode}
           >
-            Bulk Edit
+            {uiText('Bulk Edit')}
           </button>
         </div>
 
         <div className="mb-3 title text-xs flex items-stretch">
-          <span>Path</span>
+          <span>{uiText('Path')}</span>
           <InfoTip className="tooltip-mod" infotipId="path-param-InfoTip">
             <div>
               Path variables are automatically added whenever the

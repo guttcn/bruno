@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useRef, forwardRef } from 'react';
 import { IconCaretDown } from '@tabler/icons';
 import Dropdown from 'components/Dropdown';
@@ -20,6 +21,7 @@ const RAW_MODES = [
 ];
 
 const WSRequestBodyMode = ({ mode, onModeChange }) => {
+  const uiText = useUiTranslation();
   const dropdownTippyRef = useRef();
   const onDropdownCreate = (ref) => (dropdownTippyRef.current = ref);
 
@@ -46,7 +48,7 @@ const WSRequestBodyMode = ({ mode, onModeChange }) => {
           placement="bottom-end"
           appendTo={() => document.body}
         >
-          <div className="label-item font-medium">Raw</div>
+          <div className="label-item font-medium">{uiText('Raw')}</div>
           {RAW_MODES.map((d) => (
             <div
               className="dropdown-item"

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import StyledWrapper from './StyledWrapper';
@@ -5,6 +6,7 @@ import { clearRequestTimeline } from 'providers/ReduxStore/slices/collections/in
 import { clearStoredEntries } from 'utils/request-exchanges';
 
 const ClearTimeline = ({ collection, item }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   const clearResponse = () => {
@@ -19,8 +21,8 @@ const ClearTimeline = ({ collection, item }) => {
 
   return (
     <StyledWrapper className="flex items-center">
-      <button type="button" onClick={clearResponse} className="text-link hover:underline whitespace-nowrap" title="Clear Timeline">
-        Clear Timeline
+      <button type="button" onClick={clearResponse} className="text-link hover:underline whitespace-nowrap" title={uiText('Clear Timeline')}>
+        {uiText('Clear Timeline')}
       </button>
     </StyledWrapper>
   );

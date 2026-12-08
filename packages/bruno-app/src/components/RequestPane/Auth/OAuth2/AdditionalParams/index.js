@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import { useDispatch } from 'react-redux';
 import React, { useState } from 'react';
 import get from 'lodash/get';
@@ -10,6 +11,7 @@ import StyledWrapper from './StyledWrapper';
 import Table from 'components/Table/index';
 
 const AdditionalParams = ({ item = {}, request, updateAuth, collection, handleSave, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
 
@@ -294,7 +296,7 @@ const AdditionalParams = ({ item = {}, request, updateAuth, collection, handleSa
           onClick={handleAddNewAdditionalParam}
         >
           <IconPlus size={16} strokeWidth={1.5} style={{ marginLeft: '2px' }} />
-          <span className="ml-1 text-gray-500">Add Parameter</span>
+          <span className="ml-1 text-gray-500">{uiText('Add Parameter')}</span>
         </button>
       )}
     </StyledWrapper>

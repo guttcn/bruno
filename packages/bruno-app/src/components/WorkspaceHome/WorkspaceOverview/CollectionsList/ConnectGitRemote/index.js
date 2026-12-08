@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useRef, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -8,6 +9,7 @@ import { isGitRepositoryUrl } from 'utils/git';
 import { connectCollectionToGit } from 'providers/ReduxStore/slices/workspaces/actions';
 
 const ConnectGitRemote = ({ collectionPath, collectionName, initialUrl = '', onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const activeWorkspaceUid = useSelector((state) => state.workspaces.activeWorkspaceUid);
@@ -68,7 +70,7 @@ const ConnectGitRemote = ({ collectionPath, collectionName, initialUrl = '', onC
         ) : null}
         <div>
           <label htmlFor="remoteUrl" className="block font-medium">
-            Git Remote URL
+            {uiText('Git Remote URL')}
           </label>
           <input
             id="remoteUrl"

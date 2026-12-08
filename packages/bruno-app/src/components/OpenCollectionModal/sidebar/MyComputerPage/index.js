@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useMemo } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { IconAlertTriangle, IconDeviceLaptop } from '@tabler/icons';
@@ -35,6 +36,7 @@ const describeSearchedPlaces = (locations) => {
 };
 
 const MyComputerPage = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { status, locations, error } = useSelector((state) => state.openCollectionModal.myComputer);
   const collections = useSelector(selectMyComputerCollections);
@@ -59,7 +61,7 @@ const MyComputerPage = () => {
 
   const openFolderButton = (
     <Button color="primary" fullWidth onClick={chooseFolders} data-testid="my-computer-open-folder" aria-describedby="my-computer-open-folder-hint-text">
-      Open a collection folder…
+      {uiText('Open a collection folder…')}
       <ChooseFolderHint id="my-computer-open-folder-hint" />
     </Button>
   );
@@ -74,7 +76,7 @@ const MyComputerPage = () => {
           <>
             {openFolderButton}
             <Button variant="outline" color="secondary" fullWidth onClick={() => dispatch(scanMyComputer())} data-testid="my-computer-retry">
-              Try again
+              {uiText('Try again')}
             </Button>
           </>
         )}
@@ -88,7 +90,7 @@ const MyComputerPage = () => {
   if (locations === null) {
     return (
       <EmptyState key="loading" data-testid="my-computer-loading">
-        Loading…
+        {uiText('Loading…')}
       </EmptyState>
     );
   }
@@ -116,7 +118,7 @@ const MyComputerPage = () => {
               onClick={() => showPage(OPEN_COLLECTION_PAGE.IMPORT)}
               data-testid="my-computer-import"
             >
-              Import it
+              {uiText('Import it')}
             </button>
           </>
         )}

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useCallback, useRef } from 'react';
 import get from 'lodash/get';
 import toast from 'react-hot-toast';
@@ -27,6 +28,7 @@ const fileBasename = (filePath) =>
   filePath ? path.basename(normalizePath(String(filePath))) : '';
 
 const MultipartFormParams = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const wrapperRef = useRef(null);
@@ -200,7 +202,7 @@ const MultipartFormParams = ({ item, collection }) => {
                 allowNewlines={true}
                 collection={collection}
                 item={item}
-                placeholder={!value ? 'Value' : ''}
+                placeholder={!value ? uiText('Value') : ''}
                 variableAutocomplete={AUTOCOMPLETE_TRIGGER.DOUBLE_BRACE}
               />
             </div>
@@ -208,7 +210,7 @@ const MultipartFormParams = ({ item, collection }) => {
               data-testid="multipart-file-upload"
               className="upload-btn ml-1"
               onClick={() => handleBrowseFiles(row, onChange)}
-              title="Select File"
+              title={uiText('Select File')}
             >
               <IconUpload size={16} />
             </button>
@@ -225,7 +227,7 @@ const MultipartFormParams = ({ item, collection }) => {
         <SingleLineEditor
           onSave={onSave}
           theme={storedTheme}
-          placeholder={!value ? 'Auto' : ''}
+          placeholder={!value ? uiText('Auto') : ''}
           value={value || ''}
           onChange={onChange}
           onRun={handleRun}

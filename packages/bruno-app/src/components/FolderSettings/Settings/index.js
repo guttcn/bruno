@@ -1,8 +1,10 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { IconTag } from '@tabler/icons';
 import Tags from './Tags/index';
 
 const Settings = ({ folder, collection }) => {
+  const uiText = useUiTranslation();
   return (
     <div className="h-full w-full">
       <div className="text-xs mb-4 text-muted">Configure settings for this folder.</div>
@@ -10,7 +12,7 @@ const Settings = ({ folder, collection }) => {
         <div className="mb-6">
           <h3 className="text-xs font-medium flex items-center gap-1 mb-4">
             <IconTag size={16} />
-            Tags
+            {uiText('Tags')}
           </h3>
           <Tags folder={folder} collection={collection} />
         </div>

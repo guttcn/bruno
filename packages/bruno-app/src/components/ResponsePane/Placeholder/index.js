@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import { IconSend } from '@tabler/icons';
 import { useSelector } from 'react-redux';
@@ -11,6 +12,7 @@ const KEY_BINDING_ACTIONS = [
 ];
 
 const Placeholder = () => {
+  const uiText = useUiTranslation();
   const os = getKeyBindingDisplayOS();
   const preferences = useSelector((state) => state.app.preferences);
   const isVerticalLayout = preferences?.layout?.responsePaneOrientation === 'vertical';
@@ -36,7 +38,7 @@ const Placeholder = () => {
         <div className="flex flex-1 flex-col items-end px-1">
           {keyBindingActions.map(({ label, action }) => (
             <div key={label} className="px-1 py-2" data-testid={`response-placeholder-shortcut-label-${action}`}>
-              {label}
+              {uiText(label)}
             </div>
           ))}
         </div>

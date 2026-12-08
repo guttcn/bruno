@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
@@ -11,6 +12,7 @@ import ApiSpecs from 'components/Sidebar/ApiSpecs';
 import SidebarSection from 'components/Sidebar/SidebarSection';
 
 const ApiSpecsSection = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const [createApiSpecModalOpen, setCreateApiSpecModalOpen] = useState(false);
 
@@ -25,7 +27,7 @@ const ApiSpecsSection = () => {
     {
       id: 'create-api-spec',
       leftSection: IconPlus,
-      label: 'Create API Spec',
+      label: uiText('Create API Spec'),
       onClick: () => {
         setCreateApiSpecModalOpen(true);
       }
@@ -33,7 +35,7 @@ const ApiSpecsSection = () => {
     {
       id: 'open-api-spec',
       leftSection: IconFileCode,
-      label: 'Open API Spec',
+      label: uiText('Open API Spec'),
       onClick: () => {
         handleOpenApiSpec();
       }

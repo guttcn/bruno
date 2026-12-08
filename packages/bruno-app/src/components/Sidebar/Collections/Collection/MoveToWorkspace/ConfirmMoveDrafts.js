@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { flattenItems, isItemARequest, hasRequestChanges, findCollectionByUid } from 'utils/collections';
@@ -13,6 +14,7 @@ import StyledWrapper from './StyledWrapper';
 const MAX_UNSAVED_REQUESTS_TO_SHOW = 5;
 
 const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const [isMoving, setIsMoving] = useState(false);
 
@@ -113,7 +115,7 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
     <StyledWrapper>
       <Modal
         size="md"
-        title="Move into Workspace"
+        title={uiText('Move into Workspace')}
         handleCancel={onClose}
         disableEscapeKey={true}
         disableCloseOnOutsideClick={true}
@@ -122,10 +124,10 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
       >
         <div className="flex items-center">
           <IconAlertTriangle size={32} strokeWidth={1.5} className="warning-text" />
-          <h1 className="ml-2 text-lg font-medium">Hold on..</h1>
+          <h1 className="ml-2 text-lg font-medium">{uiText('Hold on..')}</h1>
         </div>
         <p className="mt-4">
-          You have unsaved changes in <span className="font-medium">{allDrafts.length}</span>{' '}
+          {uiText('You have unsaved changes in')} <span className="font-medium">{allDrafts.length}</span>{' '}
           {pluralizeWord('request', allDrafts.length)}.
         </p>
 
@@ -133,7 +135,7 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
         {currentDrafts.length > 0 && (
           <div className="mt-4">
             <p className="text-sm font-medium mb-2">
-              Saved {pluralizeWord('Request', currentDrafts.length)} ({currentDrafts.length})
+              {uiText('Saved')} {pluralizeWord('Request', currentDrafts.length)} ({currentDrafts.length})
             </p>
             <ul className="ml-2">
               {currentDrafts.slice(0, MAX_UNSAVED_REQUESTS_TO_SHOW).map((item) => {
@@ -157,7 +159,7 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
         {currentTransientDrafts.length > 0 && (
           <div className="mt-4">
             <p className="text-sm font-medium mb-2">
-              Transient {pluralizeWord('Request', currentTransientDrafts.length)} ({currentTransientDrafts.length})
+              {uiText('Transient')} {pluralizeWord('Request', currentTransientDrafts.length)} ({currentTransientDrafts.length})
             </p>
             <p className="text-xs transient-hint mb-3">
               These requests need to be saved individually before moving the collection.
@@ -179,7 +181,7 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
                       disabled={isMoving}
                       icon={<IconDeviceFloppy size={14} strokeWidth={1.5} />}
                     >
-                      Save
+                      {uiText('Save')}
                     </Button>
                   </div>
                 );
@@ -196,7 +198,7 @@ const ConfirmMoveDrafts = ({ onClose, collection, collectionUid }) => {
           </div>
           <div>
             <Button data-testid="move-workspace-cancel" className="mr-2" color="secondary" variant="ghost" onClick={onClose} disabled={isMoving}>
-              Cancel
+              {uiText('Cancel')}
             </Button>
             <Button
               data-testid="move-workspace-save-and-move"

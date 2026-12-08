@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import {
   IconSpeakerphone,
@@ -69,11 +70,12 @@ const SUPPORT_GROUPS = [
 ];
 
 const Support = () => {
+  const uiText = useUiTranslation();
   const { t } = useTranslation();
 
   return (
     <StyledWrapper className="w-full">
-      <div className="section-header">Support</div>
+      <div className="section-header">{uiText('Support')}</div>
 
       {SUPPORT_GROUPS.map((group) => (
         <section className="support-group" key={group.key} aria-labelledby={`support-${group.key}-label`}>

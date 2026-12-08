@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { IconAlertTriangle, IconHistory } from '@tabler/icons';
@@ -18,6 +19,7 @@ import { describeLastUse } from '../../utils/relative-time';
 import { isSameOpenCollections, mergeOpenCollections } from './utils';
 
 const RecentsPage = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { status, items, error } = useSelector((state) => state.openCollectionModal.recents);
   const openCollections = useSelector(selectOpenCollections, isSameOpenCollections);
@@ -31,7 +33,7 @@ const RecentsPage = () => {
 
   const openFolderButton = (
     <Button color="primary" onClick={chooseFolders} data-testid="recents-open-folder" aria-describedby="recents-open-folder-hint-text">
-      Open a collection folder…
+      {uiText('Open a collection folder…')}
       <ChooseFolderHint id="recents-open-folder-hint" />
     </Button>
   );
@@ -46,7 +48,7 @@ const RecentsPage = () => {
           <>
             {openFolderButton}
             <Button variant="outline" color="secondary" onClick={() => dispatch(loadRecentCollections())} data-testid="recents-retry">
-              Try again
+              {uiText('Try again')}
             </Button>
           </>
         )}
@@ -60,7 +62,7 @@ const RecentsPage = () => {
   if (status === 'idle' || status === 'loading') {
     return (
       <EmptyState key="loading" isLoading data-testid="recents-loading">
-        Loading…
+        {uiText('Loading…')}
       </EmptyState>
     );
   }
@@ -73,7 +75,7 @@ const RecentsPage = () => {
         title="No Recent collections here.."
         actions={(
           <Button size="sm" variant="outline" color="secondary" onClick={chooseFolders} data-testid="recents-open-folder">
-            Choose folder
+            {uiText('Choose folder')}
           </Button>
         )}
         data-testid="recents-empty"

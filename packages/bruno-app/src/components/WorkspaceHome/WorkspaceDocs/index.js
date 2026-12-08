@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { saveWorkspaceDocs } from 'providers/ReduxStore/slices/workspaces/actions';
@@ -10,6 +11,7 @@ import { usePersistedState } from 'hooks/usePersistedState';
 import DocsEditor from 'components/Documentation/DocsEditor';
 
 const WorkspaceDocs = ({ workspace }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState(false);
   const [isMarkdownMode, setIsMarkdownMode] = useState(false);
@@ -70,7 +72,7 @@ const WorkspaceDocs = ({ workspace }) => {
       <div className="docs-header">
         <div className="docs-title">
           <IconFileText size={16} strokeWidth={1.5} />
-          <span>Documentation</span>
+          <span>{uiText('Documentation')}</span>
         </div>
         {hasDocs && !isEditing && (
           <ActionIcon className="edit-btn" onClick={toggleViewMode}>
@@ -106,7 +108,7 @@ const WorkspaceDocs = ({ workspace }) => {
             {isEditing && (
               <div className="editor-actions">
                 <Button onClick={onSave}>
-                  Save
+                  {uiText('Save')}
                 </Button>
               </div>
             )}
@@ -127,7 +129,7 @@ const WorkspaceDocs = ({ workspace }) => {
               <li>Resources & FAQs</li>
             </ul>
             <Button color="light" size="sm" icon={<IconPlus size={14} strokeWidth={1.5} />} onClick={handleAddDocumentation}>
-              Add Documentation
+              {uiText('Add Documentation')}
             </Button>
           </div>
         )}

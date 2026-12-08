@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useRef, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -8,6 +9,7 @@ import { renameCollection } from 'providers/ReduxStore/slices/collections/action
 import { findCollectionByUid } from 'utils/collections/index';
 
 const RenameCollection = ({ collectionUid, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const collection = useSelector((state) => findCollectionByUid(state.collections.collections, collectionUid));
@@ -42,11 +44,11 @@ const RenameCollection = ({ collectionUid, onClose }) => {
   const onSubmit = () => formik.handleSubmit();
 
   return (
-    <Modal size="md" title="Rename Collection" confirmText="Rename" handleConfirm={onSubmit} handleCancel={onClose} dataTestId="rename-collection-modal">
+    <Modal size="md" title={uiText('Rename Collection')} confirmText={uiText('Rename')} handleConfirm={onSubmit} handleCancel={onClose} dataTestId="rename-collection-modal">
       <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
         <div>
           <label htmlFor="name" className="block font-medium">
-            Name
+            {uiText('Name')}
           </label>
           <input
             id="collection-name"

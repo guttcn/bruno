@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -17,6 +18,7 @@ import { sanitizeName, validateName, validateNameError } from 'utils/common/rege
 const MAX_FILENAME_LENGTH = 255;
 
 const CloneApiSpec = ({ apiSpec, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const workspaceLocation = useDefaultApiSpecLocation();
   const sourceFolder = path.dirname(apiSpec.pathname);
@@ -78,7 +80,7 @@ const CloneApiSpec = ({ apiSpec, onClose }) => {
     <Modal
       size="md"
       title="Clone API Spec"
-      confirmText="Clone"
+      confirmText={uiText('Clone')}
       confirmDisabled={formik.isSubmitting}
       handleConfirm={formik.handleSubmit}
       handleCancel={onClose}
@@ -86,7 +88,7 @@ const CloneApiSpec = ({ apiSpec, onClose }) => {
     >
       <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="api-spec-clone-name" className="block font-semibold">
-          Name
+          {uiText('Name')}
         </label>
         <input
           id="api-spec-clone-name"

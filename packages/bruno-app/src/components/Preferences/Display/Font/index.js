@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import get from 'lodash/get';
 import debounce from 'lodash/debounce';
@@ -7,6 +8,7 @@ import StyledWrapper from './StyledWrapper';
 import toast from 'react-hot-toast';
 
 const Font = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const isInitialMount = useRef(true);
@@ -63,7 +65,7 @@ const Font = () => {
     <StyledWrapper>
       <div className="flex flex-row gap-2 w-full">
         <div className="w-4/5">
-          <label className="block">Code Editor Font</label>
+          <label className="block">{uiText('Code Editor Font')}</label>
           <input
             type="text"
             className="block textbox mt-2 w-full"
@@ -76,7 +78,7 @@ const Font = () => {
           />
         </div>
         <div className="w-1/5">
-          <label className="block">Font Size</label>
+          <label className="block">{uiText('Font Size')}</label>
           <input
             type="number"
             className="block textbox mt-2 w-full"

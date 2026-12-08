@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import { IconFile, IconSettings, IconAlertCircle } from '@tabler/icons';
 import { getBasename } from 'utils/common/path';
@@ -12,12 +13,13 @@ const ProtoFilesTab = ({
   onOpenCollectionProtobufSettings,
   onSelectProtoFile
 }) => {
+  const uiText = useUiTranslation();
   return (
     <StyledWrapper>
       {collectionProtoFiles && collectionProtoFiles.length > 0 && (
         <div className="content-wrapper">
           <div className="header-wrapper">
-            <div className="header-text">From Collection Settings</div>
+            <div className="header-text">{uiText('From Collection Settings')}</div>
             <button
               onClick={onOpenCollectionProtobufSettings}
               className="settings-button"

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import { useDispatch, useSelector } from 'react-redux';
 import { IconRefresh } from '@tabler/icons';
 import ActionIcon from 'ui/ActionIcon';
@@ -8,6 +9,7 @@ import { countSearchLocations, searchesWholeComputer } from '../../../utils/sear
 import StyledWrapper from './StyledWrapper';
 
 const MyComputerSubtitle = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const status = useSelector((state) => state.openCollectionModal.myComputer.status);
   const locations = useSelector((state) => state.openCollectionModal.myComputer.locations);
@@ -42,8 +44,8 @@ const MyComputerSubtitle = () => {
         type="button"
         size="xs"
         className="subtitle-rescan"
-        aria-label="Rescan locations"
-        title="Rescan locations"
+        aria-label={uiText('Rescan locations')}
+        title={uiText('Rescan locations')}
         aria-disabled={isScanning}
         onClick={isScanning ? undefined : () => dispatch(scanMyComputer())}
         data-testid="my-computer-rescan"

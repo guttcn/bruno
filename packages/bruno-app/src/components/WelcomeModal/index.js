@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import get from 'lodash/get';
@@ -16,6 +17,7 @@ import StyledWrapper from './StyledWrapper';
 const TOTAL_STEPS = 4;
 
 const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpenCollection, onStartRequest }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const defaultLocation = get(preferences, 'general.defaultLocation', '');
@@ -138,12 +140,12 @@ const WelcomeModal = ({ onDismiss, onImportCollection, onCreateCollection, onOpe
             </Button>
             {step > 1 && (
               <Button type="button" color="secondary" variant="ghost" onClick={() => goTo(step - 1)}>
-                Back
+                {uiText('Back')}
               </Button>
             )}
             {!isLastStep && (
               <Button type="button" onClick={() => goTo(step + 1)}>
-                {step === 1 ? 'Get Started' : 'Next'}
+                {step === 1 ? 'Get Started' : uiText('Next')}
               </Button>
             )}
             {isLastStep && (

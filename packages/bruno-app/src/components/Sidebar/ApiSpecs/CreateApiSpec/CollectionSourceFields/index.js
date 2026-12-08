@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import { Tooltip } from 'react-tooltip';
 import MenuDropdown from 'ui/MenuDropdown';
@@ -23,6 +24,7 @@ const CollectionSourceFields = ({
   onSelectEnvironment,
   onBrowseCollection
 }) => {
+  const uiText = useUiTranslation();
   const hasWorkspaceCollections = workspaceCollections.length > 0;
 
   const sourceItems = COLLECTION_SOURCE_ITEMS.map((item) => (
@@ -127,7 +129,7 @@ const CollectionSourceFields = ({
           {collectionLocation ? (
             <div className="mt-1">
               <span className="text-link cursor-pointer hover:underline" onClick={onBrowseCollection}>
-                Browse
+                {uiText('Browse')}
               </span>
             </div>
           ) : null}

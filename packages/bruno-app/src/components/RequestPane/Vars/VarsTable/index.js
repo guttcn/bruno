@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from 'providers/Theme';
@@ -19,6 +20,7 @@ import { AUTOCOMPLETE_TRIGGER } from 'utils/common/constants';
 import { findUsedVarsRowUids, plainVariableUsageWarning } from 'utils/sensitive-fields';
 
 const VarsTable = ({ item, collection, vars, varType, initialScroll = 0, isDraft }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const tabs = useSelector((state) => state.tabs.tabs);
@@ -90,8 +92,8 @@ const VarsTable = ({ item, collection, vars, varType, initialScroll = 0, isDraft
       key: 'value',
       name: varType === 'request' ? 'Value' : (
         <div className="flex items-center">
-          <span>Expr</span>
-          <InfoTip className="tooltip-mod" content="You can write any valid JS expression here" infotipId={`request-${varType}-var`} />
+          <span>{uiText('Expr')}</span>
+          <InfoTip className="tooltip-mod" content={uiText('You can write any valid JS expression here')} infotipId={`request-${varType}-var`} />
         </div>
       ),
       placeholder: varType === 'request' ? 'Value' : 'Expr',

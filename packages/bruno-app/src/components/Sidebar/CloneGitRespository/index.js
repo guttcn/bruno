@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -42,6 +43,7 @@ import toast from 'react-hot-toast';
 import get from 'lodash/get';
 
 const CloneGitRepository = ({ onClose, onFinish, onOpenCollections, onBusyChange = () => {}, collectionRepositoryUrl = null, initialUrl = '', variant = 'modal' }) => {
+  const uiText = useUiTranslation();
   const [collectionPaths, setCollectionPaths] = useState([]);
   const [skippedCollectionPaths, setSkippedCollectionPaths] = useState([]);
   const [selectedCollectionPaths, setSelectedCollectionPaths] = useState([]);
@@ -311,14 +313,14 @@ const CloneGitRepository = ({ onClose, onFinish, onOpenCollections, onBusyChange
           onClick={handleBackButtonClick}
           data-testid="clone-git-repository-modal-back-btn"
         >
-          Back
+          {uiText('Back')}
         </Button>
       );
     }
     if (isScanCompleted() && collectionPaths.length > 0) {
       return (
         <SelectionFooter data-testid="clone-git-selected-count">
-          <span>{selectedCollectionPaths.length}</span> of {collectionPaths.length} selected
+          <span>{selectedCollectionPaths.length}</span> of {collectionPaths.length} {uiText('selected')}
         </SelectionFooter>
       );
     }
@@ -410,7 +412,7 @@ const CloneGitRepository = ({ onClose, onFinish, onOpenCollections, onBusyChange
                   : (
                       <>
                         <label htmlFor="repository-url" className="flex items-center font-semibold">
-                          Repository URL
+                          {uiText('Repository URL')}
                         </label>
                         <div className={classnames('mt-2', { 'icon-input-field': isInline })}>
                           {isInline && <IconBrandGit size={15} strokeWidth={1.75} aria-hidden="true" />}
@@ -461,7 +463,7 @@ const CloneGitRepository = ({ onClose, onFinish, onOpenCollections, onBusyChange
                 )}
                 <div className="mt-1">
                   <span className="text-link cursor-pointer hover:underline" data-testid="clone-git-repository-browse" onClick={browse}>
-                    Browse
+                    {uiText('Browse')}
                   </span>
                 </div>
                 <Select
@@ -536,7 +538,7 @@ const CloneGitRepository = ({ onClose, onFinish, onOpenCollections, onBusyChange
                   )}
                   {collectionPaths.length > 0 && (
                     <SelectionList
-                      title="Collections"
+                      title={uiText('Collections')}
                       searchPlaceholder="Search Collections"
                       items={collectionPaths}
                       selectedItems={selectedCollectionPaths}

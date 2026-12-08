@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Modal from 'components/Modal';
@@ -26,6 +27,7 @@ import { formatIpcError } from 'utils/common/error';
 import get from 'lodash/get';
 
 const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOpen = false, onClose, closeAfterSave = false }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   const latestCollection = useSelector((state) =>
@@ -393,7 +395,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
         title={isSelectingCollection ? 'Select Collection' : 'Save Request'}
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
-        confirmText="Save"
+        confirmText={uiText('Save')}
         cancelText="Cancel"
         hideFooter={true}
         dataTestId="save-transient-request-modal"
@@ -434,7 +436,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                     reset();
                   } : undefined}
                 >
-                  Collections
+                  {uiText('Collections')}
                 </span>
                 {!isSelectingCollection && (
                   <>
@@ -496,13 +498,13 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
 
                         <div className="new-collection-field">
                           <label className="new-collection-label flex items-center">
-                            Location
+                            {uiText('Location')}
                             <Help width={250} placement="top">
                               <p>
-                                Bruno stores your collections on your computer's filesystem.
+                                {uiText('Bruno stores your collections on your computer\'s filesystem.')}
                               </p>
                               <p className="mt-2">
-                                Choose the location where you want to store this collection.
+                                {uiText('Choose the location where you want to store this collection.')}
                               </p>
                             </Help>
                           </label>
@@ -523,23 +525,23 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                               rounded="sm"
                               onClick={handleBrowseCollectionLocation}
                             >
-                              Browse
+                              {uiText('Browse')}
                             </Button>
                           </div>
                         </div>
 
                         <div className="new-collection-field">
                           <label className="new-collection-label flex items-center">
-                            File Format
+                            {uiText('File Format')}
                             <Help width={300} placement="top">
                               <p>
-                                Choose the file format for storing requests in this collection.
+                                {uiText('Choose the file format for storing requests in this collection.')}
                               </p>
                               <p className="mt-2">
-                                <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                                <strong>OpenCollection (YAML):</strong> {uiText('Industry-standard YAML format (.yml files)')}
                               </p>
                               <p className="mt-1">
-                                <strong>BRU:</strong> Bruno's native file format (.bru files)
+                                <strong>BRU:</strong> {uiText('Bruno\'s native file format (.bru files)')}
                               </p>
                             </Help>
                           </label>
@@ -561,7 +563,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             size="sm"
                             onClick={handleCancelNewCollection}
                           >
-                            Cancel
+                            {uiText('Cancel')}
                           </Button>
                           <Button
                             type="button"
@@ -569,7 +571,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             size="sm"
                             onClick={handleCreateNewCollection}
                           >
-                            Create
+                            {uiText('Create')}
                           </Button>
                         </div>
                       </li>
@@ -587,7 +589,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                       onClick={handleShowNewCollection}
                       className="mt-4"
                     >
-                      New collection
+                      {uiText('New collection')}
                     </Button>
                   </div>
                 )}
@@ -663,7 +665,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                 type="button"
                                 className="new-folder-action-btn"
                                 onClick={handleCancelNewFolder}
-                                title="Cancel"
+                                title={uiText('Cancel')}
                               >
                                 <IconX size={16} strokeWidth={1.5} />
                               </button>
@@ -682,7 +684,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                             <div className="new-folder-filesystem-wrapper">
                               <div className="flex items-center justify-between">
                                 <label className="new-folder-filesystem-label flex items-center font-medium">
-                                  Folder Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                                  {uiText('Folder Name')} <small className="font-normal text-muted ml-1">{uiText('(on filesystem)')}</small>
                                   <Help width={300} placement="top">
                                     <p>
                                       You can choose to save the folder as a different name on your file system versus what is displayed in the app.
@@ -710,7 +712,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                                   <input
                                     type="text"
                                     className="block textbox mt-2 w-full"
-                                    placeholder="Folder Name"
+                                    placeholder={uiText('Folder Name')}
                                     value={newFolderDirectoryName}
                                     autoComplete="off"
                                     autoCorrect="off"
@@ -777,7 +779,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                           icon={<IconFolder size={16} strokeWidth={1.5} />}
                           onClick={handleShowNewFolder}
                         >
-                          New Folder
+                          {uiText('New Folder')}
                         </Button>
                       </div>
                     </div>
@@ -798,7 +800,7 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                 icon={<IconFolder size={16} strokeWidth={1.5} />}
                 onClick={handleShowNewFolder}
               >
-                New Folder
+                {uiText('New Folder')}
               </Button>
             )}
             {isSelectingCollection && !newCollection.show && availableCollections.length > 0 && (
@@ -809,17 +811,17 @@ const SaveTransientRequest = ({ item: itemProp, collection: collectionProp, isOp
                 icon={<IconFolder size={16} strokeWidth={1.5} />}
                 onClick={handleShowNewCollection}
               >
-                New collection
+                {uiText('New collection')}
               </Button>
             )}
           </div>
           <div className="footer-right">
             <Button type="button" color="secondary" variant="ghost" onClick={handleCancel}>
-              Cancel
+              {uiText('Cancel')}
             </Button>
             {!isSelectingCollection && (
               <Button type="button" color="primary" onClick={handleConfirm} data-testid="save-transient-request-submit">
-                Save
+                {uiText('Save')}
               </Button>
             )}
           </div>

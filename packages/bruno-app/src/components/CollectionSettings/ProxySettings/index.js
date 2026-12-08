@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import InfoTip from 'components/InfoTip';
 import SensitiveFieldWarning from 'components/SensitiveFieldWarning';
@@ -26,6 +27,7 @@ const PROXY_PROTOCOL_OPTIONS = [
 ];
 
 const ProxySettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const initialProxyConfig = {
@@ -224,7 +226,7 @@ const ProxySettings = ({ collection }) => {
   return (
     <StyledWrapper className="h-full w-full">
       <FieldList className="proxy-settings bruno-form">
-        <SettingsHeader title="Proxy Settings" description="Configure proxy settings for this collection." />
+        <SettingsHeader title={uiText('Proxy Settings')} description="Configure proxy settings for this collection." />
 
         <FieldList>
 
@@ -234,11 +236,11 @@ const ProxySettings = ({ collection }) => {
                 <span id="collection-proxy-mode-label">Proxy mode</span>
                 <InfoTip infotipId="collection-proxy-mode-info" style={{ zIndex: 20 }}>
                   <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 m-0">
-                    <dt className="font-medium">Inherit</dt>
+                    <dt className="font-medium">{uiText('Inherit')}</dt>
                     <dd className="m-0">Inherit from global preferences</dd>
-                    <dt className="font-medium">Custom</dt>
+                    <dt className="font-medium">{uiText('Custom')}</dt>
                     <dd className="m-0">Use collection-specific proxy config</dd>
-                    <dt className="font-medium">Off</dt>
+                    <dt className="font-medium">{uiText('Off')}</dt>
                     <dd className="m-0">Disable proxy for this collection</dd>
                   </dl>
                 </InfoTip>
@@ -271,7 +273,7 @@ const ProxySettings = ({ collection }) => {
             <>
               <div className="flex flex-col gap-3">
                 <div className="w-[200px]">
-                  <FormField label="Protocol" labelId="collection-proxy-protocol-label">
+                  <FormField label={uiText('Protocol')} labelId="collection-proxy-protocol-label">
                     <MenuDropdown
                       items={PROXY_PROTOCOL_OPTIONS.map(({ value, label }) => ({
                         id: value,
@@ -301,7 +303,7 @@ const ProxySettings = ({ collection }) => {
                   </FormField>
                 </div>
                 <div className="grid grid-cols-[1fr_96px] gap-3">
-                  <FormField label="Hostname" labelId="collection-proxy-hostname-label">
+                  <FormField label={uiText('Hostname')} labelId="collection-proxy-hostname-label">
                     <div className="single-line-editor-wrapper" onMouseDown={focusEditorFromBox}>
                       <SingleLineEditor
                         value={currentProxyConfig.config?.hostname || ''}
@@ -314,7 +316,7 @@ const ProxySettings = ({ collection }) => {
                       />
                     </div>
                   </FormField>
-                  <FormField label="Port" htmlFor="port">
+                  <FormField label={uiText('Port')} htmlFor="port">
                     <input
                       id="port"
                       data-testid="collection-proxy-port"
@@ -333,7 +335,7 @@ const ProxySettings = ({ collection }) => {
               </div>
 
               <div className="flex flex-col gap-2.5">
-                <FormField layout="leading" label="Proxy authentication" htmlFor="auth.disabled">
+                <FormField layout="leading" label={uiText('Proxy authentication')} htmlFor="auth.disabled">
                   <Checkbox
                     id="auth.disabled"
                     name="auth.disabled"
@@ -343,7 +345,7 @@ const ProxySettings = ({ collection }) => {
                   />
                 </FormField>
                 <div className="grid grid-cols-2 gap-3">
-                  <FormField label="Username" labelId="collection-proxy-username-label">
+                  <FormField label={uiText('Username')} labelId="collection-proxy-username-label">
                     <div className="single-line-editor-wrapper" onMouseDown={focusEditorFromBox}>
                       <SingleLineEditor
                         value={currentProxyConfig.config?.auth?.username || ''}
@@ -356,7 +358,7 @@ const ProxySettings = ({ collection }) => {
                       />
                     </div>
                   </FormField>
-                  <FormField label="Password" labelId="collection-proxy-password-label">
+                  <FormField label={uiText('Password')} labelId="collection-proxy-password-label">
                     <div className="single-line-editor-wrapper flex items-center" onMouseDown={focusEditorFromBox}>
                       <SingleLineEditor
                         value={proxyPassword}
@@ -375,8 +377,8 @@ const ProxySettings = ({ collection }) => {
               </div>
 
               <FormField
-                label="Proxy bypass"
-                description="Separate hosts with commas. Wildcards are supported."
+                label={uiText('Proxy bypass')}
+                description={uiText('Separate hosts with commas. Wildcards are supported.')}
                 descriptionId="bypassProxy-description"
                 htmlFor="bypassProxy"
               >
@@ -400,7 +402,7 @@ const ProxySettings = ({ collection }) => {
         </FieldList>
 
         <Button type="submit" size="base" className="self-start mt-2" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </FieldList>
     </StyledWrapper>

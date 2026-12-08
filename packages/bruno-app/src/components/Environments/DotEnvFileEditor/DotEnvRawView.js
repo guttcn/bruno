@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import CodeEditor from 'components/CodeEditor';
 
@@ -11,6 +12,7 @@ const DotEnvRawView = ({
   onReset,
   isSaving
 }) => {
+  const uiText = useUiTranslation();
   return (
     <>
       <div className="raw-editor-container" data-testid="dotenv-raw-editor">
@@ -29,10 +31,10 @@ const DotEnvRawView = ({
       <div className="button-container">
         <div className="flex items-center">
           <button type="button" className="submit" onClick={onSave} disabled={isSaving} data-testid="save-dotenv-raw">
-            {isSaving ? 'Saving...' : 'Save'}
+            {isSaving ? 'Saving...' : uiText('Save')}
           </button>
           <button type="button" className="submit reset ml-2" onClick={onReset} disabled={isSaving} data-testid="reset-dotenv-raw">
-            Reset
+            {uiText('Reset')}
           </button>
         </div>
       </div>

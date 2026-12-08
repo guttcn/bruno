@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { IconAlertTriangle, IconArrowUpRight, IconLink, IconLoader2, IconUpload } from '@tabler/icons';
@@ -27,6 +28,7 @@ const ACCEPTED_FILE_TYPES = [
 const IMPORT_DOCS_URL = 'https://docs.usebruno.com/get-started/import-export-data/import-collections';
 
 const ImportPage = () => {
+  const uiText = useUiTranslation();
   const importFrom = useImportHandoff();
   const isLoading = useSelector((state) => state.openCollectionModal.importLoadId !== null);
   const [text, setText] = useState('');
@@ -75,8 +77,8 @@ const ImportPage = () => {
         <IconLink size={15} strokeWidth={1.75} aria-hidden="true" />
         <textarea
           spellCheck={false}
-          placeholder="Paste a URL or raw JSON/YAML"
-          aria-label="Paste a URL or raw JSON/YAML"
+          placeholder={uiText('Paste a URL or raw JSON/YAML')}
+          aria-label={uiText('Paste a URL or raw JSON/YAML')}
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={loadOnEnter}
@@ -85,7 +87,7 @@ const ImportPage = () => {
           data-testid="import-page-text"
         />
         {isLoading ? (
-          <span className="import-text-status" role="status" aria-label="Loading" data-testid="import-page-loading">
+          <span className="import-text-status" role="status" aria-label={uiText('Loading')} data-testid="import-page-loading">
             <IconLoader2 size={14} strokeWidth={2} className="animate-spin" aria-hidden="true" />
           </span>
         ) : null}
@@ -117,7 +119,7 @@ const ImportPage = () => {
         shortcut={importShortcut}
         data-testid="import-page-drop-zone"
       >
-        Or{' '}
+        {uiText('Or')}{' '}
         <button
           type="button"
           className="text-link hover:underline whitespace-nowrap"

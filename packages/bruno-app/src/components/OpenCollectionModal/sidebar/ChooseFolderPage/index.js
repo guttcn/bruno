@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useMemo } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { IconFolder } from '@tabler/icons';
@@ -22,6 +23,7 @@ import StyledWrapper from './StyledWrapper';
 const byPath = (a, b) => a.path.localeCompare(b.path);
 
 const ChooseFolderPage = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { status, searchLabel, result } = useSelector((state) => state.openCollectionModal.chooseFolder);
   const openPathKeyList = useSelector(selectOpenCollectionPathKeys, shallowEqual);
@@ -45,13 +47,13 @@ const ChooseFolderPage = () => {
             title="Drop Bruno collection folders here"
             hint={(
               <>
-                Bruno Collection folder has <code>opencollection.yml</code> or <code>bruno.json</code> at the root
+                Bruno Collection folder has <code>opencollection.yml</code> {uiText('or')} <code>bruno.json</code> at the root
               </>
             )}
             shortcut={chooseFolderShortcut}
             data-testid="choose-folder-drop-zone"
           >
-            Or{' '}
+            {uiText('Or')}{' '}
             <button
               ref={focusWhenFocusIsLost}
               type="button"

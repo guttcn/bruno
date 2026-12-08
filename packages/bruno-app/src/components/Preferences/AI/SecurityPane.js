@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import { IconPlus, IconTrash } from '@tabler/icons';
 import ToggleSwitch from 'components/ToggleSwitch';
@@ -24,6 +25,7 @@ const CHIP_MAX_LENGTH = 200;
 const CHIP_MAX_COUNT = 200;
 
 const ChipListEditor = ({ list, placeholder, onChange, addTestId, inputTestId, chipTestIdPrefix, removeTestIdPrefix }) => {
+  const uiText = useUiTranslation();
   const [draft, setDraft] = useState('');
   const values = Array.isArray(list) ? list : [];
   const atCapacity = values.length >= CHIP_MAX_COUNT;
@@ -76,7 +78,7 @@ const ChipListEditor = ({ list, placeholder, onChange, addTestId, inputTestId, c
           data-testid={addTestId}
         >
           <IconPlus size={13} strokeWidth={1.75} />
-          Add
+          {uiText('Add')}
         </button>
       </div>
 
@@ -127,6 +129,7 @@ const SecurityPane = ({
   onChangeCustomRedactedHeaders,
   onChangeCustomRedactedVariables
 }) => {
+  const uiText = useUiTranslation();
   if (!aiEnabled) {
     return (
       <div className="security-tab flex flex-col gap-3" data-testid="ai-security-pane">
@@ -252,7 +255,7 @@ const SecurityPane = ({
               <span key={name} className="security-builtin-chip">{name}</span>
             ))}
             <span className="security-builtin-more text-[10.5px]">
-              plus any name matching <code>token</code>, <code>secret</code>, <code>password</code> or <code>api_key</code>.
+              plus any name matching <code>token</code>, <code>secret</code>, <code>password</code> {uiText('or')} <code>api_key</code>.
             </span>
           </div>
         </div>

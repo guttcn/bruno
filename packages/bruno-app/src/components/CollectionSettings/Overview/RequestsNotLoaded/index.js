@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useCallback, useMemo } from 'react';
 import { flattenItems } from 'utils/collections';
 import { IconAlertTriangle } from '@tabler/icons';
@@ -21,6 +22,7 @@ const toRelativePathname = (pathname, collectionPathname) => {
 };
 
 const RequestsNotLoaded = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const tabs = useSelector((state) => state.tabs.tabs);
 
@@ -74,7 +76,7 @@ const RequestsNotLoaded = ({ collection }) => {
               Pathname
             </th>
             <th className="py-2 px-3 text-left font-medium">
-              Size
+              {uiText('Size')}
             </th>
           </tr>
         </thead>

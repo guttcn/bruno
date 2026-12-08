@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useState, useRef, useEffect, forwardRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useFormik } from 'formik';
@@ -16,6 +17,7 @@ import StyledWrapper from './StyledWrapper';
 const FILE_EXISTS_ERROR = 'Name already exists in this location.';
 
 const ExportToPostman = ({ onClose, onExported, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const [preserveScripts, setPreserveScripts] = useState(false);
@@ -98,7 +100,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
     return (
       <div ref={ref} className="flex items-center text-link cursor-pointer">
         <button className="btn-advanced" type="button">
-          Options
+          {uiText('Options')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -112,7 +114,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
           size="md"
           title="Export to Postman"
           dataTestId="export-to-postman-modal"
-          confirmText={fileExists ? 'Replace' : 'Export'}
+          confirmText={fileExists ? 'Replace' : uiText('Export')}
           confirmButtonColor={fileExists ? 'danger' : 'primary'}
           confirmDisabled={isExporting}
           handleConfirm={() => (fileExists ? handleReplace() : formik.handleSubmit())}
@@ -136,7 +138,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
         >
           <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="fileName" className="block font-medium">
-              Name
+              {uiText('Name')}
             </label>
             <div className="relative">
               <input
@@ -159,7 +161,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
             ) : null}
 
             <label htmlFor="location" className="block font-medium mt-4">
-              Location
+              {uiText('Location')}
             </label>
             <input
               id="location"
@@ -179,7 +181,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
             ) : null}
             <div className="mt-1">
               <span className="text-link cursor-pointer hover:underline" onClick={browse}>
-                Browse
+                {uiText('Browse')}
               </span>
             </div>
 
@@ -193,7 +195,7 @@ const ExportToPostman = ({ onClose, onExported, collection }) => {
                   data-testid="preserve-scripts-toggle"
                 />
                 <div>
-                  <span className="preserve-scripts-label">Preserve scripts</span>
+                  <span className="preserve-scripts-label">{uiText('Preserve scripts')}</span>
                   <p className="preserve-scripts-description" data-testid="preserve-scripts-help">
                     Export Bruno scripts without translating them.
                   </p>

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import { RelativeTime } from '../TimelineItem/Common/Time/index';
 import Status from '../TimelineItem/Common/Status/index';
@@ -29,6 +30,7 @@ const EventTypeNames = {
 };
 
 const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection, eventData, item }) => {
+  const uiText = useUiTranslation();
   const [isExpanded, onToggleExpand] = usePersistedState({
     key: `grpc-timeline-${timestamp}`,
     default: false
@@ -83,7 +85,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
               <div>
                 <div className="content-request-label mb-1">
                   <IconArrowsRightLeft size={14} strokeWidth={1.5} className="inline-block mr-1" />
-                  Proxy
+                  {uiText('Proxy')}
                 </div>
                 <div className="content-box">
                   {effectiveRequest.proxy.url ? (
@@ -103,7 +105,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
 
             {effectiveRequest.headers && Object.keys(effectiveRequest.headers).length > 0 && (
               <div>
-                <div className="content-request-label mb-1">Metadata</div>
+                <div className="content-request-label mb-1">{uiText('Metadata')}</div>
                 <div className="content-box grid grid-cols-2 gap-1">
                   {Object.entries(effectiveRequest.headers).map(([key, value], idx) => (
                     <div key={idx} className="contents">
@@ -118,7 +120,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
             {/* gRPC Messages section */}
             {!isClientStreaming && effectiveRequest.body?.mode === 'grpc' && effectiveRequest.body?.grpc?.length > 0 && (
               <div>
-                <div className="content-request-label mb-1">Message</div>
+                <div className="content-request-label mb-1">{uiText('Message')}</div>
                 <div className="space-y-1">
                   {effectiveRequest.body.grpc.filter((_, index) => index === 0).map((message, idx) => (
                     <div key={idx} className="content-box">
@@ -139,7 +141,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         return (
           <div className="content-message">
             <div>
-              <div className="content-message-label mb-1">Message</div>
+              <div className="content-message-label mb-1">{uiText('Message')}</div>
               <pre className="content-box overflow-auto max-h-[200px]">
                 {typeof eventData === 'string'
                   ? eventData
@@ -203,7 +205,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
 
             {response.trailers && response.trailers.length > 0 && (
               <div>
-                <div className="content-status-label mb-1">Trailers</div>
+                <div className="content-status-label mb-1">{uiText('Trailers')}</div>
                 <div className="content-box grid grid-cols-2 gap-1">
                   {response.trailers.map((trailer, idx) => (
                     <div key={idx} className="contents">
@@ -222,7 +224,7 @@ const GrpcTimelineItem = ({ timestamp, request, response, eventType, collection,
         return (
           <div className="content-error">
             <div>
-              <div className="content-error-label mb-1">Error</div>
+              <div className="content-error-label mb-1">{uiText('Error')}</div>
               <div>{response.error || 'Unknown error'}</div>
             </div>
 

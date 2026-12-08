@@ -1,9 +1,11 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useRef } from 'react';
 import { IconCaretDown } from '@tabler/icons';
 import MenuDropdown from 'ui/MenuDropdown';
 import { stopEnterFromConfirmingModal } from 'utils/common';
 
 const ImportOptionsMenu = ({ showFileFormat, onToggleFileFormat }) => {
+  const uiText = useUiTranslation();
   const wrapperRef = useRef(null);
 
   const focusTrigger = () => wrapperRef.current.querySelector('.btn-advanced').focus();
@@ -28,7 +30,7 @@ const ImportOptionsMenu = ({ showFileFormat, onToggleFileFormat }) => {
     <div ref={wrapperRef} className="flex" onKeyDownCapture={returnFocusOnEscape}>
       <MenuDropdown items={items} placement="bottom-start" data-testid="show-advanced-options">
         <button type="button" className="btn-advanced flex items-center text-link cursor-pointer" onKeyDown={stopEnterFromConfirmingModal}>
-          Options
+          {uiText('Options')}
           <IconCaretDown className="ml-1" size={14} strokeWidth={2} fill="currentColor" aria-hidden="true" />
         </button>
       </MenuDropdown>

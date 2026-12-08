@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useCallback, useRef, useState, useEffect, useMemo } from 'react';
 import { TableVirtuoso } from 'react-virtuoso';
 import cloneDeep from 'lodash/cloneDeep';
@@ -149,6 +150,7 @@ const EnvVarValueCell = ({
   handleSave,
   renderSensitiveWarning
 }) => {
+  const uiText = useUiTranslation();
   const editorRef = useRef(null);
   const [compact, setCompact] = useState(true);
 
@@ -181,7 +183,7 @@ const EnvVarValueCell = ({
             collection={collection}
             name={`${actualIndex}.value`}
             value={valueToString(variable.value, 2)}
-            placeholder={variable.value == null || (typeof variable.value === 'string' && variable.value.trim() === '') ? 'Value' : ''}
+            placeholder={variable.value == null || (typeof variable.value === 'string' && variable.value.trim() === '') ? uiText('Value') : ''}
             isSecret={showAsSecret}
             hideSecretEye={showAsSecret}
             onMaskChange={setMasked}
@@ -256,6 +258,7 @@ const EnvironmentVariablesTable = ({
   searchQuery = '',
   variableType = 'variables'
 }) => {
+  const uiText = useUiTranslation();
   const isSecretTab = variableType === 'secrets';
   const { storedTheme } = useTheme();
   const { globalEnvironments, activeGlobalEnvironmentUid } = useSelector((state) => state.globalEnvironments);
@@ -999,7 +1002,7 @@ const EnvironmentVariablesTable = ({
                 className="sortable-header"
                 onClick={cycleSortMode}
               >
-                <ColumnSortHeader label="Name" SortIcon={SortIcon} sortLabel={sortLabel} />
+                <ColumnSortHeader label={uiText('Name')} SortIcon={SortIcon} sortLabel={sortLabel} />
                 <div
                   data-testid="env-vars-resize-handle-name"
                   className={`resize-handle ${resizingIdx === 0 ? 'resizing' : ''}`}
@@ -1008,7 +1011,7 @@ const EnvironmentVariablesTable = ({
                 />
               </td>
               <td data-testid="env-vars-header-value" style={{ width: columnWidths.value }}>
-                Value
+                {uiText('Value')}
                 <div
                   data-testid="env-vars-resize-handle-value"
                   className={`resize-handle ${resizingIdx === 1 ? 'resizing' : ''}`}
@@ -1016,7 +1019,7 @@ const EnvironmentVariablesTable = ({
                   onMouseDown={(e) => handleResizeStart(e, 1)}
                 />
               </td>
-              <td data-testid="env-vars-header-description" style={{ width: columnWidths.description }}>Description</td>
+              <td data-testid="env-vars-header-description" style={{ width: columnWidths.description }}>{uiText('Description')}</td>
               <td className="actions-column"></td>
             </tr>
           )}
@@ -1104,7 +1107,7 @@ const EnvironmentVariablesTable = ({
                         name={`${actualIndex}.name`}
                         data-testid="env-var-name-input"
                         value={variable.name}
-                        placeholder={!variable.name || (typeof variable.name === 'string' && variable.name.trim() === '') ? 'Name' : ''}
+                        placeholder={!variable.name || (typeof variable.name === 'string' && variable.name.trim() === '') ? uiText('Name') : ''}
                         onChange={(e) => handleNameChange(actualIndex, e)}
                         onFocus={() => handleRowFocus(variable.uid)}
                         onBlur={() => {
@@ -1141,7 +1144,7 @@ const EnvironmentVariablesTable = ({
                     collection={_collection}
                     name={`${actualIndex}.description`}
                     value={variable.description ?? ''}
-                    placeholder={isLastEmptyRow && (!variable.description || (typeof variable.description === 'string' && variable.description.trim() === '')) ? 'Description' : ''}
+                    placeholder={isLastEmptyRow && (!variable.description || (typeof variable.description === 'string' && variable.description.trim() === '')) ? uiText('Description') : ''}
                     onChange={(newValue) => {
                       formik.setFieldValue(`${actualIndex}.description`, newValue, false);
                       if (isLastRow) {
@@ -1179,10 +1182,10 @@ const EnvironmentVariablesTable = ({
       <div className="button-container">
         <div className="flex items-center">
           <button type="button" className="submit" onClick={handleSave} data-testid="save-env">
-            Save
+            {uiText('Save')}
           </button>
           <button type="button" className="submit reset ml-2" onClick={handleReset} data-testid="reset-env">
-            Reset
+            {uiText('Reset')}
           </button>
         </div>
       </div>

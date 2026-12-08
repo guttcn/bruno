@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import { SidebarAccordionProvider } from './SidebarAccordionContext';
 import SidebarContent from './SidebarContent';
 import StyledWrapper from './StyledWrapper';
@@ -28,6 +29,7 @@ const COLLAPSE_THRESHOLD = 150;
 const MIN_DRAG_DISTANCE = 3;
 
 const Sidebar = () => {
+  const uiText = useUiTranslation();
   const isMockServerEnabled = useIsMockServerEnabled();
   const sidebarSections = useMemo(() => {
     const sections = [
@@ -192,10 +194,10 @@ const Sidebar = () => {
             opacity={1}
           >
             <div className="flex items-center justify-between gap-6" data-testid="sidebar-drag-handle-tooltip-title">
-              <span>Show sidebar</span>
+              <span>{uiText('Show sidebar')}</span>
               <span className="shortcut">{getKeybindingDisplayText('collapseSidebar')}</span>
             </div>
-            <div className="hint">Drag to resize</div>
+            <div className="hint">{uiText('Drag to resize')}</div>
           </Tooltip>
         )}
       </StyledWrapper>

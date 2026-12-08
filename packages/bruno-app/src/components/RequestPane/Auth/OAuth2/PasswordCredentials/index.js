@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import get from 'lodash/get';
 import { useTheme } from 'providers/Theme';
@@ -13,6 +14,7 @@ import AdditionalParams from '../AdditionalParams/index';
 import SensitiveFieldWarning from 'components/SensitiveFieldWarning/index';
 
 const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, updateAuth, collection, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const oAuth = get(request, 'auth.oauth2', {});
@@ -84,7 +86,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
           <IconSettings size={14} className="oauth2-icon" />
         </div>
         <span className="oauth2-section-label">
-          Configuration
+          {uiText('Configuration')}
         </span>
       </div>
       {inputsConfig.map((input) => {
@@ -113,7 +115,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
         );
       })}
       <div className="flex items-center gap-4 w-full" key="input-credentials-placement">
-        <label className="block min-w-[140px]">Add Credentials to</label>
+        <label className="block min-w-[140px]">{uiText('Add Credentials to')}</label>
         <div className={`inline-flex items-center ${readOnly ? 'cursor-not-allowed' : 'cursor-pointer'} token-placement-selector`}>
           <MenuDropdown
             disabled={readOnly}
@@ -125,7 +127,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {credentialsPlacement == 'body' ? 'Request Body' : 'Basic Auth Header'}
+              {credentialsPlacement == 'body' ? uiText('Request Body') : uiText('Basic Auth Header')}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
@@ -140,7 +142,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
         </span>
       </div>
       <div className="flex items-center gap-4 w-full" key="input-token-type">
-        <label className="block min-w-[140px]">Token Source</label>
+        <label className="block min-w-[140px]">{uiText('Token Source')}</label>
         <div className={`inline-flex items-center ${readOnly ? 'cursor-not-allowed' : 'cursor-pointer'} token-placement-selector`}>
           <MenuDropdown
             disabled={readOnly}
@@ -152,14 +154,14 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {tokenSource === 'id_token' ? 'ID Token' : 'Access Token'}
+              {tokenSource === 'id_token' ? uiText('ID Token') : uiText('Access Token')}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
         </div>
       </div>
       <div className="flex items-center gap-4 w-full" key="input-token-name">
-        <label className="block min-w-[140px]">Token ID</label>
+        <label className="block min-w-[140px]">{uiText('Token ID')}</label>
         <div className="single-line-editor-wrapper flex-1">
           <SingleLineEditor
             value={oAuth['credentialsId'] || ''}
@@ -175,7 +177,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
         </div>
       </div>
       <div className="flex items-center gap-4 w-full" key="input-token-placement">
-        <label className="block min-w-[140px]">Add token to</label>
+        <label className="block min-w-[140px]">{uiText('Add token to')}</label>
         <div className={`inline-flex items-center ${readOnly ? 'cursor-not-allowed' : 'cursor-pointer'} token-placement-selector`}>
           <MenuDropdown
             disabled={readOnly}
@@ -187,7 +189,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
             placement="bottom-end"
           >
             <div className="flex items-center justify-end token-placement-label select-none">
-              {tokenPlacement == 'url' ? 'URL' : 'Headers'}
+              {tokenPlacement == 'url' ? 'URL' : uiText('Headers')}
               <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
             </div>
           </MenuDropdown>
@@ -197,7 +199,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
         tokenPlacement === 'header'
           ? (
               <div className="flex items-center gap-4 w-full" key="input-token-prefix" data-testid="token-header-prefix">
-                <label className="block min-w-[140px]">Header Prefix</label>
+                <label className="block min-w-[140px]">{uiText('Header Prefix')}</label>
                 <div className="single-line-editor-wrapper flex-1">
                   <SingleLineEditor
                     value={oAuth['tokenHeaderPrefix'] || ''}
@@ -215,7 +217,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
             )
           : (
               <div className="flex items-center gap-4 w-full" key="input-token-query-param-key" data-testid="token-query-param-key">
-                <label className="block min-w-[140px]">Query Param Key</label>
+                <label className="block min-w-[140px]">{uiText('Query Param Key')}</label>
                 <div className="single-line-editor-wrapper flex-1">
                   <SingleLineEditor
                     value={oAuth['tokenQueryKey'] || ''}
@@ -237,12 +239,12 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
           <IconAdjustmentsHorizontal size={14} className="oauth2-icon" />
         </div>
         <span className="oauth2-section-label">
-          Advanced Settings
+          {uiText('Advanced Settings')}
         </span>
       </div>
 
       <div className="flex items-center gap-4 w-full mb-4">
-        <label className="block min-w-[140px]">Refresh Token URL</label>
+        <label className="block min-w-[140px]">{uiText('Refresh Token URL')}</label>
         <div className="single-line-editor-wrapper flex-1">
           <SingleLineEditor
             value={get(request, 'auth.oauth2.refreshTokenUrl', '')}
@@ -261,7 +263,7 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
         <div className="flex items-center px-2.5 py-1.5 oauth2-icon-container rounded-md">
           <IconSettings size={14} className="oauth2-icon" />
         </div>
-        <span className="oauth2-section-label">Settings</span>
+        <span className="oauth2-section-label">{uiText('Settings')}</span>
       </div>
 
       {/* Automatically Fetch Token */}
@@ -273,12 +275,12 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
           className="cursor-pointer ml-1"
           disabled={readOnly}
         />
-        <label className="block min-w-[140px]">Automatically fetch token if not found</label>
+        <label className="block min-w-[140px]">{uiText('Automatically fetch token if not found')}</label>
         <div className="flex items-center gap-2">
           <div className="relative group cursor-pointer">
             <IconHelp size={16} className="text-gray-500" />
             <span className="group-hover:opacity-100 pointer-events-none opacity-0 max-w-60 absolute left-0 bottom-full mb-1 w-max p-2 bg-gray-700 text-white text-xs rounded-md transition-opacity duration-200">
-              Automatically fetch a new token when you try to access a resource and don't have one.
+              {uiText('Automatically fetch a new token when you try to access a resource and don\'t have one.')}
             </span>
           </div>
         </div>
@@ -293,12 +295,12 @@ const OAuth2PasswordCredentials = ({ save, item = {}, request, handleRun, update
           className={`cursor-pointer ml-1 ${isAutoRefreshDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
           disabled={isAutoRefreshDisabled || readOnly}
         />
-        <label className={`block min-w-[140px] ${isAutoRefreshDisabled ? 'text-gray-500' : ''}`}>Auto refresh token (with refresh URL)</label>
+        <label className={`block min-w-[140px] ${isAutoRefreshDisabled ? 'text-gray-500' : ''}`}>{uiText('Auto refresh token (with refresh URL)')}</label>
         <div className="flex items-center gap-2">
           <div className="relative group cursor-pointer">
             <IconHelp size={16} className="text-gray-500" />
             <span className="group-hover:opacity-100 pointer-events-none opacity-0 max-w-60 absolute left-0 bottom-full mb-1 w-max p-2 bg-gray-700 text-white text-xs rounded-md transition-opacity duration-200">
-              Automatically refresh your token using the refresh URL when it expires.
+              {uiText('Automatically refresh your token using the refresh URL when it expires.')}
             </span>
           </div>
         </div>

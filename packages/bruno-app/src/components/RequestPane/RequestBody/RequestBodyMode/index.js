@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useMemo, useCallback } from 'react';
 import get from 'lodash/get';
 import {
@@ -49,6 +50,7 @@ const DEFAULT_MODES = [
 ];
 
 const RequestBodyMode = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const body = item.draft ? get(item, 'draft.request.body') : get(item, 'request.body');
   const bodyMode = body?.mode;
@@ -102,12 +104,14 @@ const RequestBodyMode = ({ item, collection }) => {
   const menuItems = useMemo(() => {
     return DEFAULT_MODES.map((group) => ({
       ...group,
+      name: uiText(group.name),
       options: group.options.map((option) => ({
         ...option,
+        label: uiText(option.label),
         onClick: () => onModeChange(option.id)
       }))
     }));
-  }, [onModeChange]);
+  }, [onModeChange, uiText]);
 
   return (
     <StyledWrapper>
@@ -121,13 +125,13 @@ const RequestBodyMode = ({ item, collection }) => {
           data-testid="request-body-mode-label"
         >
           <div className="flex items-center justify-center pl-3 py-1 select-none selected-body-mode">
-            {humanizeRequestBodyMode(bodyMode)} <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
+            {uiText(humanizeRequestBodyMode(bodyMode))} <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
           </div>
         </MenuDropdown>
       </div>
       {(bodyMode === 'json' || bodyMode === 'xml') && (
         <button className="ml-2" onClick={onPrettify}>
-          Prettify
+          {uiText('Prettify')}
         </button>
       )}
     </StyledWrapper>

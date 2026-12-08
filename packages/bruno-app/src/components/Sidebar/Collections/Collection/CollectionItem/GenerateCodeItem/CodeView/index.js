@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../../i18n/useUiTranslation';
 import CodeEditor from 'components/CodeEditor/index';
 import get from 'lodash/get';
 import { useTheme } from 'providers/Theme/index';
@@ -11,6 +12,7 @@ import { cloneDeep } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { generateSnippet } from '../utils/snippet-generator';
 const CodeView = ({ language, item }) => {
+  const uiText = useUiTranslation();
   const { displayedTheme } = useTheme();
   const preferences = useSelector((state) => state.app.preferences);
   const { globalEnvironments, activeGlobalEnvironmentUid } = useSelector((state) => state.globalEnvironments);
@@ -59,7 +61,7 @@ const CodeView = ({ language, item }) => {
         options={{ format: 'text/plain' }}
         onCopy={() => toast.success('Copied to clipboard!')}
       >
-        <button className="copy-to-clipboard" title="Copy to clipboard" aria-label="Copy to clipboard">
+        <button className="copy-to-clipboard" title={uiText('Copy to clipboard')} aria-label={uiText('Copy to clipboard')}>
           <IconCopy size={18} strokeWidth={1.5} />
         </button>
       </CopyToClipboard>

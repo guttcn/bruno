@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useMemo, useRef, useState, useEffect, Fragment } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from 'providers/Theme';
@@ -262,6 +263,7 @@ const ERROR = {
 };
 
 const Keybindings = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const { theme } = useTheme();
@@ -764,7 +766,7 @@ const Keybindings = () => {
   return (
     <StyledWrapper className="w-full">
       <div className="section-header">
-        <span>Keybindings</span>
+        <span>{uiText('Keybindings')}</span>
 
         <div className="section-actions">
           <ToggleSwitch
@@ -781,7 +783,7 @@ const Keybindings = () => {
             data-testid="reset-all-keybindings-btn"
             disabled={!hasCustomizedKeybindings}
           >
-            Reset Default
+            {uiText('Reset Default')}
           </button>
         </div>
       </div>
@@ -792,8 +794,8 @@ const Keybindings = () => {
             <table>
               <thead>
                 <tr>
-                  <td>Command</td>
-                  <td>Keybinding</td>
+                  <td>{uiText('Command')}</td>
+                  <td>{uiText('Keybinding')}</td>
                 </tr>
               </thead>
               <tbody>
@@ -894,7 +896,7 @@ const Keybindings = () => {
                                       onClick={(e) => {
                                         e.stopPropagation(); resetRowToDefault(action);
                                       }}
-                                      title="Reset to default"
+                                      title={uiText('Reset to default')}
                                     >
                                       <IconReload size={14} stroke={1.5} />
                                     </button>
@@ -904,7 +906,7 @@ const Keybindings = () => {
                                     <span
                                       className="pencil-icon"
                                       data-testid={`keybinding-edit-${action}`}
-                                      title="Customize keys"
+                                      title={uiText('Customize keys')}
                                     >
                                       <IconPencil size={14} stroke={1.5} />
                                     </span>
@@ -915,7 +917,7 @@ const Keybindings = () => {
                                       type="button"
                                       className="edit-btn"
                                       data-testid={`keybinding-locked-${action}`}
-                                      title="Reserved shortcut"
+                                      title={uiText('Reserved shortcut')}
                                     >
                                       <IconLock size={14} stroke={1.5} />
                                     </button>
@@ -938,7 +940,7 @@ const Keybindings = () => {
             </table>
           </div>
         ) : (
-          <div className="empty-state">No key bindings available</div>
+          <div className="empty-state">{uiText('No key bindings available')}</div>
         )}
       </div>
     </StyledWrapper>

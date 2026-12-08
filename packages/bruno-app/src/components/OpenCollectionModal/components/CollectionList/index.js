@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import classnames from 'classnames';
 import { Virtuoso } from 'react-virtuoso';
@@ -62,6 +63,7 @@ const CollectionList = ({
   onSwitch,
   onCancel
 }) => {
+  const uiText = useUiTranslation();
   const [searchText, setSearchText] = useState('');
   const [selectedKeys, setSelectedKeys] = useState(() => new Set(initialSelectedPaths.map(toPathKey)));
   const [showHidden, setShowHidden] = useState(false);
@@ -174,7 +176,7 @@ const CollectionList = ({
             ref={searchInput}
             type="text"
             placeholder={searchPlaceholder}
-            aria-label="Search collections"
+            aria-label={uiText('Search collections')}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
             autoComplete="off"
@@ -188,7 +190,7 @@ const CollectionList = ({
               type="button"
               size="sm"
               className="collection-list-search-clear"
-              aria-label="Clear search"
+              aria-label={uiText('Clear search')}
               onClick={clearSearch}
               data-testid={`${testIdPrefix}-search-clear`}
             >
@@ -216,7 +218,7 @@ const CollectionList = ({
             onClick={onChooseFolder}
             data-testid={`${testIdPrefix}-choose-folder`}
           >
-            Choose folder
+            {uiText('Choose folder')}
           </Button>
         )}
       </div>
@@ -242,7 +244,7 @@ const CollectionList = ({
                     onClick={onChooseFolder}
                     data-testid={`${testIdPrefix}-no-match-choose-folder`}
                   >
-                    Choose folder
+                    {uiText('Choose folder')}
                   </Button>
                 )}
                 data-testid={`${testIdPrefix}-no-match`}
@@ -292,7 +294,7 @@ const CollectionList = ({
       {selectedPaths.length > 0 && !hasNoMatch && (
         <div ref={focusSearchWhenRemovedWithFocus} className="collection-list-footer">
           <Button variant="ghost" color="secondary" onClick={onCancel} data-testid={`${testIdPrefix}-cancel`}>
-            Cancel
+            {uiText('Cancel')}
           </Button>
           <Button color="primary" onClick={() => onOpen(selectedPaths)} data-testid={`${testIdPrefix}-open-selected`}>
             {`Open ${countOf(selectedPaths.length, 'collection')}`}

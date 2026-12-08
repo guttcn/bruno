@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import usePrevious from 'hooks/usePrevious';
 import useOnClickOutside from 'hooks/useOnClickOutside';
@@ -51,6 +52,7 @@ const EnvironmentList = ({
   collection,
   setShowExportModal
 }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const activeTabUid = useSelector((state) => state.tabs.activeTabUid);
   const activeEnvTab = useSelector((state) => state.tabs.tabs.find((t) => t.uid === activeTabUid)?.tabState?.environment?.tab) || 'variables';
@@ -640,13 +642,13 @@ const EnvironmentList = ({
     return (
       <div className="empty-state">
         <IconFileAlert size={48} strokeWidth={1.5} />
-        <div className="title">No Environments</div>
+        <div className="title">{uiText('No Environments')}</div>
         <div className="actions">
           <Button size="sm" color="secondary" onClick={() => handleCreateEnvClick()}>
-            Create Environment
+            {uiText('Create Environment')}
           </Button>
           <Button size="sm" color="secondary" onClick={() => handleImportClick()}>
-            Import Environment
+            {uiText('Import Environment')}
           </Button>
         </div>
       </div>
@@ -704,7 +706,7 @@ const EnvironmentList = ({
 
           <div className="sections-container">
             <CollapsibleSection
-              title="Environments"
+              title={uiText('Environments')}
               contentRef={scopeRef}
               contentTabIndex={-1}
               contentTestId="collection-environments-section-content"
@@ -720,7 +722,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleCreateEnvClick();
                     }}
-                    title="Create environment"
+                    title={uiText('Create environment')}
                     data-testid="create-environment"
                   >
                     <IconPlus size={14} strokeWidth={1.5} />
@@ -732,7 +734,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleImportClick();
                     }}
-                    title="Import environment"
+                    title={uiText('Import environment')}
                     data-testid="import-environment-btn"
                   >
                     <IconDownload size={14} strokeWidth={1.5} />
@@ -744,7 +746,7 @@ const EnvironmentList = ({
                       if (!environmentsExpanded) setEnvironmentsExpanded(true);
                       handleExportClick();
                     }}
-                    title="Export environment"
+                    title={uiText('Export environment')}
                   >
                     <IconUpload size={14} strokeWidth={1.5} />
                   </button>
@@ -756,7 +758,7 @@ const EnvironmentList = ({
                 <input
                   ref={envListSearchInputRef}
                   type="text"
-                  placeholder="Search environments..."
+                  placeholder={uiText('Search environments...')}
                   data-testid="collection-env-search-input"
                   value={searchText}
                   onChange={(e) => handleSearchChange(e.target.value)}
@@ -769,7 +771,7 @@ const EnvironmentList = ({
                 {searchText && (
                   <button
                     className="env-list-search-clear"
-                    title="Clear search"
+                    title={uiText('Clear search')}
                     onClick={() => handleSearchChange('')}
                     onMouseDown={(e) => e.preventDefault()}
                   >
@@ -820,7 +822,7 @@ const EnvironmentList = ({
                               className="inline-action-btn save"
                               onClick={handleSaveRename}
                               onMouseDown={(e) => e.preventDefault()}
-                              title="Save"
+                              title={uiText('Save')}
                             >
                               <IconCheck size={14} strokeWidth={2} />
                             </button>
@@ -828,7 +830,7 @@ const EnvironmentList = ({
                               className="inline-action-btn cancel"
                               onClick={handleCancelRename}
                               onMouseDown={(e) => e.preventDefault()}
-                              title="Cancel"
+                              title={uiText('Cancel')}
                             >
                               <IconX size={14} strokeWidth={2} />
                             </button>
@@ -851,7 +853,7 @@ const EnvironmentList = ({
                               />
                             )}
                             {activeEnvironmentUid === env.uid ? (
-                              <div className="activated-checkmark" title="Active environment">
+                              <div className="activated-checkmark" title={uiText('Active environment')}>
                                 <IconCheck size={16} strokeWidth={2} />
                               </div>
                             ) : (
@@ -859,7 +861,7 @@ const EnvironmentList = ({
                                 className="activate-btn"
                                 onClick={(e) => handleActivateEnvironment(e, env)}
                                 data-testid="env-activate-btn"
-                                title="Activate environment"
+                                title={uiText('Activate environment')}
                               >
                                 <IconCheck size={16} strokeWidth={2} />
                               </button>
@@ -881,7 +883,7 @@ const EnvironmentList = ({
                       value={newEnvName}
                       onChange={handleEnvNameChange}
                       onKeyDown={handleEnvNameKeyDown}
-                      placeholder="Environment name..."
+                      placeholder={uiText('Environment name...')}
                       autoComplete="off"
                       autoCorrect="off"
                       autoCapitalize="off"
@@ -892,7 +894,7 @@ const EnvironmentList = ({
                         className="inline-action-btn save"
                         onClick={handleSaveNewEnv}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Save"
+                        title={uiText('Save')}
                         data-testid="env-create-save"
                       >
                         <IconCheck size={14} strokeWidth={2} />
@@ -901,7 +903,7 @@ const EnvironmentList = ({
                         className="inline-action-btn cancel"
                         onClick={handleCancelCreate}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Cancel"
+                        title={uiText('Cancel')}
                       >
                         <IconX size={14} strokeWidth={2} />
                       </button>
@@ -913,7 +915,7 @@ const EnvironmentList = ({
 
                 {filteredEnvironments.length === 0 && !isCreatingInline && (
                   <div className="no-env-file" data-testid="collection-env-empty">
-                    <span>No environments</span>
+                    <span>{uiText('No environments')}</span>
                   </div>
                 )}
 
@@ -928,7 +930,7 @@ const EnvironmentList = ({
                       <span className="create-from-search-label">
                         <IconPlus size={14} strokeWidth={1.5} />
                         <span className="environment-name">
-                          Create <strong>{`"${trimmedSearchText}"`}</strong>
+                          {uiText('Create')} <strong>{`"${trimmedSearchText}"`}</strong>
                         </span>
                       </span>
                     </button>
@@ -943,7 +945,7 @@ const EnvironmentList = ({
             </CollapsibleSection>
 
             <CollapsibleSection
-              title=".env Files"
+              title={uiText('.env Files')}
               testId="dotenv-files-section"
               expanded={dotEnvExpanded}
               onToggle={() => setDotEnvExpanded(!dotEnvExpanded)}
@@ -952,7 +954,7 @@ const EnvironmentList = ({
                 <button
                   className="btn-action"
                   onClick={handleCreateDotEnvInlineClick}
-                  title="Create .env file"
+                  title={uiText('Create .env file')}
                   data-testid="create-dotenv-file"
                 >
                   <IconPlus size={14} strokeWidth={1.5} />
@@ -993,7 +995,7 @@ const EnvironmentList = ({
                         className="inline-action-btn save"
                         onClick={handleSaveNewDotEnv}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Create"
+                        title={uiText('Create')}
                       >
                         <IconCheck size={14} strokeWidth={2} />
                       </button>
@@ -1001,7 +1003,7 @@ const EnvironmentList = ({
                         className="inline-action-btn cancel"
                         onClick={handleCancelDotEnvCreate}
                         onMouseDown={(e) => e.preventDefault()}
-                        title="Cancel"
+                        title={uiText('Cancel')}
                       >
                         <IconX size={14} strokeWidth={2} />
                       </button>
@@ -1013,7 +1015,7 @@ const EnvironmentList = ({
 
                 {dotEnvFiles.length === 0 && !isCreatingDotEnvInline && (
                   <div className="no-env-file">
-                    <span>No .env files</span>
+                    <span>{uiText('No .env files')}</span>
                   </div>
                 )}
               </div>

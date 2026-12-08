@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import classnames from 'classnames';
 import { IconBox } from '@tabler/icons';
 import Button from 'ui/Button';
@@ -25,6 +26,7 @@ const CollectionListRow = ({
   onSwitch,
   onMoveFocus
 }) => {
+  const uiText = useUiTranslation();
   const openOrSwitch = isOpen ? onSwitch : onOpen;
 
   const handleKeyDown = (event) => {
@@ -87,7 +89,7 @@ const CollectionListRow = ({
           aria-label={isOpen ? `Switch to ${collection.name}` : `Open ${collection.name}`}
           data-testid={isOpen ? `${testIdPrefix}-row-switch` : `${testIdPrefix}-row-open`}
         >
-          {isOpen ? 'Switch' : 'Open'}
+          {isOpen ? 'Switch' : uiText('Open')}
         </Button>
       </span>
     </StyledWrapper>

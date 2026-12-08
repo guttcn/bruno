@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import get from 'lodash/get';
@@ -20,6 +21,7 @@ const HTTP_VERSION_LABELS = {
 };
 
 const HttpSettings = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   const currentHttpVersion = collection.draft?.brunoConfig
@@ -54,8 +56,8 @@ const HttpSettings = ({ collection }) => {
         <FormField
           label={(
             <span className="inline-flex items-center gap-2">
-              HTTP Version
-              <StatusBadge status="info" size="xs">Beta</StatusBadge>
+              {uiText('HTTP Version')}
+              <StatusBadge status="info" size="xs">{uiText('Beta')}</StatusBadge>
             </span>
           )}
           labelId="collection-http-version-label"
@@ -86,7 +88,7 @@ const HttpSettings = ({ collection }) => {
           </div>
         </FormField>
         <Button type="button" size="base" className="self-start mt-2" data-testid="collection-requests-save-btn" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </FieldList>
     </StyledWrapper>

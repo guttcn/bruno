@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useRef, forwardRef, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import get from 'lodash/get';
@@ -11,6 +12,7 @@ import StyledWrapper from './StyledWrapper';
 import { humanizeRequestAPIKeyPlacement } from 'utils/collections';
 
 const ApiKeyAuth = ({ item, collection, updateAuth, request, save, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const dropdownTippyRef = useRef();
@@ -67,7 +69,7 @@ const ApiKeyAuth = ({ item, collection, updateAuth, request, save, readOnly }) =
 
   return (
     <StyledWrapper className="w-full">
-      <label className="block mb-1">Key</label>
+      <label className="block mb-1">{uiText('Key')}</label>
       <div className="single-line-editor-wrapper mb-3" data-testid="auth-apikey-key">
         <SingleLineEditor
           value={apikeyAuth.key || ''}
@@ -82,7 +84,7 @@ const ApiKeyAuth = ({ item, collection, updateAuth, request, save, readOnly }) =
         />
       </div>
 
-      <label className="block mb-1">Value</label>
+      <label className="block mb-1">{uiText('Value')}</label>
       <div className="single-line-editor-wrapper mb-3 flex items-center" data-testid="auth-apikey-value">
         <SingleLineEditor
           value={apikeyAuth.value || ''}
@@ -99,7 +101,7 @@ const ApiKeyAuth = ({ item, collection, updateAuth, request, save, readOnly }) =
         <SensitiveFieldWarning fieldName="apikey-value" secretName="value" value={apikeyAuth.value} collection={collection} item={item} fieldKey="value" onReplaceValue={(val) => handleAuthChange('value', val)} />
       </div>
 
-      <label className="block mb-1">Add To</label>
+      <label className="block mb-1">{uiText('Add To')}</label>
       <div data-testid="auth-placement-selector" className={`inline-flex items-center ${readOnly ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} auth-placement-selector w-fit`}>
         <Dropdown onCreate={onDropdownCreate} icon={<Icon />} placement="bottom-end" disabled={readOnly}>
           <div
@@ -109,7 +111,7 @@ const ApiKeyAuth = ({ item, collection, updateAuth, request, save, readOnly }) =
               handleAuthChange('placement', 'header');
             }}
           >
-            Header
+            {uiText('Header')}
           </div>
           <div
             className="dropdown-item"

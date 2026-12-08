@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import { getTotalRequestCountInCollection } from 'utils/collections/';
 import { IconFolder, IconWorld, IconApi, IconShare, IconBook, IconTag } from '@tabler/icons';
@@ -14,6 +15,7 @@ import StyledWrapper from './StyledWrapper';
 import Migration from '../Migration';
 
 const Info = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const totalRequestsInCollection = getTotalRequestCountInCollection(collection);
   const selectInvalidItemCount = useMemo(makeSelectInvalidItemCountForCollection, []);
@@ -54,7 +56,7 @@ const Info = ({ collection }) => {
               <IconFolder className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium" data-testid="info-location-label">Location</div>
+              <div className="font-medium" data-testid="info-location-label">{uiText('Location')}</div>
               <div className="mt-1 text-muted break-all" data-testid="info-collection-location">
                 {collection.pathname}
               </div>
@@ -66,7 +68,7 @@ const Info = ({ collection }) => {
               <IconTag className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4 h-full flex flex-col justify-start">
-              <div className="font-medium h-fit my-auto">Version</div>
+              <div className="font-medium h-fit my-auto">{uiText('Version')}</div>
               <div className="flex flex-wrap items-center gap-2">
                 {collectionVersion ? (
                   <ToolHint
@@ -87,7 +89,7 @@ const Info = ({ collection }) => {
                     </span>
                   </ToolHint>
                 ) : (
-                  <span className="text-muted italic" data-testid="info-version-value">Not Set</span>
+                  <span className="text-muted italic" data-testid="info-version-value">{uiText('Not Set')}</span>
                 )}
                 <span className="group-hover:underline text-link" data-testid="info-version-change">change</span>
               </div>
@@ -101,7 +103,7 @@ const Info = ({ collection }) => {
               <IconWorld className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium" data-testid="info-environments-label">Environments</div>
+              <div className="font-medium" data-testid="info-environments-label">{uiText('Environments')}</div>
               <div className="mt-1 flex flex-col gap-1">
                 <button
                   type="button"
@@ -145,7 +147,7 @@ const Info = ({ collection }) => {
               <IconApi className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4">
-              <div className="font-medium" data-testid="info-requests-label">Requests</div>
+              <div className="font-medium" data-testid="info-requests-label">{uiText('Requests')}</div>
               <div className="mt-1 text-muted" data-testid="info-request-count">
                 {
                   isCollectionLoading ? `${totalItems - itemsLoadingCount} out of ${totalItems} requests in the collection loaded` : `${totalRequestsInCollection} request${totalRequestsInCollection !== 1 ? 's' : ''} in collection`
@@ -164,7 +166,7 @@ const Info = ({ collection }) => {
               <IconShare className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4 h-full flex flex-col justify-start">
-              <div className="font-medium h-fit my-auto" data-testid="info-share-label">Share</div>
+              <div className="font-medium h-fit my-auto" data-testid="info-share-label">{uiText('Share')}</div>
               <div className="group-hover:underline text-link" data-testid="info-share-collection">
                 Share Collection
               </div>
@@ -177,9 +179,9 @@ const Info = ({ collection }) => {
               <IconBook className="w-5 h-5" stroke={1.5} />
             </div>
             <div className="ml-4 h-full flex flex-col justify-start">
-              <div className="font-medium h-fit my-auto" data-testid="info-documentation-label">Documentation</div>
+              <div className="font-medium h-fit my-auto" data-testid="info-documentation-label">{uiText('Documentation')}</div>
               <div className="group-hover:underline text-link" data-testid="info-generate-docs">
-                Generate Docs
+                {uiText('Generate Docs')}
               </div>
             </div>
           </div>

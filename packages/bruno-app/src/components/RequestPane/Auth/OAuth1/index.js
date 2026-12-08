@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import get from 'lodash/get';
 import { useTheme } from 'providers/Theme';
@@ -29,6 +30,7 @@ const placementLabels = {
 };
 
 const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const oauth1 = get(request, 'auth.oauth1', {});
@@ -118,7 +120,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
           <IconSettings size={14} className="oauth1-icon" />
         </div>
         <span className="oauth1-section-label">
-          Configuration
+          {uiText('Configuration')}
         </span>
       </div>
 
@@ -266,7 +268,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
                 <button
                   className="flex items-center gap-1 oauth1-icon cursor-pointer disabled:cursor-not-allowed text-link"
                   onClick={handleBrowse}
-                  title="Select File"
+                  title={uiText('Select File')}
                   type="button"
                   disabled={readOnly}
                 >
@@ -345,7 +347,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
           <IconAdjustmentsHorizontal size={14} className="oauth1-icon" />
         </div>
         <span className="oauth1-section-label">
-          Advanced
+          {uiText('Advanced')}
         </span>
         <IconChevronRight
           size={14}
@@ -356,7 +358,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
       {advancedOpen && (
         <>
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Callback URL</label>
+            <label className="block min-w-[140px]">{uiText('Callback URL')}</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.callbackUrl || ''}
@@ -390,7 +392,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Timestamp</label>
+            <label className="block min-w-[140px]">{uiText('Timestamp')}</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.timestamp || ''}
@@ -407,7 +409,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Nonce</label>
+            <label className="block min-w-[140px]">{uiText('Nonce')}</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.nonce || ''}
@@ -424,7 +426,7 @@ const OAuth1 = ({ item = {}, collection, request, save, updateAuth, readOnly }) 
           </div>
 
           <div className="flex items-center gap-4 w-full">
-            <label className="block min-w-[140px]">Version</label>
+            <label className="block min-w-[140px]">{uiText('Version')}</label>
             <div className="single-line-editor-wrapper flex-1">
               <SingleLineEditor
                 value={oauth1.version || ''}

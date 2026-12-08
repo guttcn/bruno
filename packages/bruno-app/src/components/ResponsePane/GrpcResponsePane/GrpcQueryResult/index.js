@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState, useEffect } from 'react';
 import CodeEditor from 'components/CodeEditor';
 import { get } from 'lodash';
@@ -8,6 +9,7 @@ import GrpcError from '../GrpcError';
 import { IconChevronDown, IconChevronUp } from '@tabler/icons';
 
 const GrpcQueryResult = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const { displayedTheme } = useTheme();
   const preferences = useSelector((state) => state.app.preferences);
   const [showErrorMessage, setShowErrorMessage] = useState(true);
@@ -80,7 +82,7 @@ const GrpcQueryResult = ({ item, collection }) => {
                       onClick={() => setExpandedIndex(isExpanded ? -1 : index)}
                     >
                       <span className="message-label">
-                        Response {originalIndex + 1}
+                        {uiText('Response')} {originalIndex + 1}
                         {index === 0 && <span className="latest-badge">Latest</span>}
                       </span>
                       <button className="toggle-btn">

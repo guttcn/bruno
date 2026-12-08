@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useCallback, forwardRef, useState } from 'react';
 import get from 'lodash/get';
 import { useFormik } from 'formik';
@@ -25,6 +26,7 @@ import { useTheme } from 'styled-components';
 import Button from 'ui/Button';
 
 const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
 
@@ -302,7 +304,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
     return (
       <div ref={ref} className="flex mr-2 text-link cursor-pointer items-center">
         <button className="btn-advanced" type="button">
-          Options
+          {uiText('Options')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -312,14 +314,14 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
   return (
     <Portal>
       <StyledWrapper>
-        <Modal size="md" title="New Request" hideFooter handleCancel={onClose}>
+        <Modal size="md" title={uiText('New Request')} hideFooter handleCancel={onClose}>
           <form
             className="bruno-form"
             onSubmit={formik.handleSubmit}
           >
             <div>
               <label htmlFor="requestName" className="block font-medium">
-                Type
+                {uiText('Type')}
               </label>
 
               <div className="mt-2 grid grid-cols-3 gap-2">
@@ -406,13 +408,13 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
             </div>
             <div className="mt-4">
               <label htmlFor="requestName" className="block font-medium">
-                Request Name
+                {uiText('Request Name')}
               </label>
               <input
                 id="request-name"
                 type="text"
                 name="requestName"
-                placeholder="Request Name"
+                placeholder={uiText('Request Name')}
                 ref={inputRef}
                 className="block textbox mt-2 w-full"
                 autoComplete="off"
@@ -434,7 +436,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
               <div className="mt-4">
                 <div className="flex items-center justify-between">
                   <label htmlFor="filename" className="flex items-center font-medium">
-                    File Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                    {uiText('File Name')} <small className="font-normal text-muted ml-1">{uiText('(on filesystem)')}</small>
                     <Help width="300">
                       <p>Bruno saves each request as a file in your collection's folder.</p>
                       <p className="mt-2">
@@ -466,7 +468,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                       id="file-name"
                       type="text"
                       name="filename"
-                      placeholder="File Name"
+                      placeholder={uiText('File Name')}
                       className="!pr-10 block textbox mt-2 w-full"
                       autoComplete="off"
                       autoCorrect="off"
@@ -514,7 +516,7 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
                       <SingleLineEditor
                         onRun={() => formik.handleSubmit()}
                         onPaste={handlePaste}
-                        placeholder="Request URL"
+                        placeholder={uiText('Request URL')}
                         value={formik.values.requestUrl || ''}
                         theme={storedTheme}
                         onChange={(value) => {
@@ -594,10 +596,10 @@ const NewRequest = ({ collectionUid, item, isEphemeral, onClose }) => {
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  {uiText('Cancel')}
                 </Button>
                 <Button type="submit" data-testid="create-new-request-button">
-                  Create
+                  {uiText('Create')}
                 </Button>
               </div>
             </div>

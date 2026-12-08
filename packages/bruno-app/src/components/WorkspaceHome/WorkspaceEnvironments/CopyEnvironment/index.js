@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import Modal from 'components/Modal/index';
 import Portal from 'components/Portal/index';
 import { useFormik } from 'formik';
@@ -8,6 +9,7 @@ import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 
 const CopyEnvironment = ({ environment, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const formik = useFormik({
@@ -48,8 +50,8 @@ const CopyEnvironment = ({ environment, onClose }) => {
     <Portal>
       <Modal
         size="sm"
-        title="Copy Environment"
-        confirmText="Copy"
+        title={uiText('Copy Environment')}
+        confirmText={uiText('Copy')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
         dataTestId="copy-environment-modal"
@@ -57,7 +59,7 @@ const CopyEnvironment = ({ environment, onClose }) => {
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="environment-name" className="block font-semibold">
-              New Environment Name
+              {uiText('New Environment Name')}
             </label>
             <input
               id="environment-name"

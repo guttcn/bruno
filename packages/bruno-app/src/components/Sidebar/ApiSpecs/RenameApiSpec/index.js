@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -8,6 +9,7 @@ import { renameApiSpec } from 'providers/ReduxStore/slices/apiSpec';
 import { formatIpcError } from 'utils/common/error';
 
 const RenameApiSpec = ({ apiSpec, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   const formik = useFormik({
@@ -30,7 +32,7 @@ const RenameApiSpec = ({ apiSpec, onClose }) => {
     <Modal
       size="md"
       title="Rename API Spec"
-      confirmText="Rename"
+      confirmText={uiText('Rename')}
       confirmDisabled={formik.isSubmitting}
       handleConfirm={formik.handleSubmit}
       handleCancel={onClose}
@@ -38,7 +40,7 @@ const RenameApiSpec = ({ apiSpec, onClose }) => {
     >
       <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="api-spec-name" className="block font-semibold">
-          Name
+          {uiText('Name')}
         </label>
         <input
           id="api-spec-name"

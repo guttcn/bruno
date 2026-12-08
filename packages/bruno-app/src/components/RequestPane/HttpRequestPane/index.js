@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useCallback, useMemo } from 'react';
 import classnames from 'classnames';
 import { useSelector, useDispatch } from 'react-redux';
@@ -51,6 +52,7 @@ const TAB_PANELS = {
 };
 
 const HttpRequestPane = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const tabs = useSelector((state) => state.tabs.tabs);
   const activeTabUid = useSelector((state) => state.tabs.activeTabUid);
@@ -122,17 +124,17 @@ const HttpRequestPane = ({ item, collection }) => {
   const allTabs = useMemo(
     () => TAB_CONFIG
       .filter(({ key }) => key !== 'app' || appTabEnabled)
-      .map(({ key, label }) => ({ key, label, indicator: indicators[key] })),
-    [indicators, appTabEnabled]
+      .map(({ key, label }) => ({ key, label: uiText(label), indicator: indicators[key] })),
+    [indicators, appTabEnabled, uiText]
   );
 
   const tabPanel = useMemo(() => {
     const Component = TAB_PANELS[effectiveTab];
-    return Component ? <Component key={item.uid} item={item} collection={collection} /> : <div className="mt-4">404 | Not found</div>;
-  }, [effectiveTab, item, collection]);
+    return Component ? <Component key={item.uid} item={item} collection={collection} /> : <div className="mt-4">{uiText('404 | Not found')}</div>;
+  }, [effectiveTab, item, collection, uiText]);
 
   if (!activeTabUid || !focusedTab?.uid || !requestPaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">{uiText('An error occurred!')}</div>;
   }
 
   let rightContent = null;

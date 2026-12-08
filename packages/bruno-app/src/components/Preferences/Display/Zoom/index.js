@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState, useRef, useEffect } from 'react';
 import get from 'lodash/get';
 import { useSelector, useDispatch } from 'react-redux';
@@ -26,6 +27,7 @@ const ZOOM_OPTIONS = [
 const DEFAULT_ZOOM = 100;
 
 const Zoom = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const dropdownRef = useRef(null);
@@ -88,7 +90,7 @@ const Zoom = () => {
   return (
     <StyledWrapper>
       <div>
-        <label className="block">Interface Zoom</label>
+        <label className="block">{uiText('Interface Zoom')}</label>
       </div>
       <div className="flex flex-row gap-1 items-center mt-2">
         <div className="zoom-field" ref={dropdownRef}>

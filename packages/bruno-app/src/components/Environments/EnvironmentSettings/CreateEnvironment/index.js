@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { useFormik } from 'formik';
@@ -9,6 +10,7 @@ import Modal from 'components/Modal';
 import { validateName, validateNameError } from 'utils/common/regex';
 
 const CreateEnvironment = ({ collection, onClose, onEnvironmentCreated }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
 
@@ -60,8 +62,8 @@ const CreateEnvironment = ({ collection, onClose, onEnvironmentCreated }) => {
     <Portal>
       <Modal
         size="md"
-        title="Create Environment"
-        confirmText="Create"
+        title={uiText('Create Environment')}
+        confirmText={uiText('Create')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
         dataTestId="create-environment-modal"
@@ -69,7 +71,7 @@ const CreateEnvironment = ({ collection, onClose, onEnvironmentCreated }) => {
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="name" className="block font-medium">
-              Environment Name
+              {uiText('Environment Name')}
             </label>
             <div className="flex items-center mt-2">
               <input

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -106,6 +107,7 @@ const convertCollection = async (format, rawData, { groupingType, collectionForm
 };
 
 const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sourceUrl, filePath, rawContent }) => {
+  const uiText = useUiTranslation();
   const inputRef = useRef();
   const dispatch = useDispatch();
   const [groupingType, setGroupingType] = useState('tags');
@@ -216,8 +218,8 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
     <Portal>
       <Modal
         size="md"
-        title="Import Collection"
-        confirmText="Import"
+        title={uiText('Import Collection')}
+        confirmText={uiText('Import')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
         dataTestId="import-collection-location-modal"
@@ -230,16 +232,16 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="collectionName" className="block font-medium">
-              Name
+              {uiText('Name')}
             </label>
             <div className="mt-2">{collectionName}</div>
 
             <>
               <label htmlFor="collectionLocation" className="font-medium mt-4 flex items-center">
-                Location
+                {uiText('Location')}
                 <Help>
-                  <p>Bruno stores your collections on your computer's filesystem.</p>
-                  <p className="mt-2">Choose the location where you want to store this collection.</p>
+                  <p>{uiText('Bruno stores your collections on your computer\'s filesystem.')}</p>
+                  <p className="mt-2">{uiText('Choose the location where you want to store this collection.')}</p>
                 </Help>
               </label>
               <input
@@ -268,21 +270,21 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
                 className="text-link cursor-pointer hover:underline"
                 onClick={browse}
               >
-                Browse
+                {uiText('Browse')}
               </span>
             </div>
 
             {showFileFormat && !isZipImport && (
               <div className="mt-4">
                 <label htmlFor="format" className="flex items-center font-medium">
-                  File Format
+                  {uiText('File Format')}
                   <Help width="300">
-                    <p>Choose the file format for storing requests in this collection.</p>
+                    <p>{uiText('Choose the file format for storing requests in this collection.')}</p>
                     <p className="mt-2">
-                      <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                      <strong>OpenCollection (YAML):</strong> {uiText('Industry-standard YAML format (.yml files)')}
                     </p>
                     <p className="mt-1">
-                      <strong>BRU:</strong> Bruno's native file format (.bru files)
+                      <strong>BRU:</strong> {uiText('Bruno\'s native file format (.bru files)')}
                     </p>
                   </Help>
                 </label>
@@ -319,7 +321,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, rawData, format, sour
           )}
           {isPostman && (
             <ImportAdvancedSection>
-              <ImportSettingRow label="Preserve scripts" description="Import Postman scripts without translating them." isSwitch>
+              <ImportSettingRow label={uiText('Preserve scripts')} description="Import Postman scripts without translating them." isSwitch>
                 <ToggleSwitch
                   isOn={preserveScripts}
                   handleToggle={() => setPreserveScripts(!preserveScripts)}

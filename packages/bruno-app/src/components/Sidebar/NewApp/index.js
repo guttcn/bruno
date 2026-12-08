@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -9,6 +10,7 @@ import { newApp } from 'providers/ReduxStore/slices/collections/actions';
 import { sanitizeName, validateName, validateNameError } from 'utils/common/regex';
 
 const NewApp = ({ collectionUid, item, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const submitLockRef = useRef(false);
 
@@ -57,8 +59,8 @@ const NewApp = ({ collectionUid, item, onClose }) => {
     <Portal>
       <Modal
         size="md"
-        title="New App"
-        confirmText="Create"
+        title={uiText('New App')}
+        confirmText={uiText('Create')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
         disableEscapeKey={false}
@@ -71,7 +73,7 @@ const NewApp = ({ collectionUid, item, onClose }) => {
           data-testid="new-app-form"
         >
           <label htmlFor="appName" className="block font-semibold">
-            Name
+            {uiText('Name')}
           </label>
           <input
             id="appName"

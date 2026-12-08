@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -5,6 +6,7 @@ import StyledWrapper from './StyledWrapper';
 import { useTheme } from 'providers/Theme';
 
 const Theme = () => {
+  const uiText = useUiTranslation();
   const { storedTheme, setStoredTheme } = useTheme();
 
   const formik = useFormik({
@@ -37,7 +39,7 @@ const Theme = () => {
             checked={formik.values.theme === 'light'}
           />
           <label htmlFor="light-theme" className="ml-1 cursor-pointer select-none">
-            Light
+            {uiText('Light')}
           </label>
 
           <input
@@ -53,7 +55,7 @@ const Theme = () => {
             checked={formik.values.theme === 'dark'}
           />
           <label htmlFor="dark-theme" className="ml-1 cursor-pointer select-none">
-            Dark
+            {uiText('Dark')}
           </label>
 
           <input
@@ -69,7 +71,7 @@ const Theme = () => {
             checked={formik.values.theme === 'system'}
           />
           <label htmlFor="system-theme" className="ml-1 cursor-pointer select-none">
-            System
+            {uiText('System')}
           </label>
         </div>
       </div>

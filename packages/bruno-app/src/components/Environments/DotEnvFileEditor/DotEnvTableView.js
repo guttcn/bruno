@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useCallback, useRef } from 'react';
 import { TableVirtuoso } from 'react-virtuoso';
 import { IconTrash } from '@tabler/icons';
@@ -28,6 +29,7 @@ const DotEnvTableView = ({
   onReset,
   isSaving
 }) => {
+  const uiText = useUiTranslation();
   const handleTotalHeightChanged = useCallback((h) => {
     onHeightChange(h);
   }, [onHeightChange]);
@@ -59,7 +61,7 @@ const DotEnvTableView = ({
               name={`${index}.name`}
               data-testid="dotenv-var-name-input"
               value={variable.name}
-              placeholder={isLastEmptyRow ? 'Name' : ''}
+              placeholder={isLastEmptyRow ? uiText('Name') : ''}
               onChange={(e) => onNameChange(index, e)}
               onBlur={() => onNameBlur(index)}
               onKeyDown={(e) => onNameKeyDown(index, e)}
@@ -74,7 +76,7 @@ const DotEnvTableView = ({
                 theme={theme}
                 name={`${index}.value`}
                 value={variable.value}
-                placeholder={isLastEmptyRow ? 'Value' : ''}
+                placeholder={isLastEmptyRow ? uiText('Value') : ''}
                 onChange={(newValue) => currentFormik.setFieldValue(`${index}.value`, newValue, true)}
                 onSave={onSave}
                 variableAutocomplete={AUTOCOMPLETE_TRIGGER.DOUBLE_BRACE}
@@ -107,8 +109,8 @@ const DotEnvTableView = ({
         totalListHeightChanged={handleTotalHeightChanged}
         fixedHeaderContent={() => (
           <tr>
-            <td>Name</td>
-            {showValueColumn && <td>Value</td>}
+            <td>{uiText('Name')}</td>
+            {showValueColumn && <td>{uiText('Value')}</td>}
             <td className="delete-col"></td>
           </tr>
         )}
@@ -119,10 +121,10 @@ const DotEnvTableView = ({
       <div className="button-container">
         <div className="flex items-center">
           <button type="button" className="submit" onClick={onSave} disabled={isSaving} data-testid="save-dotenv">
-            {isSaving ? 'Saving...' : 'Save'}
+            {isSaving ? 'Saving...' : uiText('Save')}
           </button>
           <button type="button" className="submit reset ml-2" onClick={onReset} disabled={isSaving} data-testid="reset-dotenv">
-            Reset
+            {uiText('Reset')}
           </button>
         </div>
       </div>

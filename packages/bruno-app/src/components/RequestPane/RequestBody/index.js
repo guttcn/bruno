@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef } from 'react';
 import get from 'lodash/get';
 import CodeEditor from 'components/CodeEditor';
@@ -13,6 +14,7 @@ import { usePersistedState } from 'hooks/usePersistedState';
 import { REQUEST_BODY_EDITOR_CLASS } from 'utils/common/constants';
 
 const RequestBody = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const editorRef = useRef(null);
   const body = item.draft ? get(item, 'draft.request.body') : get(item, 'request.body');
@@ -84,6 +86,6 @@ const RequestBody = ({ item, collection }) => {
     return <MultipartFormParams item={item} collection={collection} />;
   }
 
-  return <StyledWrapper className="w-full">No Body</StyledWrapper>;
+  return <StyledWrapper className="w-full">{uiText('No Body')}</StyledWrapper>;
 };
 export default RequestBody;

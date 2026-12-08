@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { IconAlertCircle, IconAlertTriangle, IconInfoCircle, IconX } from '@tabler/icons';
 import ActionIcon from 'ui/ActionIcon';
 import { focusNextTabbable } from '../../utils/focus';
@@ -10,6 +11,7 @@ const NOTE_ICONS = {
 };
 
 const Note = ({ tone, children, action, onDismiss }) => {
+  const uiText = useUiTranslation();
   const Icon = NOTE_ICONS[tone];
   const dismiss = (event) => {
     focusNextTabbable(event.currentTarget);
@@ -33,7 +35,7 @@ const Note = ({ tone, children, action, onDismiss }) => {
         type="button"
         size="sm"
         className="note-dismiss"
-        aria-label="Dismiss"
+        aria-label={uiText('Dismiss')}
         onClick={dismiss}
         data-testid="open-collection-note-dismiss"
       >

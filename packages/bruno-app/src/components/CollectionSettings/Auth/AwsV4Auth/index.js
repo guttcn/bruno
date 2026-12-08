@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import SensitiveFieldWarning from 'components/SensitiveFieldWarning';
 import get from 'lodash/get';
@@ -9,6 +10,7 @@ import { saveCollectionSettings } from 'providers/ReduxStore/slices/collections/
 import StyledWrapper from './StyledWrapper';
 
 const AwsV4Auth = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
 
@@ -120,7 +122,7 @@ const AwsV4Auth = ({ collection }) => {
 
   return (
     <StyledWrapper className="mt-2 w-full">
-      <label className="block mb-1">Access Key ID</label>
+      <label className="block mb-1">{uiText('Access Key ID')}</label>
       <div className="single-line-editor-wrapper mb-3">
         <SingleLineEditor
           value={awsv4Auth.accessKeyId || ''}
@@ -132,7 +134,7 @@ const AwsV4Auth = ({ collection }) => {
         />
       </div>
 
-      <label className="block mb-1">Secret Access Key</label>
+      <label className="block mb-1">{uiText('Secret Access Key')}</label>
       <div className="single-line-editor-wrapper mb-3 flex items-center">
         <SingleLineEditor
           value={awsv4Auth.secretAccessKey || ''}
@@ -146,7 +148,7 @@ const AwsV4Auth = ({ collection }) => {
         <SensitiveFieldWarning fieldName="awsv4-secret-access-key" secretName="secretAccessKey" value={awsv4Auth?.secretAccessKey} collection={collection} onReplaceValue={handleSecretAccessKeyChange} />
       </div>
 
-      <label className="block mb-1">Session Token</label>
+      <label className="block mb-1">{uiText('Session Token')}</label>
       <div className="single-line-editor-wrapper mb-3 flex items-center">
         <SingleLineEditor
           value={awsv4Auth.sessionToken || ''}
@@ -160,7 +162,7 @@ const AwsV4Auth = ({ collection }) => {
         <SensitiveFieldWarning fieldName="awsv4-session-token" secretName="sessionToken" value={awsv4Auth?.sessionToken} collection={collection} onReplaceValue={handleSessionTokenChange} />
       </div>
 
-      <label className="block mb-1">Service</label>
+      <label className="block mb-1">{uiText('Service')}</label>
       <div className="single-line-editor-wrapper mb-3">
         <SingleLineEditor
           value={awsv4Auth.service || ''}
@@ -172,7 +174,7 @@ const AwsV4Auth = ({ collection }) => {
         />
       </div>
 
-      <label className="block mb-1">Region</label>
+      <label className="block mb-1">{uiText('Region')}</label>
       <div className="single-line-editor-wrapper mb-3">
         <SingleLineEditor
           value={awsv4Auth.region || ''}
@@ -184,7 +186,7 @@ const AwsV4Auth = ({ collection }) => {
         />
       </div>
 
-      <label className="block mb-1">Profile Name</label>
+      <label className="block mb-1">{uiText('Profile Name')}</label>
       <div className="single-line-editor-wrapper">
         <SingleLineEditor
           value={awsv4Auth.profileName || ''}

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useEffect, useRef, useState } from 'react';
 import { v4 as uuid } from 'uuid';
 import {
@@ -35,6 +36,7 @@ const CompatEndpointCard = ({
   onRemoveEndpoint,
   onStatusChange
 }) => {
+  const uiText = useUiTranslation();
   const [expanded, setExpanded] = useState(!endpoint.baseURL);
   const [keyDraft, setKeyDraft] = useState('');
   const [editing, setEditing] = useState(false);
@@ -202,7 +204,7 @@ const CompatEndpointCard = ({
             <div className="grid grid-cols-2 gap-2" onClick={stopBubble}>
               <div className="flex flex-col gap-1">
                 <label className="key-section-label text-[11px]" htmlFor={`endpoint-name-${endpoint.id}`}>
-                  Name
+                  {uiText('Name')}
                 </label>
                 <input
                   id={`endpoint-name-${endpoint.id}`}
@@ -255,8 +257,8 @@ const CompatEndpointCard = ({
                       className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                       onClick={handleTest}
                       disabled={testing || pending || !providerEnabled || !endpoint.baseURL}
-                      title={endpoint.baseURL ? 'Test connection' : 'Set Base URL first'}
-                      aria-label="Test connection"
+                      title={endpoint.baseURL ? uiText('Test connection') : 'Set Base URL first'}
+                      aria-label={uiText('Test connection')}
                       data-testid={`ai-endpoint-${endpoint.id}-test`}
                     >
                       {testing ? <IconLoader2 size={15} className="spin" /> : <IconBolt size={15} />}
@@ -266,8 +268,8 @@ const CompatEndpointCard = ({
                       className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                       onClick={handleStartEditKey}
                       disabled={pending}
-                      title={provider.hasApiKey ? 'Replace key' : 'Add key'}
-                      aria-label={provider.hasApiKey ? 'Replace key' : 'Add key'}
+                      title={provider.hasApiKey ? uiText('Replace key') : 'Add key'}
+                      aria-label={provider.hasApiKey ? uiText('Replace key') : 'Add key'}
                       data-testid={`ai-endpoint-${endpoint.id}-edit-key`}
                     >
                       <IconPencil size={15} />
@@ -278,8 +280,8 @@ const CompatEndpointCard = ({
                         className="btn-icon danger w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                         onClick={handleClearKey}
                         disabled={pending}
-                        title="Remove key"
-                        aria-label="Remove key"
+                        title={uiText('Remove key')}
+                        aria-label={uiText('Remove key')}
                         data-testid={`ai-endpoint-${endpoint.id}-clear-key`}
                       >
                         <IconTrash size={15} />
@@ -324,13 +326,13 @@ const CompatEndpointCard = ({
                     data-testid={`ai-endpoint-${endpoint.id}-save-key`}
                   >
                     {saving ? <IconLoader2 size={13} className="spin" /> : <IconCheck size={13} />}
-                    Save
+                    {uiText('Save')}
                   </button>
                   <button
                     type="button"
                     className="btn-icon w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                     onClick={handleCancelEditKey}
-                    title="Cancel"
+                    title={uiText('Cancel')}
                   >
                     <IconX size={15} />
                   </button>
@@ -358,7 +360,7 @@ const CompatEndpointCard = ({
             {/* Models */}
             <div className="flex flex-col gap-1.5" onClick={stopBubble}>
               <div className="models-label-row flex items-center justify-between text-[11px]">
-                <span>Models</span>
+                <span>{uiText('Models')}</span>
                 {!provider.configured && (
                   <span className="keyless-hint flex items-center gap-1.5 text-[11px] py-1">
                     <IconAlertCircle size={12} />
@@ -369,7 +371,7 @@ const CompatEndpointCard = ({
 
               {models.length === 0 && (
                 <div className="compat-models-empty text-[11px] px-2.5 py-2">
-                  No models yet. Add the model id your provider expects (e.g. <code>gpt-4o</code> or <code>llama3.1:8b</code>).
+                  No models yet. Add the model id your provider expects (e.g. <code>gpt-4o</code> {uiText('or')} <code>llama3.1:8b</code>).
                 </div>
               )}
 
@@ -421,8 +423,8 @@ const CompatEndpointCard = ({
                           type="button"
                           className="btn-icon danger w-7 h-7 box-border inline-flex items-center justify-center cursor-pointer"
                           onClick={() => onRemoveModel(model.id)}
-                          title="Remove model"
-                          aria-label="Remove model"
+                          title={uiText('Remove model')}
+                          aria-label={uiText('Remove model')}
                         >
                           <IconTrash size={13} />
                         </button>
@@ -459,7 +461,7 @@ const CompatEndpointCard = ({
                   data-testid={`ai-endpoint-${endpoint.id}-add-model`}
                 >
                   <IconPlus size={13} />
-                  Add
+                  {uiText('Add')}
                 </button>
               </div>
             </div>

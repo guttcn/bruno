@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import {
@@ -68,6 +69,7 @@ const HELP_LINKS = [
 ];
 
 const StartPage = ({ workspace }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { scratchCollectionUid } = workspace;
   const isMockServerEnabled = useIsMockServerEnabled();
@@ -85,20 +87,20 @@ const StartPage = ({ workspace }) => {
 
   const requestItems = scratchCollection
     ? [
-        { id: 'http', icon: IconApi, label: 'New HTTP request', onClick: () => createRequest(REQUEST_TYPE.HTTP) },
-        { id: 'graphql', icon: IconBrandGraphql, label: 'New GraphQL request', onClick: () => createRequest(REQUEST_TYPE.GRAPHQL) },
-        { id: 'grpc', icon: IconCode, label: 'New gRPC request', onClick: () => createRequest(REQUEST_TYPE.GRPC) },
-        { id: 'ws', icon: IconPlugConnected, label: 'New WebSocket request', onClick: () => createRequest(REQUEST_TYPE.WS) }
+        { id: 'http', icon: IconApi, label: uiText('New HTTP request'), onClick: () => createRequest(REQUEST_TYPE.HTTP) },
+        { id: 'graphql', icon: IconBrandGraphql, label: uiText('New GraphQL request'), onClick: () => createRequest(REQUEST_TYPE.GRAPHQL) },
+        { id: 'grpc', icon: IconCode, label: uiText('New gRPC request'), onClick: () => createRequest(REQUEST_TYPE.GRPC) },
+        { id: 'ws', icon: IconPlugConnected, label: uiText('New WebSocket request'), onClick: () => createRequest(REQUEST_TYPE.WS) }
       ]
     : [];
 
   const createItems = [
-    { id: 'workspace', icon: IconCategory, label: 'New workspace', onClick: createWorkspace },
-    { id: 'collection', icon: IconBox, label: 'New collection', onClick: createCollection },
-    { id: 'environment', icon: IconWorld, label: 'New global environment', onClick: () => setShowCreateEnvironmentModal(true) },
-    { id: 'api-spec', icon: IconFileCode, label: 'New API spec', onClick: () => setShowCreateApiSpecModal(true) },
+    { id: 'workspace', icon: IconCategory, label: uiText('New workspace'), onClick: createWorkspace },
+    { id: 'collection', icon: IconBox, label: uiText('New collection'), onClick: createCollection },
+    { id: 'environment', icon: IconWorld, label: uiText('New global environment'), onClick: () => setShowCreateEnvironmentModal(true) },
+    { id: 'api-spec', icon: IconFileCode, label: uiText('New API spec'), onClick: () => setShowCreateApiSpecModal(true) },
     ...(isMockServerEnabled
-      ? [{ id: 'mock-server', icon: IconServer2, label: 'New mock server', onClick: () => setShowCreateMockServerModal(true) }]
+      ? [{ id: 'mock-server', icon: IconServer2, label: uiText('New mock server'), onClick: () => setShowCreateMockServerModal(true) }]
       : [])
   ];
 
@@ -107,19 +109,19 @@ const StartPage = ({ workspace }) => {
     scratchCollectionUid && {
       id: 'overview',
       icon: IconHome,
-      label: 'Workspace overview',
+      label: uiText('Workspace overview'),
       onClick: () => dispatch(addTab(getWorkspaceTab(scratchCollectionUid, 'workspaceOverview')))
     },
     {
       id: 'open-or-import',
       icon: IconFolder,
-      label: 'Open or import collection',
+      label: uiText('Open or import collection'),
       menu: [
-        { id: 'open', icon: IconFolder, label: 'Open collection folder', onClick: () => dispatch(openCollectionModal(OPEN_COLLECTION_PAGE.CHOOSE_FOLDER)) },
-        { id: 'import', icon: IconDownload, label: 'Import collection', onClick: () => dispatch(openCollectionModal(OPEN_COLLECTION_PAGE.IMPORT)) }
+        { id: 'open', icon: IconFolder, label: uiText('Open collection folder'), onClick: () => dispatch(openCollectionModal(OPEN_COLLECTION_PAGE.CHOOSE_FOLDER)) },
+        { id: 'import', icon: IconDownload, label: uiText('Import collection'), onClick: () => dispatch(openCollectionModal(OPEN_COLLECTION_PAGE.IMPORT)) }
       ]
     },
-    { id: 'clone', icon: IconGitBranch, label: 'Clone a collection from Git', onClick: () => setShowCloneGitModal(true) }
+    { id: 'clone', icon: IconGitBranch, label: uiText('Clone a collection from Git'), onClick: () => setShowCloneGitModal(true) }
   ].filter(Boolean);
 
   const renderCreateButton = ({ id, icon: Icon, label, onClick }) => (
@@ -150,7 +152,7 @@ const StartPage = ({ workspace }) => {
           <div className="flex flex-col items-center mb-9">
             <span className="flex" aria-hidden="true"><Bruno width={64} /></span>
             <div className="text-[1.75rem] font-semibold leading-[1.2]">Bruno</div>
-            <div className="brand-tagline mt-1">The open source local-first, git-native, lightweight API client.</div>
+            <div className="brand-tagline mt-1">{uiText('The open source local-first, git-native, lightweight API client.')}</div>
           </div>
 
           <div className="w-full grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-3 mb-[2.625rem] text-left">
@@ -158,16 +160,16 @@ const StartPage = ({ workspace }) => {
               <div className="value-point py-3.5 px-4" key={title}>
                 <div className="value-point-title flex items-center gap-2 font-semibold mb-1.5">
                   <Icon size={16} strokeWidth={1.75} />
-                  {title}
+                  {uiText(title)}
                 </div>
-                <div className="value-point-text leading-normal">{text}</div>
+                <div className="value-point-text leading-normal">{uiText(text)}</div>
               </div>
             ))}
           </div>
 
           <div className="flex flex-wrap justify-center gap-x-20 gap-y-8 text-left">
             <div>
-              <div className="section-title mb-2.5">Start</div>
+              <div className="section-title mb-2.5">{uiText('Start')}</div>
               {startLinks.map(({ id, icon: Icon, label, onClick, menu }) => {
                 const link = (
                   <button type="button" className="link flex items-center gap-2 py-[0.3125rem]" key={id} data-testid={`start-page-${id}`} onClick={onClick}>
@@ -200,7 +202,7 @@ const StartPage = ({ workspace }) => {
               })}
             </div>
             <div>
-              <div className="section-title mb-2.5">Help</div>
+              <div className="section-title mb-2.5">{uiText('Help')}</div>
               {HELP_LINKS.map(({ id, icon: Icon, label, url }) => (
                 <button
                   type="button"
@@ -210,13 +212,13 @@ const StartPage = ({ workspace }) => {
                   onClick={() => window.ipcRenderer.openExternal(url)}
                 >
                   <Icon size={16} strokeWidth={1.5} />
-                  {label}
+                  {uiText(label)}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="section-title mt-[2.625rem] mb-2.5">Or create new</div>
+          <div className="section-title mt-[2.625rem] mb-2.5">{uiText('Or create new')}</div>
           <div className="flex flex-wrap justify-center gap-1">
             {requestItems.map(renderCreateButton)}
             {requestItems.length > 0 && <span className="create-divider self-center w-px h-[1.125rem] mx-1.5" aria-hidden="true" />}

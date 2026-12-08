@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useSelector, useDispatch } from 'react-redux';
 import { IconPlus, IconFolder, IconDownload } from '@tabler/icons';
 import { openCollectionModal } from 'providers/ReduxStore/slices/open-collection-modal/actions';
@@ -9,6 +10,7 @@ import WorkspaceDocs from '../WorkspaceDocs';
 import StyledWrapper from './StyledWrapper';
 
 const WorkspaceOverview = ({ workspace }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { globalEnvironments } = useSelector((state) => state.globalEnvironments);
 
@@ -33,16 +35,16 @@ const WorkspaceOverview = ({ workspace }) => {
           <div className="stats-row">
             <div className="stat-item">
               <span className="stat-value">{workspaceCollectionsCount}</span>
-              <span className="stat-label">Collections</span>
+              <span className="stat-label">{uiText('Collections')}</span>
             </div>
             <div className="stat-item">
               <span className="stat-value">{workspaceEnvironmentsCount}</span>
-              <span className="stat-label">Environments</span>
+              <span className="stat-label">{uiText('Environments')}</span>
             </div>
           </div>
 
           <div className="quick-actions-section" data-testid="workspace-quick-actions">
-            <div className="section-title">Quick Actions</div>
+            <div className="section-title">{uiText('Quick Actions')}</div>
             <div className="quick-actions-buttons">
               <Button
                 color="light"
@@ -51,7 +53,7 @@ const WorkspaceOverview = ({ workspace }) => {
                 onClick={handleCreateCollection}
                 disabled={isCreatingCollection}
               >
-                Create Collection
+                {uiText('Create Collection')}
               </Button>
               <Button
                 color="light"
@@ -59,7 +61,7 @@ const WorkspaceOverview = ({ workspace }) => {
                 icon={<IconFolder size={14} strokeWidth={1.5} />}
                 onClick={handleOpenCollection}
               >
-                Open Collection
+                {uiText('Open Collection')}
               </Button>
               <Button
                 color="light"
@@ -67,13 +69,13 @@ const WorkspaceOverview = ({ workspace }) => {
                 icon={<IconDownload size={14} strokeWidth={1.5} />}
                 onClick={handleImportCollection}
               >
-                Import Collection
+                {uiText('Import Collection')}
               </Button>
             </div>
           </div>
 
           <div className="collections-section">
-            <div className="section-title">Collections</div>
+            <div className="section-title">{uiText('Collections')}</div>
             <CollectionsList workspace={workspace} />
           </div>
         </div>

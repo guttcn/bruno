@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { IconAlertTriangle } from '@tabler/icons';
@@ -46,6 +47,7 @@ const DeleteEnvironmentsModal = ({
   onDeleteEnvironment,
   onClose
 }) => {
+  const uiText = useUiTranslation();
   const [isDeleting, setIsDeleting] = useState(false);
 
   if (!environments?.length) {
@@ -85,7 +87,7 @@ const DeleteEnvironmentsModal = ({
         <Modal
           size="md"
           title={isSingleEnv ? 'Delete environment?' : `Delete ${environments.length} environments?`}
-          confirmText={isSingleEnv ? 'Delete' : `Delete (${environments.length})`}
+          confirmText={isSingleEnv ? uiText('Delete') : `Delete (${environments.length})`}
           handleConfirm={onConfirm}
           handleCancel={onClose}
           confirmButtonColor="danger"

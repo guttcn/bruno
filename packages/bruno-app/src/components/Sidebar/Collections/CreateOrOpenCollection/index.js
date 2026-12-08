@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useTheme } from '../../../../providers/Theme';
 import { useDispatch } from 'react-redux';
 import { openCollectionModal } from 'providers/ReduxStore/slices/open-collection-modal/actions';
@@ -11,6 +12,7 @@ const LinkStyle = styled.span`
 `;
 
 const CreateOrOpenCollection = ({ onCreateClick }) => {
+  const uiText = useUiTranslation();
   const { theme } = useTheme();
   const dispatch = useDispatch();
 
@@ -23,12 +25,12 @@ const CreateOrOpenCollection = ({ onCreateClick }) => {
       theme={theme}
       onClick={onCreateClick}
     >
-      Create
+      {uiText('Create')}
     </LinkStyle>
   );
   const OpenLink = () => (
     <LinkStyle className="underline text-link cursor-pointer" theme={theme} onClick={() => handleOpenCollection(true)}>
-      Open
+      {uiText('Open')}
     </LinkStyle>
   );
 
@@ -37,7 +39,7 @@ const CreateOrOpenCollection = ({ onCreateClick }) => {
       <div className="text-xs text-center">
         <div>No collections found.</div>
         <div className="mt-2">
-          <CreateLink /> or <OpenLink /> Collection.
+          <CreateLink /> {uiText('or')} <OpenLink /> Collection.
         </div>
       </div>
     </StyledWrapper>

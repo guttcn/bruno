@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useState, forwardRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -20,6 +21,7 @@ import get from 'lodash/get';
 import Button from 'ui/Button';
 
 const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initialCollectionName = '' }) => {
+  const uiText = useUiTranslation();
   const inputRef = useRef();
   const dispatch = useDispatch();
   const workspaces = useSelector((state) => state.workspaces?.workspaces || []);
@@ -104,7 +106,7 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
           className="btn-advanced"
           type="button"
         >
-          Options
+          {uiText('Options')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -114,11 +116,11 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
   return (
     <Portal>
       <StyledWrapper>
-        <Modal size="md" title="Create Collection" hideFooter={true} handleCancel={onClose}>
+        <Modal size="md" title={uiText('Create Collection')} hideFooter={true} handleCancel={onClose}>
           <form className="bruno-form" onSubmit={formik.handleSubmit}>
             <div>
               <label htmlFor="collection-name" className="flex items-center font-medium">
-                Name
+                {uiText('Name')}
               </label>
               <input
                 id="collection-name"
@@ -150,13 +152,13 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
               ) : null}
 
               <label htmlFor="collection-location" className="font-medium mt-3 flex items-center">
-                Location
+                {uiText('Location')}
                 <Help>
                   <p>
-                    Bruno stores your collections on your computer's filesystem.
+                    {uiText('Bruno stores your collections on your computer\'s filesystem.')}
                   </p>
                   <p className="mt-2">
-                    Choose the location where you want to store this collection.
+                    {uiText('Choose the location where you want to store this collection.')}
                   </p>
                 </Help>
               </label>
@@ -184,17 +186,17 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
                   className="text-link cursor-pointer hover:underline"
                   onClick={browse}
                 >
-                  Browse
+                  {uiText('Browse')}
                 </span>
               </div>
               {formik.values.collectionName?.trim()?.length > 0 && (
                 <div className="mt-4">
                   <div className="flex items-center justify-between">
                     <label htmlFor="filename" className="flex items-center font-medium">
-                      Folder Name
+                      {uiText('Folder Name')}
                       <Help width="300">
                         <p>
-                          The name of the folder used to store the collection.
+                          {uiText('The name of the folder used to store the collection.')}
                         </p>
                         <p className="mt-2">
                           You can choose a folder name different from your collection's name or one compatible with filesystem rules.
@@ -246,16 +248,16 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
               {showAdvancedOptions && (
                 <div className="mt-4">
                   <label htmlFor="format" className="flex items-center font-medium">
-                    File Format
+                    {uiText('File Format')}
                     <Help width="300">
                       <p>
-                        Choose the file format for storing requests in this collection.
+                        {uiText('Choose the file format for storing requests in this collection.')}
                       </p>
                       <p className="mt-2">
-                        <strong>OpenCollection (YAML):</strong> Industry-standard YAML format (.yml files)
+                        <strong>OpenCollection (YAML):</strong> {uiText('Industry-standard YAML format (.yml files)')}
                       </p>
                       <p className="mt-1">
-                        <strong>BRU:</strong> Bruno's native file format (.bru files)
+                        <strong>BRU:</strong> {uiText('Bruno\'s native file format (.bru files)')}
                       </p>
                     </Help>
                   </label>
@@ -293,10 +295,10 @@ const CreateCollection = ({ onClose, defaultLocation: propDefaultLocation, initi
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  {uiText('Cancel')}
                 </Button>
                 <Button type="submit">
-                  Create
+                  {uiText('Create')}
                 </Button>
               </div>
             </div>

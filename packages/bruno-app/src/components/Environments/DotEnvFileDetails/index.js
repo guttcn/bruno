@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import { IconTrash } from '@tabler/icons';
 import DeleteDotEnvFile from 'components/Environments/EnvironmentSettings/DeleteDotEnvFile';
@@ -11,6 +12,7 @@ const DotEnvFileDetails = ({
   viewMode,
   onViewModeChange
 }) => {
+  const uiText = useUiTranslation();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleDeleteClick = () => {
@@ -46,7 +48,7 @@ const DotEnvFileDetails = ({
                   aria-pressed={viewMode === 'raw'}
                   data-testid="dotenv-view-raw"
                 >
-                  Raw
+                  {uiText('Raw')}
                 </button>
               </div>
               <button type="button" onClick={handleDeleteClick} title="Delete .env file" className="action-btn delete-btn">

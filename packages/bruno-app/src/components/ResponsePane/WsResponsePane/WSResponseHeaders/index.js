@@ -1,7 +1,9 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import StyledWrapper from './StyledWrapper';
 
 const WSResponseHeaders = ({ response }) => {
+  const uiText = useUiTranslation();
   const formatHeaders = (headers) => {
     if (!headers) return [];
     if (Array.isArray(headers)) return headers;
@@ -15,8 +17,8 @@ const WSResponseHeaders = ({ response }) => {
       <table>
         <thead>
           <tr>
-            <td>Name</td>
-            <td>Value</td>
+            <td>{uiText('Name')}</td>
+            <td>{uiText('Value')}</td>
           </tr>
         </thead>
         <tbody>

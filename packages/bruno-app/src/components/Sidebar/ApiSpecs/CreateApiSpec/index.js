@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
@@ -30,6 +31,7 @@ import {
 } from './apiSpecSources';
 
 const CreateApiSpec = ({ onClose }) => {
+  const uiText = useUiTranslation();
   const sourceRadios = [
     { id: 'api-spec-source-blank', value: API_SPEC_SOURCE.BLANK, label: 'Blank Spec' },
     { id: 'api-spec-source-collection', value: API_SPEC_SOURCE.COLLECTION, label: 'Bruno Collection' },
@@ -314,8 +316,8 @@ const CreateApiSpec = ({ onClose }) => {
       <StyledWrapper>
         <Modal
           size="md"
-          title="Create API Spec"
-          confirmText="Create"
+          title={uiText('Create API Spec')}
+          confirmText={uiText('Create')}
           confirmDisabled={
             urlSource.isFetching
             || (formik.values.importFrom === API_SPEC_SOURCE.COLLECTION && collectionSource.isLoading)
@@ -378,7 +380,7 @@ const CreateApiSpec = ({ onClose }) => {
               htmlFor="api-spec-name"
               className={`flex items-center font-semibold ${formik.values.importFrom === API_SPEC_SOURCE.BLANK ? 'mt-3' : 'mt-5'}`}
             >
-              Name
+              {uiText('Name')}
             </label>
             <div className="relative">
               <input

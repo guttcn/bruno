@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useMemo, useCallback } from 'react';
 import get from 'lodash/get';
 import { IconCaretDown } from '@tabler/icons';
@@ -9,6 +10,7 @@ import { humanizeRequestAuthMode } from 'utils/collections';
 import StyledWrapper from './StyledWrapper';
 
 const AuthMode = ({ collection, folder }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const authMode = folder.draft ? get(folder, 'draft.request.auth.mode') : get(folder, 'root.request.auth.mode');
 
@@ -30,22 +32,22 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'basic',
-      label: 'Basic Auth',
+      label: uiText('Basic Auth'),
       onClick: () => onModeChange('basic')
     },
     {
       id: 'bearer',
-      label: 'Bearer Token',
+      label: uiText('Bearer Token'),
       onClick: () => onModeChange('bearer')
     },
     {
       id: 'digest',
-      label: 'Digest Auth',
+      label: uiText('Digest Auth'),
       onClick: () => onModeChange('digest')
     },
     {
       id: 'ntlm',
-      label: 'NTLM Auth',
+      label: uiText('NTLM Auth'),
       onClick: () => onModeChange('ntlm')
     },
     {
@@ -60,12 +62,12 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'wsse',
-      label: 'WSSE Auth',
+      label: uiText('WSSE Auth'),
       onClick: () => onModeChange('wsse')
     },
     {
       id: 'apikey',
-      label: 'API Key',
+      label: uiText('API Key'),
       onClick: () => onModeChange('apikey')
     },
     {
@@ -73,7 +75,7 @@ const AuthMode = ({ collection, folder }) => {
       label: (
         <span className="flex items-center gap-2">
           Akamai EdgeGrid
-          <StatusBadge status="info" size="xs">Beta</StatusBadge>
+          <StatusBadge status="info" size="xs">{uiText('Beta')}</StatusBadge>
         </span>
       ),
       ariaLabel: 'Akamai EdgeGrid (Beta)',
@@ -81,15 +83,15 @@ const AuthMode = ({ collection, folder }) => {
     },
     {
       id: 'inherit',
-      label: 'Inherit',
+      label: uiText('Inherit'),
       onClick: () => onModeChange('inherit')
     },
     {
       id: 'none',
-      label: 'No Auth',
+      label: uiText('No Auth'),
       onClick: () => onModeChange('none')
     }
-  ], [onModeChange]);
+  ], [onModeChange, uiText]);
 
   return (
     <StyledWrapper>
@@ -104,7 +106,7 @@ const AuthMode = ({ collection, folder }) => {
           data-testid="auth-mode-dropdown"
         >
           <div className="flex items-center justify-center auth-mode-label select-none" data-testid="auth-mode-label">
-            {humanizeRequestAuthMode(authMode)} <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
+            {uiText(humanizeRequestAuthMode(authMode))} <IconCaretDown className="caret ml-1 mr-1" size={14} strokeWidth={2} />
           </div>
         </MenuDropdown>
       </div>

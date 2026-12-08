@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import { IconChevronDown, IconChevronRight } from '@tabler/icons';
 
@@ -10,6 +11,7 @@ const toEntries = (headers) => {
 };
 
 const Headers = ({ headers, variant }) => {
+  const uiText = useUiTranslation();
   const [isOpen, setIsOpen] = useState(true);
   const entries = toEntries(headers);
   const count = entries.length;
@@ -26,7 +28,7 @@ const Headers = ({ headers, variant }) => {
         <span className="tl-block-chev">
           {isOpen ? <IconChevronDown size={12} strokeWidth={2} /> : <IconChevronRight size={12} strokeWidth={2} />}
         </span>
-        Headers
+        {uiText('Headers')}
         <span className="tl-block-count">({count})</span>
       </button>
       {isOpen && (

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { IconAdjustmentsHorizontal, IconInfoCircle } from '@tabler/icons';
 import get from 'lodash/get';
 import React from 'react';
@@ -73,6 +74,7 @@ const BASIC_FIELDS = FIELDS.slice(0, 3);
 const ADVANCED_FIELDS = FIELDS.slice(3);
 
 const EdgeGridAuth: React.FC<AkamaiEdgeGridAuthProps> = ({ item, collection, updateAuth, request, save, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
 
@@ -154,7 +156,7 @@ const EdgeGridAuth: React.FC<AkamaiEdgeGridAuthProps> = ({ item, collection, upd
         <span className="advanced-settings-icon">
           <IconAdjustmentsHorizontal size={16} />
         </span>
-        <span>Advanced Settings</span>
+        <span>{uiText('Advanced Settings')}</span>
       </div>
 
         <>

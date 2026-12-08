@@ -1,9 +1,11 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import MenuDropdown from 'ui/MenuDropdown';
 import { IconDots } from '@tabler/icons';
 import buildEnvironmentMenuItems from '../buildEnvironmentMenuItems';
 
 const RowActionsMenu = ({ onExport, onRename, onDuplicate, onDelete, onSelectAll, isAllSelected, onOpenChange }) => {
+  const uiText = useUiTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const handleOpenChange = (open) => {
     setIsOpen(open);
@@ -36,7 +38,7 @@ const RowActionsMenu = ({ onExport, onRename, onDuplicate, onDelete, onSelectAll
         <button
           type="button"
           className="env-row-menu-btn"
-          aria-label="More actions"
+          aria-label={uiText('More actions')}
           data-testid="env-row-menu-btn"
         >
           <IconDots size={16} strokeWidth={1.5} />

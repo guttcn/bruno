@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useCallback, useState, useMemo, useRef } from 'react';
 import { IconChevronRight, IconChevronDown, IconTrash, IconInfoCircle } from '@tabler/icons';
 import { nanoid } from 'nanoid';
@@ -68,10 +69,11 @@ const ListArgValueInput = ({ values, onChange, field, indent }) => {
 };
 
 const ArgValueInput = ({ value, onChange, field }) => {
+  const uiText = useUiTranslation();
   if (field.isEnum && field.enumValues) {
     return (
       <select value={value} onChange={(e) => onChange(e.target.value)} onClick={(e) => e.stopPropagation()}>
-        <option value="">Select option</option>
+        <option value="">{uiText('Select option')}</option>
         {field.enumValues.map((v) => (
           <option key={v} value={v}>{v}</option>
         ))}
@@ -81,7 +83,7 @@ const ArgValueInput = ({ value, onChange, field }) => {
   if (field.isBoolean) {
     return (
       <select value={value} onChange={(e) => onChange(e.target.value)} onClick={(e) => e.stopPropagation()}>
-        <option value="">Select option</option>
+        <option value="">{uiText('Select option')}</option>
         <option value="true">true</option>
         <option value="false">false</option>
       </select>
@@ -93,7 +95,7 @@ const ArgValueInput = ({ value, onChange, field }) => {
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onClick={(e) => e.stopPropagation()}
-      placeholder="Enter value"
+      placeholder={uiText('Enter value')}
       className="mousetrap"
     />
   );

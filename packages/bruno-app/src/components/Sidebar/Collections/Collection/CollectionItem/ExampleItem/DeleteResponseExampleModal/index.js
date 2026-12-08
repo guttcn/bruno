@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../../i18n/useUiTranslation';
 import React from 'react';
 import Modal from 'components/Modal';
 import Portal from 'components/Portal';
@@ -6,6 +7,7 @@ import { deleteResponseExample } from 'providers/ReduxStore/slices/collections';
 import { saveRequest, closeTabs } from 'providers/ReduxStore/slices/collections/actions';
 
 const DeleteResponseExampleModal = ({ onClose, example, item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   const onConfirm = (e) => {
@@ -27,7 +29,7 @@ const DeleteResponseExampleModal = ({ onClose, example, item, collection }) => {
       <Modal
         size="sm"
         title="Delete Example"
-        confirmText="Delete"
+        confirmText={uiText('Delete')}
         handleConfirm={onConfirm}
         handleCancel={onClose}
         confirmButtonColor="danger"

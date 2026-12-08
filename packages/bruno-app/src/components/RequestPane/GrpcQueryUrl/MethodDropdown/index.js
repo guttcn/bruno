@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { IconChevronDown } from '@tabler/icons';
 import Dropdown from 'components/Dropdown/index';
 import {
@@ -18,6 +19,7 @@ const MethodDropdown = ({
   onMethodSelect,
   onMethodDropdownCreate
 }) => {
+  const uiText = useUiTranslation();
   const { theme } = useTheme();
   const [searchText, setSearchText] = useState('');
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -148,7 +150,7 @@ const MethodDropdown = ({
           <SearchInput
             searchText={searchText}
             setSearchText={setSearchText}
-            placeholder="Search"
+            placeholder={uiText('Search')}
             ref={searchInputRef}
             onKeyDown={handleKeyDown}
             onBlur={focusSearchInput}

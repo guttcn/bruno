@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { forwardRef, useState } from 'react';
 import { IconFile, IconChevronDown } from '@tabler/icons';
 import { getBasename } from 'utils/common/path';
@@ -23,6 +24,7 @@ const ProtoFileDropdown = ({
   onReflectionModeToggle,
   onProtoFileLoad
 }) => {
+  const uiText = useUiTranslation();
   const { theme } = useTheme();
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState('protofiles'); // 'protofiles' or 'importpaths'
@@ -148,7 +150,7 @@ const ProtoFileDropdown = ({
           <div className="proto-file-dropdown-content">
             <div className="proto-file-dropdown-mode-section" data-testid="grpc-mode-toggle">
               <div className="proto-file-dropdown-mode-controls">
-                <span>Mode</span>
+                <span>{uiText('Mode')}</span>
                 <div className="proto-file-dropdown-mode-options">
                   <span className={`proto-file-dropdown-mode-option ${!isReflectionMode ? 'proto-file-dropdown-mode-option--active' : ''}`} style={{ color: !isReflectionMode ? theme.primary.text : undefined }}>
                     Proto File

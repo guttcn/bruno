@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TableVirtuoso } from 'react-virtuoso';
 import { IconTrash, IconAlertCircle, IconGripVertical, IconMinusVertical } from '@tabler/icons';
@@ -109,6 +110,7 @@ const EditableTable = React.forwardRef(({
   focusRow,
   onFocusRowHandled
 }, ref) => {
+  const uiText = useUiTranslation();
   const {
     isEditable: isRowEditable = defaultIsRowEditable,
     isCheckboxDisabled = defaultIsCheckboxDisabled,
@@ -414,13 +416,13 @@ const EditableTable = React.forwardRef(({
           className="mousetrap"
           value={value || ''}
           readOnly={column.readOnly}
-          placeholder={!value ? column.placeholder || column.name : ''}
+          placeholder={!value ? uiText(column.placeholder || column.name) : ''}
           onChange={(e) => handleValueChange(row.uid, column.key, e.target.value)}
         />
         {errorIcon}
       </div>
     );
-  }, [isLastEmptyRow, getRowError, handleValueChange]);
+  }, [isLastEmptyRow, getRowError, handleValueChange, uiText]);
 
   const keyColumn = useMemo(() => columns.find((col) => col.isKeyField), [columns]);
   const flashedRowUid = useRevealFocusedTableRow({
@@ -465,9 +467,9 @@ const EditableTable = React.forwardRef(({
           >
             <span className="column-name">
               {isSortColumn ? (
-                <ColumnSortHeader label={column.name} SortIcon={SortIcon} sortLabel={sortLabel} testId={`${testId}-sort-toggle`} />
+                <ColumnSortHeader label={uiText(column.name)} SortIcon={SortIcon} sortLabel={sortLabel} testId={`${testId}-sort-toggle`} />
               ) : (
-                column.name
+                uiText(column.name)
               )}
             </span>
             {colIndex < columns.length - 1 && (
@@ -489,7 +491,7 @@ const EditableTable = React.forwardRef(({
         </td>
       )}
     </tr>
-  ), [showCheckbox, checkboxLabel, columns, getColumnWidth, resizing, tableHeight, handleResizeStart, showDelete, sortColumn, cycleSortMode, SortIcon, sortLabel, testId, reorderable]);
+  ), [showCheckbox, checkboxLabel, columns, getColumnWidth, resizing, tableHeight, handleResizeStart, showDelete, sortColumn, cycleSortMode, SortIcon, sortLabel, testId, reorderable, uiText]);
 
   const itemContent = useCallback((rowIndex, row) => {
     const isEmpty = isLastEmptyRow(row, rowIndex);

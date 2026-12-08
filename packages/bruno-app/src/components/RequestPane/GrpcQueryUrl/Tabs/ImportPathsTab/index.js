@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React from 'react';
 import { IconFolder, IconSettings, IconAlertCircle, IconFileImport } from '@tabler/icons';
 import StyledWrapper from './StyledWrapper';
@@ -9,12 +10,13 @@ const ImportPathsTab = ({
   onBrowseImportPath,
   onToggleImportPath
 }) => {
+  const uiText = useUiTranslation();
   return (
     <StyledWrapper>
       {collectionImportPaths && collectionImportPaths.length > 0 && (
         <div className="content-wrapper">
           <div className="header-wrapper">
-            <div className="header-text">From Collection Settings</div>
+            <div className="header-text">{uiText('From Collection Settings')}</div>
             <button
               onClick={onOpenCollectionProtobufSettings}
               className="settings-button"

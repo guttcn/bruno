@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useCallback, useEffect, useMemo, useRef, memo } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { IconDatabase } from '@tabler/icons';
@@ -27,6 +28,7 @@ const EnvironmentSelectionList = ({
   onToggleAll,
   title = 'Environments'
 }) => {
+  const uiText = useUiTranslation();
   // O(1) membership checks regardless of how many environments are rendered.
   const selectedSet = useMemo(() => new Set(selectedUids), [selectedUids]);
 
@@ -93,7 +95,7 @@ const EnvironmentSelectionList = ({
             onChange={handleToggleAll}
             data-testid="env-select-all"
           />
-          <span className="env-select-all-label" data-testid="env-select-all-label">Select All</span>
+          <span className="env-select-all-label" data-testid="env-select-all-label">{uiText('Select All')}</span>
         </label>
       </div>
       <Virtuoso

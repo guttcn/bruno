@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import toast from 'react-hot-toast';
 import Modal from 'components/Modal';
@@ -11,6 +12,7 @@ import { clearSidebarSelection } from 'providers/ReduxStore/slices/collections';
 import Portal from 'ui/Portal';
 
 const RemoveCollections = ({ onClose, collectionUid, collectionUids }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const allCollections = useSelector((state) => state.collections.collections || []);
 
@@ -60,7 +62,7 @@ const RemoveCollections = ({ onClose, collectionUid, collectionUids }) => {
   };
 
   if (!collections.length) {
-    return <div>Collection not found</div>;
+    return <div>{uiText('Collection not found')}</div>;
   }
 
   // If there are drafts, show the draft confirmation modal
@@ -77,7 +79,7 @@ const RemoveCollections = ({ onClose, collectionUid, collectionUids }) => {
         <Modal
           size="sm"
           title={`Remove ${pluralizeWord('Collection', collections.length)}`}
-          confirmText={isMultiple ? 'Remove All' : 'Remove'}
+          confirmText={isMultiple ? 'Remove All' : uiText('Remove')}
           confirmButtonColor="danger"
           handleConfirm={onConfirm}
           handleCancel={onClose}

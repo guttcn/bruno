@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import { MAX_PREVIEW_SIZE_LIMIT_MB } from '@usebruno/common';
 import { useDispatch } from 'react-redux';
@@ -11,6 +12,7 @@ import { addTab } from 'providers/ReduxStore/slices/tabs';
 import { updateActivePreferencesTab } from 'providers/ReduxStore/slices/app';
 
 const LargeResponseWarning = ({ item, collectionUid, responseSize, onRevealResponse }) => {
+  const uiText = useUiTranslation();
   const { ipcRenderer } = window;
   const dispatch = useDispatch();
   const response = item.response || {};
@@ -69,7 +71,7 @@ const LargeResponseWarning = ({ item, collectionUid, responseSize, onRevealRespo
             <br />
             Current response size: <span className="size-highlight current-size">{formatSize(responseSize)}</span>
             <br />
-            You can configure this limit in <button className="text-link" onClick={openPreferences} data-testid="large-response-open-preferences">Preferences</button>.
+            You can configure this limit in <button className="text-link" onClick={openPreferences} data-testid="large-response-open-preferences">{uiText('Preferences')}</button>.
           </div>
         </div>
       </div>
@@ -84,7 +86,7 @@ const LargeResponseWarning = ({ item, collectionUid, responseSize, onRevealRespo
           color="secondary"
           size="sm"
         >
-          View
+          {uiText('View')}
         </Button>
         <Button
           icon={<IconDownload size={18} strokeWidth={1.5} />}
@@ -108,7 +110,7 @@ const LargeResponseWarning = ({ item, collectionUid, responseSize, onRevealRespo
           color="secondary"
           size="sm"
         >
-          Copy
+          {uiText('Copy')}
         </Button>
       </div>
     </StyledWrapper>

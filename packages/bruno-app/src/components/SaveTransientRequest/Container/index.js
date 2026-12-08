@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { pluralizeWord } from 'utils/common';
@@ -11,6 +12,7 @@ import SaveTransientRequest from 'components/SaveTransientRequest';
 import StyledWrapper from './StyledWrapper';
 
 const SaveTransientRequestContainer = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const modals = useSelector((state) => state.collections.saveTransientRequestModals);
   const [openItemUid, setOpenItemUid] = useState(null);
@@ -79,7 +81,7 @@ const SaveTransientRequestContainer = () => {
 
       <div className="mt-4">
         <p className="text-sm font-medium mb-2">
-          Transient {pluralizeWord('Request', modals.length)} ({modals.length})
+          {uiText('Transient')} {pluralizeWord('Request', modals.length)} ({modals.length})
         </p>
         <p className="text-xs text-orange-600 mb-3">
           These requests need to be saved before you can proceed.
@@ -105,7 +107,7 @@ const SaveTransientRequestContainer = () => {
                   onClick={() => handleOpenSpecificModal(item.uid)}
                   icon={<IconDeviceFloppy size={14} strokeWidth={1.5} />}
                 >
-                  Save
+                  {uiText('Save')}
                 </Button>
               </StyledWrapper>
             );

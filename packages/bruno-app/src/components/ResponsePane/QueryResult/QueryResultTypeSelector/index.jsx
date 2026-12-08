@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { forwardRef, useState } from 'react';
 import { IconEye, IconCaretDown, IconBraces, IconCode, IconFileCode, IconBrandJavascript, IconFileText, IconHexagons, IconBinaryTree } from '@tabler/icons';
 import classnames from 'classnames';
@@ -49,6 +50,7 @@ const QueryResultTypeSelector = ({
   isActiveTab,
   onTabSelect
 }) => {
+  const uiText = useUiTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   // Handle dropdown state change - only allow opening when active tab
@@ -101,7 +103,7 @@ const QueryResultTypeSelector = ({
 
   const header = (
     <div className="flex items-center justify-between gap-3 py-[0.35rem] px-[0.6rem]">
-      <span className="text-[0.8125rem] preview-response-tab-label">Preview</span>
+      <span className="text-[0.8125rem] preview-response-tab-label">{uiText('Preview')}</span>
       <ToggleSwitch
         isOn={selectedTab === 'preview'}
         handleToggle={(e) => {

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import get from 'lodash/get';
@@ -39,6 +40,7 @@ import useKeybinding from 'hooks/useKeybinding';
 import useKeybindingDisplayText from 'hooks/useKeybindingDisplayText';
 
 const CollectionsSection = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const showSearch = useSelector((state) => state.app.showSidebarSearch);
 
@@ -218,7 +220,7 @@ const CollectionsSection = () => {
     {
       id: 'close-all',
       leftSection: IconSquareX,
-      label: 'Close all',
+      label: uiText('Close all'),
       onClick: () => {
         selectAllCollectionsToClose();
       }
@@ -226,7 +228,7 @@ const CollectionsSection = () => {
     {
       id: 'open-in-terminal',
       leftSection: IconTerminal2,
-      label: 'Open in Terminal',
+      label: uiText('Open in Terminal'),
       shortcut: getKeybindingDisplayText('openTerminal'),
       onClick: () => {
         openDevtoolsAndSwitchToTerminal(dispatch, activeWorkspace?.pathname);
@@ -235,7 +237,7 @@ const CollectionsSection = () => {
     {
       id: 'save-all',
       leftSection: IconChecks,
-      label: 'Save all',
+      label: uiText('Save all'),
       shortcut: getKeybindingDisplayText('saveAllWorkspace'),
       disabled: !hasUnsavedChanges,
       onClick: () => {
@@ -246,20 +248,20 @@ const CollectionsSection = () => {
 
   const sectionActions = (
     <>
-      <ToolHint text="Search requests" toolhintId="CollectionsHeaderSearchToolhintId" place="bottom" positionStrategy="fixed" className="flex">
+      <ToolHint text={uiText('Search requests')} toolhintId="CollectionsHeaderSearchToolhintId" place="bottom" positionStrategy="fixed" className="flex">
         <ActionIcon
           onClick={handleToggleSearch}
-          aria-label="Search requests"
+          aria-label={uiText('Search requests')}
           data-testid="sidebar-search-toggle"
         >
           <IconSearch size={14} stroke={1.5} aria-hidden="true" />
         </ActionIcon>
       </ToolHint>
 
-      <ToolHint text="New collection" toolhintId="CollectionsHeaderNewToolhintId" place="bottom" positionStrategy="fixed" className="flex">
+      <ToolHint text={uiText('New collection')} toolhintId="CollectionsHeaderNewToolhintId" place="bottom" positionStrategy="fixed" className="flex">
         <ActionIcon
           onClick={() => dispatch(setIsCreatingCollection(true))}
-          aria-label="New collection"
+          aria-label={uiText('New collection')}
           data-testid="collections-header-new"
         >
           <IconPlus size={14} stroke={1.5} aria-hidden="true" />
@@ -267,7 +269,7 @@ const CollectionsSection = () => {
       </ToolHint>
 
       <ToolHint
-        text={importShortcut ? `Open or import collection (${importShortcut})` : 'Open or import collection'}
+        text={importShortcut ? `Open or import collection (${importShortcut})` : uiText('Open or import collection')}
         toolhintId="CollectionsHeaderOpenToolhintId"
         place="bottom"
         positionStrategy="fixed"
@@ -275,7 +277,7 @@ const CollectionsSection = () => {
       >
         <ActionIcon
           onClick={() => dispatch(openCollectionModalOnLastPage())}
-          aria-label="Open or import collection"
+          aria-label={uiText('Open or import collection')}
           data-testid="collections-header-open"
         >
           <IconFolderDown size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -283,7 +285,7 @@ const CollectionsSection = () => {
       </ToolHint>
 
       <ToolHint
-        text="More actions"
+        text={uiText('More actions')}
         toolhintId="CollectionsHeaderMoreToolhintId"
         place="bottom"
         positionStrategy="fixed"
@@ -297,7 +299,7 @@ const CollectionsSection = () => {
           opened={actionsMenuOpen}
           onChange={setActionsMenuOpen}
         >
-          <ActionIcon aria-label="More actions">
+          <ActionIcon aria-label={uiText('More actions')}>
             <IconDotsVertical size={14} stroke={1.5} aria-hidden="true" />
           </ActionIcon>
         </MenuDropdown>
@@ -343,7 +345,7 @@ const CollectionsSection = () => {
       )}
       <SidebarSection
         id="collections"
-        title="Collections"
+        title={uiText('Collections')}
         icon={IconBox}
         actions={sectionActions}
       >

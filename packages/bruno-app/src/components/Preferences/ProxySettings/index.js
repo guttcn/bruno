@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useEffect, useCallback, useRef } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -31,6 +32,7 @@ const PROXY_PROTOCOL_OPTIONS = [
 ];
 
 const ProxySettings = ({ close }) => {
+  const uiText = useUiTranslation();
   const preferences = useSelector((state) => state.app.preferences);
   const dispatch = useDispatch();
 
@@ -166,10 +168,10 @@ const ProxySettings = ({ close }) => {
 
   return (
     <StyledWrapper>
-      <div className="section-header">Proxy Settings</div>
+      <div className="section-header">{uiText('Proxy Settings')}</div>
       <form className="bruno-form proxy-settings" onSubmit={formik.handleSubmit}>
         <FieldList>
-          <FormField label="Mode" labelId="preferences-proxy-mode-label">
+          <FormField label={uiText('Mode')} labelId="preferences-proxy-mode-label">
             <SegmentedControl
               ariaLabelledBy="preferences-proxy-mode-label"
               name="mode"
@@ -190,7 +192,7 @@ const ProxySettings = ({ close }) => {
             <>
               <div className="flex flex-col gap-3">
                 <div className="w-[200px]">
-                  <FormField label="Protocol" labelId="preferences-proxy-protocol-label">
+                  <FormField label={uiText('Protocol')} labelId="preferences-proxy-protocol-label">
                     <MenuDropdown
                       items={PROXY_PROTOCOL_OPTIONS.map(({ value, label }) => ({
                         id: value,
@@ -219,7 +221,7 @@ const ProxySettings = ({ close }) => {
                 </div>
                 <div className="grid grid-cols-[1fr_96px] gap-3">
                   <FormField
-                    label="Hostname"
+                    label={uiText('Hostname')}
                     htmlFor="config.hostname"
                     error={fieldError(formik.touched.config?.hostname, formik.errors.config?.hostname)}
                   >
@@ -238,7 +240,7 @@ const ProxySettings = ({ close }) => {
                     />
                   </FormField>
                   <FormField
-                    label="Port"
+                    label={uiText('Port')}
                     htmlFor="config.port"
                     error={fieldError(formik.touched.config?.port, formik.errors.config?.port)}
                   >
@@ -260,7 +262,7 @@ const ProxySettings = ({ close }) => {
               </div>
 
               <div className="flex flex-col gap-2.5">
-                <FormField layout="leading" label="Proxy authentication" htmlFor="config.auth.disabled">
+                <FormField layout="leading" label={uiText('Proxy authentication')} htmlFor="config.auth.disabled">
                   <Checkbox
                     id="config.auth.disabled"
                     name="config.auth.disabled"
@@ -274,7 +276,7 @@ const ProxySettings = ({ close }) => {
                 </FormField>
                 <div className="grid grid-cols-2 gap-3">
                   <FormField
-                    label="Username"
+                    label={uiText('Username')}
                     htmlFor="config.auth.username"
                     error={fieldError(formik.touched.config?.auth?.username, formik.errors.config?.auth?.username)}
                   >
@@ -293,7 +295,7 @@ const ProxySettings = ({ close }) => {
                     />
                   </FormField>
                   <FormField
-                    label="Password"
+                    label={uiText('Password')}
                     htmlFor="config.auth.password"
                     error={fieldError(formik.touched.config?.auth?.password, formik.errors.config?.auth?.password)}
                   >
@@ -324,8 +326,8 @@ const ProxySettings = ({ close }) => {
               </div>
 
               <FormField
-                label="Proxy bypass"
-                description="Separate hosts with commas. Wildcards are supported."
+                label={uiText('Proxy bypass')}
+                description={uiText('Separate hosts with commas. Wildcards are supported.')}
                 descriptionId="config.bypassProxy-description"
                 htmlFor="config.bypassProxy"
                 error={fieldError(formik.touched.config?.bypassProxy, formik.errors.config?.bypassProxy)}
@@ -379,7 +381,7 @@ const ProxySettings = ({ close }) => {
                         formik.setFieldValue('pac.source', '');
                       }}
                     >
-                      File
+                      {uiText('File')}
                     </button>
                   </div>
                   {pacInputMode === 'url' ? (
@@ -417,7 +419,7 @@ const ProxySettings = ({ close }) => {
                     >
                       {formik.values.pac.source
                         ? decodeURIComponent(formik.values.pac.source.split('/').pop())
-                        : 'Select File'}
+                        : uiText('Select File')}
                     </button>
                   )}
                 </div>

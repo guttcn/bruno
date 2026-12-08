@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import 'github-markdown-css/github-markdown.css';
 import get from 'lodash/get';
 import { updateCollectionDocs } from 'providers/ReduxStore/slices/collections';
@@ -11,6 +12,7 @@ import { useDocsEditingState } from 'components/Documentation/useDocsEditingStat
 import DocsEditor from 'components/Documentation/DocsEditor';
 
 const Docs = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { isEditing, setEditing, isMarkdownMode, setMarkdownMode } = useDocsEditingState();
   const savedDocs = get(collection, 'root.docs', '');
@@ -54,16 +56,16 @@ const Docs = ({ collection }) => {
       <div className="flex flex-row w-full justify-between items-center mb-4">
         <div className="text-lg font-medium flex items-center gap-2">
           <IconFileText size={20} strokeWidth={1.5} />
-          Documentation
+          {uiText('Documentation')}
         </div>
         <div className="flex flex-row gap-2 items-center justify-center">
           {isEditing ? (
             <>
               <Button type="button" color="secondary" onClick={handleDiscardChanges}>
-                Cancel
+                {uiText('Cancel')}
               </Button>
               <Button type="button" onClick={onSave}>
-                Save
+                {uiText('Save')}
               </Button>
             </>
           ) : null}

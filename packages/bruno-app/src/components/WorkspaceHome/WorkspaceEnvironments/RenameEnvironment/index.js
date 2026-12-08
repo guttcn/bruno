@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useEffect, useRef } from 'react';
 import Portal from 'components/Portal/index';
 import Modal from 'components/Modal/index';
@@ -10,6 +11,7 @@ import { validateName, validateNameError } from 'utils/common/regex';
 import { useSelector } from 'react-redux';
 
 const RenameEnvironment = ({ onClose, environment }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const globalEnvs = useSelector((state) => state?.globalEnvironments?.globalEnvironments);
   const inputRef = useRef();
@@ -66,15 +68,15 @@ const RenameEnvironment = ({ onClose, environment }) => {
     <Portal>
       <Modal
         size="sm"
-        title="Rename Environment"
-        confirmText="Rename"
+        title={uiText('Rename Environment')}
+        confirmText={uiText('Rename')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
       >
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="environment-name" className="block font-semibold">
-              Environment Name
+              {uiText('Environment Name')}
             </label>
             <input
               id="environment-name"

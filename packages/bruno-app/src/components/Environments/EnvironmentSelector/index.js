@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useMemo, useState, useRef, forwardRef } from 'react';
 import find from 'lodash/find';
 import Dropdown from 'components/Dropdown';
@@ -171,6 +172,7 @@ const DropdownTrigger = forwardRef(({ collectionEnv, globalEnv }, ref) => {
 });
 
 const EnvironmentSelector = ({ collection, isWorkspace = false }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const dropdownTippyRef = useRef();
   const [activeTab, setActiveTab] = useState(isWorkspace ? 'global' : 'collection');
@@ -283,7 +285,7 @@ const EnvironmentSelector = ({ collection, isWorkspace = false }) => {
             {isWorkspace ? (
               <div className="tab-title" data-testid="env-title-global">
                 <IconWorld size={16} strokeWidth={1.5} />
-                Global Environments
+                {uiText('Global Environments')}
               </div>
             ) : TABS.map((tab) => (
               <button

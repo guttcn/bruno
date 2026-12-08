@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useCallback, useState, useRef, Fragment, useMemo, useEffect } from 'react';
 import get from 'lodash/get';
 import { makeTabPermanent, syncTabUid } from 'providers/ReduxStore/slices/tabs';
@@ -38,6 +39,7 @@ import Portal from 'ui/Portal';
 import toast from 'react-hot-toast';
 
 const RequestTab = ({ tab, collection, tabIndex, collectionRequestTabs, folderUid, hasOverflow, setHasOverflow, dropdownContainerRef }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { theme } = useTheme();
   const tabNameRef = useRef(null);
@@ -697,7 +699,7 @@ const RequestTab = ({ tab, collection, tabIndex, collectionRequestTabs, folderUi
         }}
       >
         {item.type === 'app' ? (
-          <span className="tab-method flex items-center" aria-label="App">
+          <span className="tab-method flex items-center" aria-label={uiText('App')}>
             <IconAppWindow size={14} strokeWidth={1.5} />
           </span>
         ) : (

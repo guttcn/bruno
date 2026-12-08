@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { IconCheck, IconX, IconSettings } from '@tabler/icons';
@@ -12,6 +13,7 @@ import { formatIpcError } from 'utils/common/error';
 import StyledWrapper from './StyledWrapper';
 
 const InlineCollectionCreator = ({ onComplete, onCancel, onOpenAdvanced }) => {
+  const uiText = useUiTranslation();
   const inputRef = useRef(null);
   const containerRef = useRef(null);
   const dispatch = useDispatch();
@@ -144,7 +146,7 @@ const InlineCollectionCreator = ({ onComplete, onCancel, onOpenAdvanced }) => {
               openingAdvancedRef.current = true;
               onOpenAdvanced(inputRef.current?.value?.trim());
             }}
-            title="Advanced options"
+            title={uiText('Advanced options')}
             disabled={isCreating}
           >
             <IconSettings size={13} strokeWidth={1.5} />
@@ -156,7 +158,7 @@ const InlineCollectionCreator = ({ onComplete, onCancel, onOpenAdvanced }) => {
             data-testid="inline-collection-save-btn"
             onClick={handleCreate}
             onMouseDown={(e) => e.preventDefault()}
-            title="Create"
+            title={uiText('Create')}
             disabled={isCreating}
           >
             <IconCheck size={14} strokeWidth={2} />
@@ -166,7 +168,7 @@ const InlineCollectionCreator = ({ onComplete, onCancel, onOpenAdvanced }) => {
             data-testid="inline-collection-cancel-btn"
             onClick={handleCancel}
             onMouseDown={(e) => e.preventDefault()}
-            title="Cancel"
+            title={uiText('Cancel')}
             disabled={isCreating}
           >
             <IconX size={14} strokeWidth={2} />

@@ -1,3 +1,6 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../../i18n';
 import React, { useRef, useEffect, useCallback } from 'react';
 import get from 'lodash/get';
 import debounce from 'lodash/debounce';
@@ -23,6 +26,8 @@ const HTTP_VERSION_OPTIONS = [
 ];
 
 const General = () => {
+  const uiText = useUiTranslation();
+  const { i18n: languageProvider } = useTranslation('ui', { i18n, useSuspense: false });
   const preferences = useSelector((state) => state.app.preferences);
   const maxPreviewSizeMB = useSelector((state) => state.app.preferences.response.maxPreviewSizeMB);
   const dispatch = useDispatch();
@@ -216,23 +221,36 @@ const General = () => {
 
   return (
     <StyledWrapper className="w-full">
-      <div className="section-header">General Settings</div>
+      <div className="section-header">{uiText('General Settings')}</div>
       <form className="bruno-form settings-form" onSubmit={formik.handleSubmit}>
-        <SettingsGroup title="Requests">
+        <SettingsGroup title={uiText('Language')}>
+          <SettingsField label={uiText('Application language')} htmlFor="ui-language" hint={uiText('Change the interface language without changing your request data.')}>
+            <select
+              id="ui-language"
+              className="textbox"
+              value={languageProvider.resolvedLanguage || 'en'}
+              onChange={(event) => languageProvider.changeLanguage(event.target.value)}
+            >
+              <option value="en">English</option>
+              <option value="zh-CN">简体中文</option>
+            </select>
+          </SettingsField>
+        </SettingsGroup>
+        <SettingsGroup title={uiText('Requests')}>
           <SettingsField
             label={(
               <span className="inline-flex items-center gap-2">
-                HTTP Version
-                <StatusBadge status="info" size="xs">Beta</StatusBadge>
+                {uiText('HTTP Version')}
+                <StatusBadge status="info" size="xs">{uiText('Beta')}</StatusBadge>
               </span>
             )}
             htmlFor="httpVersion"
-            hint="Select the HTTP version to use for sending the request"
+            hint={uiText('Select the HTTP version to use for sending the request')}
           >
             <MenuDropdown
               items={HTTP_VERSION_OPTIONS.map((option) => ({
                 id: option.id,
-                label: option.label,
+                label: uiText(option.label),
                 onClick: () => formik.setFieldValue('httpVersion', option.id)
               }))}
               selectedItemId={formik.values.httpVersion}
@@ -242,12 +260,12 @@ const General = () => {
               sameWidth
             >
               <button type="button" className="http-version-trigger textbox" data-testid="general-http-version" id="httpVersion">
-                <span>{HTTP_VERSION_OPTIONS.find((option) => option.id === formik.values.httpVersion)?.label || 'Auto'}</span>
+                <span>{uiText(HTTP_VERSION_OPTIONS.find((option) => option.id === formik.values.httpVersion)?.label || 'Auto')}</span>
                 <IconChevronDown className="caret" size={16} strokeWidth={1.5} />
               </button>
             </MenuDropdown>
           </SettingsField>
-          <SettingsField label="Request Timeout (ms)" htmlFor="timeout" error={timeoutError}>
+          <SettingsField label={uiText('Request Timeout (ms)')} htmlFor="timeout" error={timeoutError}>
             <input
               id="timeout"
               type="text"
@@ -264,18 +282,18 @@ const General = () => {
           </SettingsField>
         </SettingsGroup>
 
-        <SettingsGroup title="Certificates">
+        <SettingsGroup title={uiText('Certificates')}>
           <CheckboxSetting
             id="sslVerification"
             name="sslVerification"
-            label="SSL/TLS Certificate Verification"
+            label={uiText('SSL/TLS Certificate Verification')}
             checked={formik.values.sslVerification}
             onChange={formik.handleChange}
           />
           <CheckboxSetting
             id="customCaCertificateEnabled"
             name="customCaCertificate.enabled"
-            label="Use Custom CA Certificate"
+            label={uiText('Use Custom CA Certificate')}
             checked={customCaCertificateEnabled}
             onChange={formik.handleChange}
           >
@@ -286,7 +304,7 @@ const General = () => {
                   <button
                     type="button"
                     className="ca-certificate-remove"
-                    aria-label="Remove custom CA certificate"
+                    aria-label={uiText('Remove custom CA certificate')}
                     data-testid="general-remove-ca-certificate"
                     disabled={!customCaCertificateEnabled}
                     onClick={deleteCaCertificate}
@@ -304,7 +322,7 @@ const General = () => {
                     onClick={() => inputFileCaCertificateRef.current.click()}
                   >
                     <IconUpload strokeWidth={1.5} size={14} aria-hidden="true" />
-                    Select File
+                    {uiText('Select File')}
                   </button>
                   <input
                     id="caCertFilePath"
@@ -321,7 +339,7 @@ const General = () => {
             <CheckboxSetting
               id="keepDefaultCaCertificatesEnabled"
               name="keepDefaultCaCertificates.enabled"
-              label="Keep Default CA Certificates"
+              label={uiText('Keep Default CA Certificates')}
               checked={formik.values.keepDefaultCaCertificates.enabled}
               onChange={formik.handleChange}
               disabled={keepDefaultCaCertificatesDisabled}
@@ -329,40 +347,40 @@ const General = () => {
           </CheckboxSetting>
         </SettingsGroup>
 
-        <SettingsGroup title="Cookies & Authorization">
+        <SettingsGroup title={uiText('Cookies & Authorization')}>
           <CheckboxSetting
             id="storeCookies"
             name="storeCookies"
-            label="Store Cookies automatically"
+            label={uiText('Store Cookies automatically')}
             checked={formik.values.storeCookies}
             onChange={formik.handleChange}
           />
           <CheckboxSetting
             id="sendCookies"
             name="sendCookies"
-            label="Send Cookies automatically"
+            label={uiText('Send Cookies automatically')}
             checked={formik.values.sendCookies}
             onChange={formik.handleChange}
           />
           <CheckboxSetting
             id="oauth2.useSystemBrowser"
             name="oauth2.useSystemBrowser"
-            label="Use System Browser for OAuth2 Authorization"
+            label={uiText('Use System Browser for OAuth2 Authorization')}
             checked={formik.values.oauth2.useSystemBrowser}
             onChange={formik.handleChange}
           />
         </SettingsGroup>
 
-        <SettingsGroup title="Auto Save">
+        <SettingsGroup title={uiText('Auto Save')}>
           <CheckboxSetting
             id="autoSaveEnabled"
             name="autoSave.enabled"
-            label="Enable Auto Save"
+            label={uiText('Enable Auto Save')}
             checked={autoSaveEnabled}
             onChange={formik.handleChange}
           />
           <SettingsField
-            label="Auto Save Delay (ms)"
+            label={uiText('Auto Save Delay (ms)')}
             htmlFor="autoSaveInterval"
             disabled={!autoSaveEnabled}
             error={autoSaveError}
@@ -384,14 +402,14 @@ const General = () => {
           </SettingsField>
         </SettingsGroup>
 
-        <SettingsGroup title="Response">
+        <SettingsGroup title={uiText('Response')}>
           <SettingsField
             label={(
               <span className="inline-flex items-center">
-                Max Preview Size (in MB)
+                {uiText('Max Preview Size (in MB)')}
                 <InfoTip
                   className="tooltip-mod"
-                  content="Higher limits may impact performance and memory usage."
+                  content={uiText('Higher limits may impact performance and memory usage.')}
                   infotipId="max-preview-size-info"
                 />
               </span>
@@ -415,15 +433,15 @@ const General = () => {
           </SettingsField>
         </SettingsGroup>
         <SettingsGroup
-          title="Default Location"
-          description="Used as the default location for new workspaces and collections"
+          title={uiText('Default Location')}
+          description={uiText('Used as the default location for new workspaces and collections')}
         >
           <SettingsField error={formik.errors.defaultLocation} className="default-location-field">
             <input
               type="text"
               name="defaultLocation"
               id="defaultLocation"
-              aria-label="Default Location"
+              aria-label={uiText('Default Location')}
               data-testid="general-default-location-input"
               className="textbox cursor-pointer default-location-input"
               autoComplete="off"
@@ -434,7 +452,7 @@ const General = () => {
               onChange={formik.handleChange}
               value={formik.values.defaultLocation || ''}
               onClick={browseDefaultLocation}
-              placeholder="Click to browse for default location"
+              placeholder={uiText('Click to browse for default location')}
             />
             <button
               type="button"
@@ -442,7 +460,7 @@ const General = () => {
               data-testid="general-browse-default-location"
               onClick={browseDefaultLocation}
             >
-              Browse
+              {uiText('Browse')}
             </button>
           </SettingsField>
         </SettingsGroup>

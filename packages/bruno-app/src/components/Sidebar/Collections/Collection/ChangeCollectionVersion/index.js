@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { IconArrowRight, IconAlertTriangle } from '@tabler/icons';
@@ -22,6 +23,7 @@ const CollectionNotFound = ({ onClose }) => (
 );
 
 const ChangeCollectionVersion = ({ collectionUid, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef(null);
   const collection = useSelector((state) => findCollectionByUid(state.collections.collections, collectionUid));
@@ -61,7 +63,7 @@ const ChangeCollectionVersion = ({ collectionUid, onClose }) => {
     <Portal>
       <Modal
         size="md"
-        customHeader={<ModalTitle>Change Collection Version</ModalTitle>}
+        customHeader={<ModalTitle>{uiText('Change Collection Version')}</ModalTitle>}
         confirmText={isSaving ? 'Updating...' : 'Update Version'}
         cancelText="Cancel"
         handleConfirm={handleConfirm}
@@ -79,7 +81,7 @@ const ChangeCollectionVersion = ({ collectionUid, onClose }) => {
               <div className="version-col">
                 <div className="col-label">Current Version</div>
                 <div className="current-value" data-testid="change-version-current">
-                  {currentVersion || <span className="text-muted italic">Not Set</span>}
+                  {currentVersion || <span className="text-muted italic">{uiText('Not Set')}</span>}
                 </div>
               </div>
 

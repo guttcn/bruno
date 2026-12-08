@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from 'providers/Theme';
@@ -19,6 +20,7 @@ import { setCollectionVars, moveCollectionVar } from 'providers/ReduxStore/slice
 import { AUTOCOMPLETE_TRIGGER } from 'utils/common/constants';
 
 const VarsTable = ({ collection, vars, varType, initialScroll = 0, isDraft }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const tabs = useSelector((state) => state.tabs.tabs);
@@ -77,7 +79,7 @@ const VarsTable = ({ collection, vars, varType, initialScroll = 0, isDraft }) =>
       key: 'value',
       name: varType === 'request' ? 'Value' : (
         <div className="flex items-center">
-          <span>Expr</span>
+          <span>{uiText('Expr')}</span>
           <InfoTip content="You can write any valid JS Template Literal here" infotipId={`collection-${varType}-var`} />
         </div>
       ),

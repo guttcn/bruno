@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef } from 'react';
 import find from 'lodash/find';
 import classnames from 'classnames';
@@ -24,6 +25,7 @@ import ResponsiveTabs from 'ui/ResponsiveTabs';
 import useResponsePaneErrors from 'hooks/useResponsePaneErrors';
 
 const GrpcResponsePane = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const tabs = useSelector((state) => state.tabs.tabs);
   const activeTabUid = useSelector((state) => state.tabs.activeTabUid);
@@ -110,7 +112,7 @@ const GrpcResponsePane = ({ item, collection }) => {
         return <GrpcTestResults key={item.uid} item={item} sections={testSections} />;
       }
       default: {
-        return <div>404 | Not found</div>;
+        return <div>{uiText('404 | Not found')}</div>;
       }
     }
   };
@@ -148,11 +150,11 @@ const GrpcResponsePane = ({ item, collection }) => {
   }
 
   if (!activeTabUid) {
-    return <div>Something went wrong</div>;
+    return <div>{uiText('Something went wrong')}</div>;
   }
 
   if (!focusedTab || !focusedTab.uid || !focusedTab.responsePaneTab) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">{uiText('An error occurred!')}</div>;
   }
 
   const rightContent = !isLoading ? (

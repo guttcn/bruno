@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState, useEffect, useMemo } from 'react';
 import Portal from 'components/Portal/index';
 import Modal from 'components/Modal';
@@ -11,6 +12,7 @@ import StyledWrapper from './StyledWrapper';
 import Button from 'ui/Button';
 
 const ExportEnvironmentModal = ({ onClose, environments = [], environmentType, preselectedEnvironmentUids }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   // empty or missing list means no preselection, so everything starts selected.
@@ -200,14 +202,14 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType, p
                 <div className="flex flex-col h-full">
                   <div className="flex justify-between items-center mb-2 pb-1">
                     <h3 className="font-medium text-theme">
-                      {environmentType === 'global' ? 'Global Environments' : 'Collection Environments'}
+                      {environmentType === 'global' ? uiText('Global Environments') : 'Collection Environments'}
                     </h3>
                     <button
                       type="button"
                       onClick={handleSelectAll}
                       className="text-xs text-link px-1 py-0.5 rounded transition-colors"
                     >
-                      {visibleEnvironments.every((env) => selectedEnvironments[env.uid]) ? 'Deselect All' : 'Select All'}
+                      {visibleEnvironments.every((env) => selectedEnvironments[env.uid]) ? 'Deselect All' : uiText('Select All')}
                     </button>
                   </div>
                   <div className="environment-list flex flex-col gap-1 flex-1 overflow-y-auto">
@@ -244,7 +246,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType, p
                 <div className="flex flex-col h-full">
                   <div className="flex justify-between items-center mb-2 pb-1">
                     <h3 className="font-medium text-theme">
-                      {environmentType === 'global' ? 'Global Environments' : 'Collection Environments'}
+                      {environmentType === 'global' ? uiText('Global Environments') : 'Collection Environments'}
                     </h3>
                   </div>
                   <div className="flex items-center justify-center flex-1 p-4 text-center">
@@ -287,7 +289,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType, p
             {/* Location Input Section */}
             <div className="mb-4">
               <label htmlFor="export-location" className="block font-medium mb-2 text-theme">
-                Location
+                {uiText('Location')}
               </label>
               <div className="flex flex-col relative items-center">
                 <input
@@ -319,7 +321,7 @@ const ExportEnvironmentModal = ({ onClose, environments = [], environmentType, p
                 disabled={isExporting}
                 className="mt-2 mr-2"
               >
-                Cancel
+                {uiText('Cancel')}
               </Button>
               <Button
                 type="button"

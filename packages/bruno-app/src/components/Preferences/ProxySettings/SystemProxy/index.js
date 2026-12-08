@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { IconLoader2, IconRefresh } from '@tabler/icons';
@@ -6,6 +7,7 @@ import StyledWrapper from '../StyledWrapper';
 import { formatProxyTimestamp } from 'utils/common';
 
 const SystemProxy = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const systemProxyVariables = useSelector((state) => state.app.systemProxyVariables);
   const lastRefreshedAt = useSelector((state) => state.app.systemProxyLastRefreshedAt);
@@ -40,10 +42,10 @@ const SystemProxy = () => {
           <div className="flex flex-row items-center gap-2">
             <div>
               <h2 className="text-xs system-proxy-title flex flex-row">
-                System Proxy {isFetching ? <IconLoader2 className="animate-spin ml-1" size={16} strokeWidth={1.5} /> : null}
+                {uiText('System Proxy')} {isFetching ? <IconLoader2 className="animate-spin ml-1" size={16} strokeWidth={1.5} /> : null}
               </h2>
               <small className="system-proxy-description">
-                Below values are sourced from your system proxy settings.
+                {uiText('Below values are sourced from your system proxy settings.')}
               </small>
             </div>
           </div>
@@ -103,7 +105,7 @@ const SystemProxy = () => {
             data-testid="system-proxy-refresh-button"
           >
             <IconRefresh size={14} strokeWidth={1.5} className="mr-1" />
-            Refresh
+            {uiText('Refresh')}
           </span>
           {lastRefreshedAt && (
             <small

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useRef, forwardRef, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import get from 'lodash/get';
@@ -12,6 +13,7 @@ import StyledWrapper from './StyledWrapper';
 import { humanizeRequestAPIKeyPlacement } from 'utils/collections';
 
 const ApiKeyAuth = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const dropdownTippyRef = useRef();
@@ -58,7 +60,7 @@ const ApiKeyAuth = ({ collection }) => {
 
   return (
     <StyledWrapper className="mt-2 w-full">
-      <label className="block mb-1">Key</label>
+      <label className="block mb-1">{uiText('Key')}</label>
       <div className="single-line-editor-wrapper mb-3">
         <SingleLineEditor
           value={apikeyAuth.key || ''}
@@ -70,7 +72,7 @@ const ApiKeyAuth = ({ collection }) => {
         />
       </div>
 
-      <label className="block mb-1">Value</label>
+      <label className="block mb-1">{uiText('Value')}</label>
       <div className="single-line-editor-wrapper mb-3 flex items-center">
         <SingleLineEditor
           value={apikeyAuth.value || ''}
@@ -84,7 +86,7 @@ const ApiKeyAuth = ({ collection }) => {
         <SensitiveFieldWarning fieldName="apikey-value" secretName="value" value={apikeyAuth.value} collection={collection} onReplaceValue={(val) => handleAuthChange('value', val)} />
       </div>
 
-      <label className="block mb-1">Add To</label>
+      <label className="block mb-1">{uiText('Add To')}</label>
       <div data-testid="auth-placement-selector" className="inline-flex items-center cursor-pointer auth-placement-selector w-fit">
         <Dropdown onCreate={onDropdownCreate} icon={<Icon />} placement="bottom-end">
           <div
@@ -94,7 +96,7 @@ const ApiKeyAuth = ({ collection }) => {
               handleAuthChange('placement', 'header');
             }}
           >
-            Header
+            {uiText('Header')}
           </div>
           <div
             className="dropdown-item"
@@ -103,7 +105,7 @@ const ApiKeyAuth = ({ collection }) => {
               handleAuthChange('placement', 'queryparams');
             }}
           >
-            Query Params
+            {uiText('Query Params')}
           </div>
         </Dropdown>
       </div>

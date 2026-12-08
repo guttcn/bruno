@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,6 +13,7 @@ const formatConnectedCollectionsMessage = (count) =>
     : `${count} collections sync from this spec. Deleting it will stop them from getting updates.`;
 
 const DeleteApiSpec = ({ onClose, apiSpec }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const connectedCollectionsCount = useSelector((state) => {
     const activeWorkspace = state.workspaces.workspaces.find((w) => w.uid === state.workspaces.activeWorkspaceUid);
@@ -38,7 +40,7 @@ const DeleteApiSpec = ({ onClose, apiSpec }) => {
     <ConfirmApiSpecAction
       apiSpec={apiSpec}
       title="Delete API Spec"
-      confirmText="Delete"
+      confirmText={uiText('Delete')}
       question="Are you sure you want to delete the following API Spec?"
       note="The file will be permanently deleted from disk at the above location. This cannot be undone."
       unsavedChangesMessage="You have unsaved changes in this spec. Deleting it will discard them."

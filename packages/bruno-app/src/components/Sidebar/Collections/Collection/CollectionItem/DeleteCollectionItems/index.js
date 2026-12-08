@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
@@ -8,6 +9,7 @@ import { recursivelyGetAllItemUids, isItemAFolder, isItemARequest } from 'utils/
 import { pluralizeWord } from 'utils/common';
 
 const DeleteCollectionItems = ({ entries, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
 
   if (!entries.length) {
@@ -94,13 +96,13 @@ const DeleteCollectionItems = ({ entries, onClose }) => {
     <Modal
       size="md"
       title={title}
-      confirmText="Delete"
+      confirmText={uiText('Delete')}
       confirmButtonColor="danger"
       handleConfirm={onConfirm}
       handleCancel={onClose}
       dataTestId="delete-collection-item-modal"
     >
-      Are you sure you want to delete {description}?
+      {uiText('Are you sure you want to delete')} {description}?
     </Modal>
   );
 };

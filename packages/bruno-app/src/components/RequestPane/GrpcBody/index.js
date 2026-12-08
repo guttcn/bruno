@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useEffect, useRef } from 'react';
 import { get } from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
@@ -30,9 +31,10 @@ const MessageToolbar = ({
   onDeleteMessage,
   showDelete
 }) => {
+  const uiText = useUiTranslation();
   return (
     <div className="message-toolbar">
-      <span className="message-label">Message {index + 1}</span>
+      <span className="message-label">{uiText('Message')} {index + 1}</span>
       <div className="toolbar-actions mr-2">
         <ToolHint text="Format JSON" toolhintId={`prettify-msg-${index}`}>
           <button onClick={onPrettify} className="toolbar-btn">
@@ -211,6 +213,7 @@ const SingleGrpcMessage = ({ message, item, collection, index, methodType, handl
 };
 
 const GrpcBody = ({ item, collection, handleRun }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const messagesContainerRef = useRef(null);
   const body = item.draft ? get(item, 'draft.request.body') : get(item, 'request.body');
@@ -276,7 +279,7 @@ const GrpcBody = ({ item, collection, handleRun }) => {
             size="sm"
             icon={<IconPlus size={14} strokeWidth={1.5} />}
           >
-            Add Message
+            {uiText('Add Message')}
           </Button>
         </div>
       </StyledWrapper>
@@ -319,7 +322,7 @@ const GrpcBody = ({ item, collection, handleRun }) => {
             icon={<IconPlus size={14} strokeWidth={1.5} />}
             data-testid="grpc-add-message-button"
           >
-            Add Message
+            {uiText('Add Message')}
           </Button>
         </div>
       )}

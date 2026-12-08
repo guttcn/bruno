@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import { useRef, useState } from 'react';
 import { IconInfoCircle, IconX } from '@tabler/icons';
 import ActionIcon from 'ui/ActionIcon';
@@ -8,6 +9,7 @@ import StyledWrapper from './StyledWrapper';
 export const MY_COMPUTER_BANNER_DISMISSED_KEY = 'bruno.openCollection.myComputerBannerDismissed';
 
 const SearchLocationsBanner = ({ onManage }) => {
+  const uiText = useUiTranslation();
   const [isDismissed, setIsDismissed] = useState(() => getLocalStorageValue(MY_COMPUTER_BANNER_DISMISSED_KEY, false, (stored) => stored === '1'));
   const banner = useRef(null);
 
@@ -40,8 +42,8 @@ const SearchLocationsBanner = ({ onManage }) => {
         <ActionIcon
           type="button"
           size="sm"
-          aria-label="Dismiss"
-          title="Dismiss"
+          aria-label={uiText('Dismiss')}
+          title={uiText('Dismiss')}
           onClick={dismiss}
           data-testid="my-computer-banner-dismiss"
         >

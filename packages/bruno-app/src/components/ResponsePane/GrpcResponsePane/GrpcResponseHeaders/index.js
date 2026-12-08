@@ -1,7 +1,9 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import StyledWrapper from './StyledWrapper';
 
 const GrpcResponseHeaders = ({ metadata }) => {
+  const uiText = useUiTranslation();
   // Ensure headers is an array
   const metadataArray = Array.isArray(metadata) ? metadata : [];
 
@@ -10,8 +12,8 @@ const GrpcResponseHeaders = ({ metadata }) => {
       <table>
         <thead>
           <tr>
-            <td>Name</td>
-            <td>Value</td>
+            <td>{uiText('Name')}</td>
+            <td>{uiText('Value')}</td>
           </tr>
         </thead>
         <tbody>

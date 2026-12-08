@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { useFormik } from 'formik';
@@ -9,6 +10,7 @@ import { addGlobalEnvironment } from 'providers/ReduxStore/slices/global-environ
 import { validateName, validateNameError } from 'utils/common/regex';
 
 const CreateEnvironment = ({ onClose, onEnvironmentCreated }) => {
+  const uiText = useUiTranslation();
   const globalEnvs = useSelector((state) => state?.globalEnvironments?.globalEnvironments);
 
   const validateEnvironmentName = (name) => {
@@ -62,8 +64,8 @@ const CreateEnvironment = ({ onClose, onEnvironmentCreated }) => {
     <Portal>
       <Modal
         size="md"
-        title="Create Global Environment"
-        confirmText="Create"
+        title={uiText('Create Global Environment')}
+        confirmText={uiText('Create')}
         handleConfirm={onSubmit}
         handleCancel={onClose}
         dataTestId="create-global-environment-modal"
@@ -71,7 +73,7 @@ const CreateEnvironment = ({ onClose, onEnvironmentCreated }) => {
         <form className="bruno-form" onSubmit={(e) => e.preventDefault()}>
           <div>
             <label htmlFor="environment-name" className="block font-semibold">
-              Environment Name
+              {uiText('Environment Name')}
             </label>
             <div className="flex items-center mt-2">
               <input

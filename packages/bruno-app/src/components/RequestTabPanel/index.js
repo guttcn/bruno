@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import get from 'lodash/get';
 import toast from 'react-hot-toast';
@@ -68,6 +69,7 @@ const RESPONSE_EXPAND_MIN_HEIGHT = 300;
 const rightSidebarAutoCollapsedTabs = new Set();
 
 const RequestTabPanel = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const activeTabUid = useSelector(selectActiveTabUid);
   const focusedTab = useSelector(selectActiveTab);
@@ -415,7 +417,7 @@ const RequestTabPanel = () => {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-3 text-muted">
         <IconLoader2 className="animate-spin" size={24} strokeWidth={1.5} />
-        <span>Loading...</span>
+        <span>{uiText('Loading...')}</span>
       </div>
     );
   }
@@ -476,7 +478,7 @@ const RequestTabPanel = () => {
   }
 
   if (!focusedTab.uid || !focusedTab.collectionUid) {
-    return <div className="pb-4 px-4">An error occurred!</div>;
+    return <div className="pb-4 px-4">{uiText('An error occurred!')}</div>;
   }
 
   if (!collection || !collection.uid) {

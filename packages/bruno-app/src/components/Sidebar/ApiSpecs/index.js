@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import styled from 'styled-components';
 import { useDispatch } from 'react-redux';
@@ -13,6 +14,7 @@ const LinkStyle = styled.span`
 `;
 
 const ApiSpecs = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { theme } = useTheme();
   const apiSpecs = useWorkspaceApiSpecs();
@@ -25,7 +27,7 @@ const ApiSpecs = () => {
 
   const OpenLink = () => (
     <LinkStyle className="underline text-link cursor-pointer" theme={theme} onClick={() => handleOpenApiSpec()}>
-      Open
+      {uiText('Open')}
     </LinkStyle>
   );
 

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React from 'react';
 import get from 'lodash/get';
 import { useDispatch, useSelector } from 'react-redux';
@@ -11,6 +12,7 @@ import Button from 'ui/Button';
 import StyledWrapper from './StyledWrapper';
 
 const AppCodeEditor = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { displayedTheme } = useTheme();
   const preferences = useSelector((state) => state.app.preferences);
@@ -38,7 +40,7 @@ const AppCodeEditor = ({ item, collection }) => {
           className="flex-shrink-0"
           data-testid="app-preview-btn"
         >
-          Preview
+          {uiText('Preview')}
         </Button>
       </div>
 

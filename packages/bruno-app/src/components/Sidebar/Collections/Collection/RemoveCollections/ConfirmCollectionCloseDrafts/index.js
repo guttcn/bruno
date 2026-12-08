@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -20,6 +21,7 @@ import StyledWrapper from './StyledWrapper';
 const MAX_UNSAVED_REQUESTS_TO_SHOW = 5;
 
 const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const allCollections = useSelector((state) => state.collections.collections || []);
 
@@ -123,10 +125,10 @@ const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
         >
           <div className="flex items-center">
             <IconAlertTriangle size={32} strokeWidth={1.5} className="warning-text" />
-            <h1 className="ml-2 text-lg font-medium">Hold on..</h1>
+            <h1 className="ml-2 text-lg font-medium">{uiText('Hold on..')}</h1>
           </div>
           <p className="mt-4">
-            You have unsaved changes in <span className="font-medium">{allDraftsCount}</span>{' '}
+            {uiText('You have unsaved changes in')} <span className="font-medium">{allDraftsCount}</span>{' '}
             {pluralizeWord('item', allDraftsCount)}.
           </p>
 
@@ -134,7 +136,7 @@ const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
           {currentRequestDrafts.length > 0 && (
             <div className="mt-4">
               <p className="text-sm font-medium mb-2">
-                Saved {pluralizeWord('Request', currentRequestDrafts.length)} ({currentRequestDrafts.length})
+                {uiText('Saved')} {pluralizeWord('Request', currentRequestDrafts.length)} ({currentRequestDrafts.length})
               </p>
               <ul className="ml-2">
                 {currentRequestDrafts.slice(0, MAX_UNSAVED_REQUESTS_TO_SHOW).map((item) => {
@@ -173,7 +175,7 @@ const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
           {currentTransientDrafts.length > 0 && (
             <div className="mt-4">
               <p className="text-sm font-medium mb-2">
-                Transient {pluralizeWord('Request', currentTransientDrafts.length)} ({currentTransientDrafts.length})
+                {uiText('Transient')} {pluralizeWord('Request', currentTransientDrafts.length)} ({currentTransientDrafts.length})
               </p>
               <p className="text-xs transient-hint mb-3">
                 These requests need to be saved individually before closing the collection.
@@ -193,7 +195,7 @@ const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
                         onClick={() => handleSaveTransient(item)}
                         icon={<IconDeviceFloppy size={14} strokeWidth={1.5} />}
                       >
-                        Save
+                        {uiText('Save')}
                       </Button>
                     </div>
                   );
@@ -210,7 +212,7 @@ const ConfirmCollectionCloseDrafts = ({ onClose, collectionUids }) => {
             </div>
             <div>
               <Button className="mr-2" color="secondary" variant="ghost" onClick={onClose}>
-                Cancel
+                {uiText('Cancel')}
               </Button>
               <Button
                 onClick={handleSaveAll}

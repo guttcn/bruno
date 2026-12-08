@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../i18n/useUiTranslation';
 import React, { useMemo } from 'react';
 import classnames from 'classnames';
 import { updatedFolderSettingsSelectedTab } from 'providers/ReduxStore/slices/collections';
@@ -19,6 +20,7 @@ import { getFolderTags } from '@usebruno/common';
 const AI_TABS = ['script', 'test', 'docs'];
 
 const FolderSettings = ({ collection, folder }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   let tab = 'headers';
   const { folderLevelSettingsSelectedTab } = collection;
@@ -93,11 +95,11 @@ const FolderSettings = ({ collection, folder }) => {
         <div className="flex items-start justify-between gap-4" data-testid="settings-tab-bar">
           <div className="flex flex-wrap items-center tabs" role="tablist">
             <div className={getTabClassname('headers')} role="tab" data-testid="folder-settings-tab-headers" onClick={() => setTab('headers')}>
-              Headers
+              {uiText('Headers')}
               {activeHeadersCount > 0 && <sup className="ml-1 font-medium">{activeHeadersCount}</sup>}
             </div>
             <div className={getTabClassname('script')} role="tab" data-testid="folder-settings-tab-script" onClick={() => setTab('script')}>
-              Script
+              {uiText('Script')}
               {hasScripts && <StatusDot />}
             </div>
             <div className={getTabClassname('test')} role="tab" data-testid="folder-settings-tab-test" onClick={() => setTab('test')}>
@@ -105,18 +107,18 @@ const FolderSettings = ({ collection, folder }) => {
               {hasTests && <StatusDot />}
             </div>
             <div className={getTabClassname('vars')} role="tab" data-testid="folder-settings-tab-vars" onClick={() => setTab('vars')}>
-              Vars
+              {uiText('Vars')}
               {activeVarsCount > 0 && <sup className="ml-1 font-medium">{activeVarsCount}</sup>}
             </div>
             <div className={getTabClassname('auth')} role="tab" data-testid="folder-settings-tab-auth" onClick={() => setTab('auth')}>
-              Auth
+              {uiText('Auth')}
               {hasAuth && <StatusDot dataTestId="auth" />}
             </div>
             <div className={getTabClassname('docs')} role="tab" data-testid="folder-settings-tab-docs" onClick={() => setTab('docs')}>
-              Docs
+              {uiText('Docs')}
             </div>
             <div className={getTabClassname('settings')} role="tab" data-testid="folder-settings-tab-settings" onClick={() => setTab('settings')}>
-              Settings
+              {uiText('Settings')}
               {tags.length > 0 && <StatusDot />}
             </div>
           </div>

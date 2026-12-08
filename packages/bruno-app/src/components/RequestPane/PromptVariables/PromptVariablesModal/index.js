@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState } from 'react';
 import Portal from 'components/Portal';
 import Modal from 'components/Modal';
@@ -5,6 +6,7 @@ import StyledWrapper from './StyledWrapper';
 import { IconAlertTriangle } from '@tabler/icons';
 
 export default function PromptVariablesModal({ title = 'Input Required', prompts, onSubmit, onCancel }) {
+  const uiText = useUiTranslation();
   const [values, setValues] = useState({});
 
   const handleChange = (prompt, value) => {
@@ -20,7 +22,7 @@ export default function PromptVariablesModal({ title = 'Input Required', prompts
       <Modal
         size="lg"
         title={title}
-        confirmText="Continue"
+        confirmText={uiText('Continue')}
         cancelText="Cancel"
         handleConfirm={() => onSubmit(values)}
         handleCancel={onCancel}
@@ -37,7 +39,7 @@ export default function PromptVariablesModal({ title = 'Input Required', prompts
                   type="text"
                   data-testid={`prompt-variable-input-${index}`}
                   className="textbox mt-2 w-full"
-                  placeholder="Enter value"
+                  placeholder={uiText('Enter value')}
                   value={values[prompt] || ''}
                   onChange={(e) => handleChange(prompt, e.target.value)}
                   autoFocus={index === 0}

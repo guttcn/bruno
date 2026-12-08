@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import { useState, useEffect, useMemo } from 'react';
 import { find } from 'lodash';
 import StyledWrapper from './StyledWrapper';
@@ -123,6 +124,7 @@ const ExpiryTimer = ({ expiresIn }) => {
 };
 
 const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) => {
+  const uiText = useUiTranslation();
   const { uid: collectionUid } = collection;
 
   const interpolatedUrl = useMemo(() => {
@@ -140,9 +142,9 @@ const Oauth2TokenViewer = ({ collection, item, url, credentialsId, handleRun }) 
           <pre className="text-red-600 dark:text-red-400">Error fetching token. Check network logs for more details.</pre>
         ) : (
           <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-            <TokenSection title="Access Token" token={creds.access_token} testId="access-token" />
-            <TokenSection title="Refresh Token" token={creds.refresh_token} testId="refresh-token" />
-            <TokenSection title="ID Token" token={creds.id_token} testId="id-token" />
+            <TokenSection title={uiText('Access Token')} token={creds.access_token} testId="access-token" />
+            <TokenSection title={uiText('Refresh Token')} token={creds.refresh_token} testId="refresh-token" />
+            <TokenSection title={uiText('ID Token')} token={creds.id_token} testId="id-token" />
             {(creds.token_type || creds.scope) ? (
               <div className="mt-3 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg text-xs">
                 <div className="grid grid-cols-2 gap-2">

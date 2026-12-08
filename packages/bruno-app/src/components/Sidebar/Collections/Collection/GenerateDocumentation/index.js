@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useCallback, useMemo, useState, Fragment } from 'react';
 import { useSelector } from 'react-redux';
 import { cloneDeep } from 'lodash';
@@ -39,6 +40,7 @@ const CollectionNotFound = ({ onClose }) => (
 );
 
 const GenerateDocumentation = ({ onClose, collectionUid }) => {
+  const uiText = useUiTranslation();
   const { version } = useApp();
   const collection = useSelector((state) =>
     findCollectionByUid(state.collections.collections, collectionUid)
@@ -143,8 +145,8 @@ const GenerateDocumentation = ({ onClose, collectionUid }) => {
     <Portal>
       <Modal
         size="md"
-        title="Generate Documentation"
-        confirmText={isLoading ? 'Loading...' : 'Generate'}
+        title={uiText('Generate Documentation')}
+        confirmText={isLoading ? uiText('Loading...') : 'Generate'}
         cancelText="Cancel"
         handleConfirm={isLoading ? undefined : handleGenerate}
         handleCancel={onClose}

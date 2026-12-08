@@ -1,7 +1,9 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import StyledWrapper from './StyledWrapper';
 
 const GrpcTestResultsLabel = ({ sections }) => {
+  const uiText = useUiTranslation();
   const results = sections.flatMap((section) => section.results);
 
   if (!results.length) {
@@ -12,7 +14,7 @@ const GrpcTestResultsLabel = ({ sections }) => {
 
   return (
     <StyledWrapper className="flex items-center">
-      <div>Tests</div>
+      <div>{uiText('Tests')}</div>
       {failedCount ? (
         <sup className="some-tests-failed ml-1 font-medium" data-testid="grpc-tests-failed-count">{failedCount}</sup>
       ) : (

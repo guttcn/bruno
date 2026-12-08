@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React, { useState, useRef } from 'react';
 import StyledWrapper from './StyledWrapper';
 import { usePersistedState } from 'hooks/usePersistedState';
@@ -64,6 +65,7 @@ const ResultItem = ({ result }) => (
 );
 
 const GrpcTestSection = ({ sectionKey, title, results, isExpanded, onToggle }) => {
+  const uiText = useUiTranslation();
   if (results.length === 0) return null;
 
   const passedCount = results.filter((result) => result.status === 'pass').length;
@@ -88,7 +90,7 @@ const GrpcTestSection = ({ sectionKey, title, results, isExpanded, onToggle }) =
         <div key={group.messageIndex ?? 'call'}>
           {group.messageIndex !== undefined && (
             <div className="message-group-label ml-5" data-testid={`grpc-test-message-group-${group.messageIndex}`}>
-              Message {group.messageIndex + 1}
+              {uiText('Message')} {group.messageIndex + 1}
             </div>
           )}
           <ul className="ml-5">
@@ -108,6 +110,7 @@ export const countGrpcTestResults = (sections) =>
   sections.reduce((total, section) => total + section.results.length, 0);
 
 const GrpcTestResults = ({ item, sections }) => {
+  const uiText = useUiTranslation();
   const wrapperRef = useRef(null);
   const [scroll, setScroll] = usePersistedState({ key: `grpc-response-tests-scroll-${item?.uid}`, default: 0 });
   useTrackScroll({ ref: wrapperRef, selector: '.response-tab-content', onChange: setScroll, initialValue: scroll });
@@ -124,7 +127,7 @@ const GrpcTestResults = ({ item, sections }) => {
   };
 
   if (!countGrpcTestResults(sections)) {
-    return <div>No tests found</div>;
+    return <div>{uiText('No tests found')}</div>;
   }
 
   return (

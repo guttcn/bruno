@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import SensitiveFieldWarning from 'components/SensitiveFieldWarning';
 import get from 'lodash/get';
@@ -8,6 +9,7 @@ import { sendRequest } from 'providers/ReduxStore/slices/collections/actions';
 import StyledWrapper from './StyledWrapper';
 
 const BasicAuth = ({ item, collection, updateAuth, request, save, readOnly }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
 
@@ -49,7 +51,7 @@ const BasicAuth = ({ item, collection, updateAuth, request, save, readOnly }) =>
 
   return (
     <StyledWrapper className="w-full">
-      <label className="block mb-1">Username</label>
+      <label className="block mb-1">{uiText('Username')}</label>
       <div className="single-line-editor-wrapper mb-3" data-testid="auth-basic-username">
         <SingleLineEditor
           value={basicAuth.username || ''}
@@ -64,7 +66,7 @@ const BasicAuth = ({ item, collection, updateAuth, request, save, readOnly }) =>
         />
       </div>
 
-      <label className="block mb-1">Password</label>
+      <label className="block mb-1">{uiText('Password')}</label>
       <div className="single-line-editor-wrapper flex items-center" data-testid="auth-basic-password">
         <SingleLineEditor
           value={basicAuth.password || ''}

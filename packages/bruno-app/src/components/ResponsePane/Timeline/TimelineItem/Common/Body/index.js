@@ -1,8 +1,10 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import { IconChevronDown, IconChevronRight } from '@tabler/icons';
 import QueryResponse from 'components/ResponsePane/QueryResponse/index';
 
 const BodyBlock = ({ collection, data, dataBuffer, headers, error, item, type, isBodyHeldBack }) => {
+  const uiText = useUiTranslation();
   const [isOpen, setIsOpen] = useState(true);
   const hasBody = Boolean(data || dataBuffer) || isBodyHeldBack;
 
@@ -18,7 +20,7 @@ const BodyBlock = ({ collection, data, dataBuffer, headers, error, item, type, i
         <span className="tl-block-chev">
           {isOpen ? <IconChevronDown size={12} strokeWidth={2} /> : <IconChevronRight size={12} strokeWidth={2} />}
         </span>
-        Body
+        {uiText('Body')}
       </button>
       {isOpen && (
         hasBody ? (
@@ -36,7 +38,7 @@ const BodyBlock = ({ collection, data, dataBuffer, headers, error, item, type, i
             />
           </div>
         ) : (
-          <div className="tl-empty" data-testid={`timeline-${type}-no-body`}>No Body</div>
+          <div className="tl-empty" data-testid={`timeline-${type}-no-body`}>{uiText('No Body')}</div>
         )
       )}
     </div>

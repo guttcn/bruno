@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { useState } from 'react';
 import {
   IconAlertCircle,
@@ -49,6 +50,7 @@ const CopilotProviderCard = ({
   onStatusChange,
   onSignOut
 }) => {
+  const uiText = useUiTranslation();
   const { theme } = useTheme();
   const [busy, setBusy] = useState(null);
   const [feedback, setFeedback] = useState(null);
@@ -186,7 +188,7 @@ const CopilotProviderCard = ({
               data-testid="ai-copilot-cancel-sign-in"
             >
               <IconX size={14} strokeWidth={1.5} />
-              <span>Cancel</span>
+              <span>{uiText('Cancel')}</span>
             </button>
           </div>
           <div className="copilot-hint inline-flex items-center gap-1.5 text-[11px]">

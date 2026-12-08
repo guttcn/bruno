@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
@@ -67,6 +68,7 @@ const getInstallFailureMessage = (result) => {
 };
 
 const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const collections = useSelector((state) => state.collections.collections);
   const collection = useMemo(
@@ -248,12 +250,12 @@ const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
             </div>
             <p className="pkg-devmode-desc">
               Your imported scripts call {renderPackageExamples(devMode)}
-              {', '}which need <strong>Developer Mode</strong> to run.
+              {', '}which need <strong>{uiText('Developer Mode')}</strong> to run.
             </p>
             <PackageList items={devMode} />
             <div className="pkg-devmode-trust">
               <IconShieldLock size={15} strokeWidth={1.75} />
-              <span>Only enable Developer Mode for collections you trust.</span>
+              <span>{uiText('Only enable Developer Mode for collections you trust.')}</span>
             </div>
             <Button
               color="primary"
@@ -263,7 +265,7 @@ const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
               onClick={handleSwitchToDeveloperMode}
               data-testid="switch-to-developer-mode"
             >
-              Switch to Developer Mode
+              {uiText('Switch to Developer Mode')}
             </Button>
           </div>
         )}
@@ -288,7 +290,7 @@ const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
             <div className="pkg-status pkg-status-success">
               <IconCircleCheck size={14} strokeWidth={1.75} />
               <span>
-                This collection runs in <strong>Developer Mode</strong> - your scripts can use these
+                This collection runs in <strong>{uiText('Developer Mode')}</strong> - your scripts can use these
                 packages right away.
               </span>
             </div>
@@ -304,7 +306,7 @@ const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
               </p>
               <div className="pkg-devmode-trust">
                 <IconShieldLock size={15} strokeWidth={1.75} />
-                <span>Only enable Developer Mode for collections you trust.</span>
+                <span>{uiText('Only enable Developer Mode for collections you trust.')}</span>
               </div>
               <Button
                 color="primary"
@@ -314,7 +316,7 @@ const PostmanPackageReport = ({ report, collectionPath, onClose }) => {
                 onClick={handleSwitchToDeveloperMode}
                 data-testid="switch-to-developer-mode"
               >
-                Switch to Developer Mode
+                {uiText('Switch to Developer Mode')}
               </Button>
             </div>
           )

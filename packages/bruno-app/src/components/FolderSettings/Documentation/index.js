@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import get from 'lodash/get';
 import { updateFolderDocs } from 'providers/ReduxStore/slices/collections';
 import { useDispatch } from 'react-redux';
@@ -9,6 +10,7 @@ import { useDocsEditingState } from 'components/Documentation/useDocsEditingStat
 import DocsEditor from 'components/Documentation/DocsEditor';
 
 const Documentation = ({ collection, folder }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { isEditing, setEditing, isMarkdownMode, setMarkdownMode } = useDocsEditingState();
   const docs = folder.draft ? get(folder, 'draft.docs', '') : get(folder, 'root.docs', '');
@@ -61,7 +63,7 @@ const Documentation = ({ collection, folder }) => {
       {isEditing && (
         <div className="mt-6 flex-shrink-0">
           <Button type="submit" size="sm" onClick={onSave}>
-            Save
+            {uiText('Save')}
           </Button>
         </div>
       )}

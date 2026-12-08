@@ -1,16 +1,18 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React from 'react';
 import Modal from 'components/Modal';
 import Help from 'components/Help';
 import { getItemTypeLabel } from 'utils/collections';
 
 const CollectionItemInfo = ({ item, onClose }) => {
+  const uiText = useUiTranslation();
   const { name, filename, type } = item;
   const itemTypeLabel = getItemTypeLabel(item);
 
   return (
     <Modal
       size="md"
-      title="Info"
+      title={uiText('Info')}
       handleCancel={onClose}
       hideCancel={true}
       hideFooter={true}
@@ -20,7 +22,7 @@ const CollectionItemInfo = ({ item, onClose }) => {
           <tbody>
             <tr className="">
               <td className="py-2 px-2 text-left text-muted ">
-                {itemTypeLabel} Name
+                {itemTypeLabel} {uiText('Name')}
               </td>
               <td className="py-2 px-2 text-nowrap truncate max-w-[500px]" title={name}>
                 <span className="mr-2">:</span>{name}
@@ -28,8 +30,8 @@ const CollectionItemInfo = ({ item, onClose }) => {
             </tr>
             <tr className="">
               <td className="py-2 px-2 text-left text-muted flex items-center">
-                {type == 'folder' ? 'Folder Name' : 'File Name'}
-                <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                {type == 'folder' ? uiText('Folder Name') : uiText('File Name')}
+                <small className="font-normal text-muted ml-1">{uiText('(on filesystem)')}</small>
                 {type == 'folder' ? (
                   <Help width="300">
                     <p>

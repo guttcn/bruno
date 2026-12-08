@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef } from 'react';
 import get from 'lodash/get';
 import VarsTable from './VarsTable';
@@ -9,6 +10,7 @@ import { usePersistedState } from 'hooks/usePersistedState';
 import { useTrackScroll } from 'hooks/useTrackScroll';
 
 const Vars = ({ collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const isDraft = !!collection.draft?.root;
   const requestVars = isDraft ? get(collection, 'draft.root.request.vars.req', []) : get(collection, 'root.request.vars.req', []);
@@ -22,16 +24,16 @@ const Vars = ({ collection }) => {
   return (
     <StyledWrapper className="w-full flex flex-col" ref={wrapperRef} data-testid="collection-vars-panel">
       <div className="flex-1">
-        <div className="mb-3 title text-xs">Pre Request</div>
+        <div className="mb-3 title text-xs">{uiText('Pre Request')}</div>
         <VarsTable collection={collection} vars={requestVars} varType="request" initialScroll={scroll} isDraft={isDraft} />
       </div>
       <div className="flex-1">
-        <div className="mt-3 mb-3 title text-xs">Post Response</div>
+        <div className="mt-3 mb-3 title text-xs">{uiText('Post Response')}</div>
         <VarsTable collection={collection} vars={responseVars} varType="response" initialScroll={scroll} isDraft={isDraft} />
       </div>
       <div className="mt-6">
         <Button type="submit" size="sm" onClick={handleSave}>
-          Save
+          {uiText('Save')}
         </Button>
       </div>
     </StyledWrapper>

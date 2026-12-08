@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useState, useCallback, useMemo, useRef } from 'react';
 import get from 'lodash/get';
 import { useDispatch, useSelector } from 'react-redux';
@@ -83,6 +84,7 @@ const getDefaultHeaderValue = (header, requestUrl) => {
 };
 
 const RequestHeaders = ({ item, collection, addHeaderText }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const { storedTheme } = useTheme();
   const tabs = useSelector((state) => state.tabs.tabs);
@@ -478,7 +480,7 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
             onRun={handleRun}
             collection={collection}
             item={item}
-            placeholder={!value ? 'Name' : ''}
+            placeholder={!value ? uiText('Name') : ''}
           />
         );
       }
@@ -502,7 +504,7 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
             autocomplete={MimeTypes}
             collection={collection}
             item={item}
-            placeholder={!value ? 'Value' : ''}
+            placeholder={!value ? uiText('Value') : ''}
           />
         );
       }
@@ -589,7 +591,7 @@ const RequestHeaders = ({ item, collection, addHeaderText }) => {
           )}
         </div>
         <button className="btn-action text-link select-none" data-testid="bulk-edit-toggle" onClick={toggleBulkEditMode}>
-          Bulk Edit
+          {uiText('Bulk Edit')}
         </button>
       </div>
     </StyledWrapper>

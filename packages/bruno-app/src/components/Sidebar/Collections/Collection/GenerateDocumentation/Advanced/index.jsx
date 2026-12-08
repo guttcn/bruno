@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../../i18n/useUiTranslation';
 import React, { useId, useState } from 'react';
 import { IconChevronRight, IconListCheck, IconGitBranch, IconInfoCircle } from '@tabler/icons';
 import { Tooltip } from 'react-tooltip';
@@ -18,6 +19,7 @@ const Advanced = ({
   onGitLinkToggle,
   hasGitUrl
 }) => {
+  const uiText = useUiTranslation();
   const [open, setOpen] = useState(false);
   const requestsLabelId = useId();
   const requestsModeName = useId();
@@ -34,7 +36,7 @@ const Advanced = ({
         data-testid="docs-advanced-toggle"
       >
         <IconChevronRight className="advanced-chevron" size={16} strokeWidth={1.36} aria-hidden="true" />
-        <span className="advanced-label">Advanced</span>
+        <span className="advanced-label">{uiText('Advanced')}</span>
       </button>
 
       <div className={`advanced-collapse ${open ? 'open' : ''}`} aria-hidden={!open} inert={!open}>

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useState, useCallback, useMemo } from 'react';
 import Portal from 'components/Portal';
 import Modal from 'components/Modal';
@@ -20,6 +21,7 @@ const ReviewStep = ({
   resolutions,
   setResolutions
 }) => {
+  const uiText = useUiTranslation();
   const [searchText, setSearchText] = useState('');
 
   const handleSearchKeyDown = useCallback((e) => {
@@ -92,7 +94,7 @@ const ReviewStep = ({
             </span>
           </ImportModalHeader>
         )}
-        confirmText={selected.size > 0 ? `Import (${selected.size})` : 'Import'}
+        confirmText={selected.size > 0 ? `Import (${selected.size})` : uiText('Import')}
         cancelText="Cancel"
         handleConfirm={handleConfirmImport}
         handleCancel={onClose}
@@ -102,7 +104,7 @@ const ReviewStep = ({
         footerClassName="!py-3"
         footerLeft={(
           <ImportFooterSummary data-testid="env-import-selected-count">
-            <span className="selected-count">{selected.size}/{totalEnvironments}</span> selected
+            <span className="selected-count">{selected.size}/{totalEnvironments}</span> {uiText('selected')}
           </ImportFooterSummary>
         )}
       >
@@ -150,7 +152,7 @@ const ReviewStep = ({
 
                 <div className="groups-scroll-area">
                   <EnvironmentGroup
-                    title="New"
+                    title={uiText('New')}
                     environments={filteredNew}
                     countTestId="env-import-new-count"
                     selected={selected}

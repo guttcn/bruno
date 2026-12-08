@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useState, forwardRef } from 'react';
 import { useFormik } from 'formik';
 import toast from 'react-hot-toast';
@@ -16,6 +17,7 @@ import StyledWrapper from './StyledWrapper';
 import Button from 'ui/Button';
 
 const NewFolder = ({ collectionUid, item, onClose }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const inputRef = useRef();
   const [isEditing, toggleEditing] = useState(false);
@@ -75,7 +77,7 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
           className="btn-advanced"
           type="button"
         >
-          Options
+          {uiText('Options')}
         </button>
         <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
       </div>
@@ -85,10 +87,10 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
   return (
     <Portal>
       <StyledWrapper>
-        <Modal size="md" title="New Folder" hideFooter={true} handleCancel={onClose}>
+        <Modal size="md" title={uiText('New Folder')} hideFooter={true} handleCancel={onClose}>
           <form className="bruno-form" onSubmit={formik.handleSubmit}>
             <label htmlFor="folderName" className="block font-medium">
-              Folder Name
+              {uiText('Folder Name')}
             </label>
             <input
               id="folder-name"
@@ -115,7 +117,7 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
               <div className="mt-4">
                 <div className="flex items-center justify-between">
                   <label htmlFor="directoryName" className="flex items-center font-medium">
-                    Folder Name <small className="font-normal text-muted ml-1">(on filesystem)</small>
+                    {uiText('Folder Name')} <small className="font-normal text-muted ml-1">{uiText('(on filesystem)')}</small>
                     <Help width="300">
                       <p>
                         You can choose to save the folder as a different name on your file system versus what is displayed in the app.
@@ -144,7 +146,7 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
                       id="file-name"
                       type="text"
                       name="directoryName"
-                      placeholder="Folder Name"
+                      placeholder={uiText('Folder Name')}
                       className="block textbox mt-2 w-full"
                       autoComplete="off"
                       autoCorrect="off"
@@ -184,10 +186,10 @@ const NewFolder = ({ collectionUid, item, onClose }) => {
               </div>
               <div className="flex justify-end">
                 <Button type="button" color="secondary" variant="ghost" onClick={onClose} className="mr-2">
-                  Cancel
+                  {uiText('Cancel')}
                 </Button>
                 <Button type="submit">
-                  Create
+                  {uiText('Create')}
                 </Button>
               </div>
             </div>

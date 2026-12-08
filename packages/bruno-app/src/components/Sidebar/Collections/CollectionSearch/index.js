@@ -1,7 +1,9 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import { IconSearch, IconX, IconLoader2 } from '@tabler/icons';
 import StyledWrapper from './StyledWrapper';
 
 const CollectionSearch = ({ searchText, setSearchText, indexing, matchCount }) => {
+  const uiText = useUiTranslation();
   return (
     <StyledWrapper>
       <div className="search-input-wrap">
@@ -10,7 +12,7 @@ const CollectionSearch = ({ searchText, setSearchText, indexing, matchCount }) =
           type="text"
           name="search"
           data-testid="sidebar-search-input"
-          placeholder="Search requests..."
+          placeholder={uiText('Search requests...')}
           id="search"
           autoComplete="off"
           autoCorrect="off"

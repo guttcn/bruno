@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import get from 'lodash/get';
 import debounce from 'lodash/debounce';
@@ -61,6 +62,7 @@ const aiPreferencesSchema = Yup.object().shape({
 let lastActiveSubTab = 'config';
 
 const AI = () => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
   const [status, setStatus] = useState(null);
@@ -329,7 +331,7 @@ const AI = () => {
       <div className="flex items-center gap-2">
         <div className="section-header">AI</div>
         <StatusBadge status="info" size="xs">
-          Beta
+          {uiText('Beta')}
         </StatusBadge>
       </div>
 
@@ -343,7 +345,7 @@ const AI = () => {
           data-testid="ai-tab-config"
         >
           <IconSettings size={14} strokeWidth={1.5} />
-          Configuration
+          {uiText('Configuration')}
         </button>
         <button
           type="button"

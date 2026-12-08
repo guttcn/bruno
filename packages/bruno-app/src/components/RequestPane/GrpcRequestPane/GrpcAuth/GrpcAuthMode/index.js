@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../../../i18n/useUiTranslation';
 import React, { useMemo, useCallback } from 'react';
 import get from 'lodash/get';
 import { IconCaretDown } from '@tabler/icons';
@@ -8,6 +9,7 @@ import { humanizeRequestAuthMode } from 'utils/collections';
 import StyledWrapper from '../../../Auth/AuthMode/StyledWrapper';
 
 const GrpcAuthMode = ({ item, collection }) => {
+  const uiText = useUiTranslation();
   const dispatch = useDispatch();
   const authMode = item.draft ? get(item, 'draft.request.auth.mode') : get(item, 'request.auth.mode');
 
@@ -24,17 +26,17 @@ const GrpcAuthMode = ({ item, collection }) => {
   const menuItems = useMemo(() => [
     {
       id: 'basic',
-      label: 'Basic Auth',
+      label: uiText('Basic Auth'),
       onClick: () => onModeChange('basic')
     },
     {
       id: 'bearer',
-      label: 'Bearer Token',
+      label: uiText('Bearer Token'),
       onClick: () => onModeChange('bearer')
     },
     {
       id: 'apikey',
-      label: 'API Key',
+      label: uiText('API Key'),
       onClick: () => onModeChange('apikey')
     },
     {
@@ -44,20 +46,20 @@ const GrpcAuthMode = ({ item, collection }) => {
     },
     {
       id: 'wsse',
-      label: 'WSSE Auth',
+      label: uiText('WSSE Auth'),
       onClick: () => onModeChange('wsse')
     },
     {
       id: 'inherit',
-      label: 'Inherit',
+      label: uiText('Inherit'),
       onClick: () => onModeChange('inherit')
     },
     {
       id: 'none',
-      label: 'No Auth',
+      label: uiText('No Auth'),
       onClick: () => onModeChange('none')
     }
-  ], [onModeChange]);
+  ], [onModeChange, uiText]);
 
   return (
     <StyledWrapper>
@@ -71,7 +73,7 @@ const GrpcAuthMode = ({ item, collection }) => {
           showTickMark={true}
         >
           <div className="flex items-center justify-center auth-mode-label select-none" data-testid="auth-mode-label">
-            {humanizeRequestAuthMode(authMode)} <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
+            {uiText(humanizeRequestAuthMode(authMode))} <IconCaretDown className="caret ml-1" size={14} strokeWidth={2} />
           </div>
         </MenuDropdown>
       </div>

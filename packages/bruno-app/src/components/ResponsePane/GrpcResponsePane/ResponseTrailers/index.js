@@ -1,7 +1,9 @@
+import { useUiTranslation } from '../../../../i18n/useUiTranslation';
 import React from 'react';
 import StyledWrapper from './StyledWrapper';
 
 const ResponseTrailers = ({ trailers }) => {
+  const uiText = useUiTranslation();
   const trailersArray = Array.isArray(trailers) ? trailers : [];
 
   return (
@@ -9,8 +11,8 @@ const ResponseTrailers = ({ trailers }) => {
       <table>
         <thead>
           <tr>
-            <td>Name</td>
-            <td>Value</td>
+            <td>{uiText('Name')}</td>
+            <td>{uiText('Value')}</td>
           </tr>
         </thead>
         <tbody>

@@ -1,3 +1,4 @@
+import { useUiTranslation } from '../../../i18n/useUiTranslation';
 import React, { useRef, useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import { useDispatch, useSelector } from 'react-redux';
@@ -15,6 +16,7 @@ import { sanitizeName, validateName, validateNameError } from 'utils/common/rege
 import get from 'lodash/get';
 
 const CreateWorkspace = ({ onClose }) => {
+  const uiText = useUiTranslation();
   const inputRef = useRef();
   const dispatch = useDispatch();
   const preferences = useSelector((state) => state.app.preferences);
@@ -85,9 +87,9 @@ const CreateWorkspace = ({ onClose }) => {
   return (
     <Modal
       size="md"
-      title="Create Workspace"
+      title={uiText('Create Workspace')}
       description="Give your new workspace a name and choose its type to get started."
-      confirmText={isSubmitting ? 'Creating...' : 'Create Workspace'}
+      confirmText={isSubmitting ? 'Creating...' : uiText('Create Workspace')}
       handleConfirm={formik.handleSubmit}
       handleCancel={onClose}
       style="new"
@@ -97,7 +99,7 @@ const CreateWorkspace = ({ onClose }) => {
         <form className="bruno-form" onSubmit={formik.handleSubmit}>
           <div className="mb-4">
             <label htmlFor="workspaceName" className="block font-semibold mb-2">
-              Name
+              {uiText('Name')}
             </label>
             <input
               id="workspace-name"
@@ -133,7 +135,7 @@ const CreateWorkspace = ({ onClose }) => {
             <div className="mb-4">
               <div className="flex items-center justify-between mb-2">
                 <label htmlFor="workspaceFolderName" className="flex items-center font-semibold">
-                  Folder Name
+                  {uiText('Folder Name')}
                   <Help width="300">
                     <p>
                       The name of the folder used to store the workspace.
@@ -183,7 +185,7 @@ const CreateWorkspace = ({ onClose }) => {
 
           <div className="mb-4">
             <label htmlFor="workspaceLocation" className="font-semibold mb-2 flex items-center">
-              Location
+              {uiText('Location')}
               <Help>
                 <p>
                   Bruno stores your workspaces on your computer's filesystem.
@@ -214,7 +216,7 @@ const CreateWorkspace = ({ onClose }) => {
                 className="text-link cursor-pointer hover:underline"
                 onClick={browse}
               >
-                Browse
+                {uiText('Browse')}
               </span>
             </div>
           </div>
