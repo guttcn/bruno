@@ -1,0 +1,52 @@
+name: Build Bruno zh-CN for Windows
+
+on:
+  push:
+    branches: ['feature/zh-cn']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      NODE_OPTIONS: '--max-old-space-size=8192'
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Node and build libraries
+        uses: ./.github/actions/common/setup-node-deps
+        with:
+          shell: pwsh
+      - name: Build translated UI
+        run: npm run build:web
+      - name: Prepare Electron web assets
+        shell: pwsh
+        run: |
+          $source = 'packages/bruno-app/dist'
+          $target = 'packages/bruno-electron/web'
+          if (!(Test-Path "$source/index.html")) { throw 'Frontend build missing' }
+          if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+          New-Item -ItemType Directory -Path $target | Out-Null
+          Copy-Item "$source/*" -Destination $target -Recurse -Force
+          Get-ChildItem $target -Filter '*.html' | ForEach-Object {
+            $html = [System.IO.File]::ReadAllText($_.FullName)
+            [System.IO.File]::WriteAllText($_.FullName, $html.Replace('/static', './static'))
+          }
+          Get-ChildItem "$target/static/css" -Filter '*.css' | ForEach-Object {
+            $css = [System.IO.File]::ReadAllText($_.FullName)
+            [System.IO.File]::WriteAllText($_.FullName, $css.Replace('/static/font', '../../static/font'))
+          }
+          Get-ChildItem $target -Filter '*.map' -Recurse | Remove-Item -Force
+      - name: Build unsigned x64 installer
+        run: npm exec --workspace=packages/bruno-electron -- electron-builder --win --x64 --config electron-builder-zh-cn-config.js --publish never
+      - name: Upload installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: Bruno-zh-CN-Windows-x64
+          path: packages/bruno-electron/out/Bruno-zh-CN-*-win-x64.exe
+          if-no-files-found: error
+          retention-days: 30
